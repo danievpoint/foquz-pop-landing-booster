@@ -1,3 +1,4 @@
+import { HERO_CHANGE, heroOrderAttributes, trackHeroEvent } from "@/lib/heroExperiment";
 import { SALE_START, SALE_END, BLACK_FRIDAY_CODE } from "@/lib/blackFriday";
 import { useCampaignActive } from "@/hooks/use-campaign-active";
 import { fetchOnlineCartQuote, type OnlineCartQuote } from "@/lib/onlineCartQuote";
@@ -229,6 +230,12 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
   const [lastAddedProductId, setLastAddedProductId] = useState<string | null>(null);
   const [addToCartTimestamp, setAddToCartTimestamp] = useState(0);
   const [isCheckingOut, setIsCheckingOut] = useState(false);
+  const [attributionKey, setAttributionKey] = useState(() => JSON.stringify(heroOrderAttributes()));
+  useEffect(() => {
+    const update = () => setAttributionKey(JSON.stringify(heroOrderAttributes()));
+    window.addEventListener(HERO_CHANGE, update);
+    return () => window.removeEventListener(HERO_CHANGE, update);
+  }, []);
   const [checkoutRetry, setCheckoutRetry] = useState(0);
   const [checkoutUrl, setCheckoutUrl] = useState<string | null>(null);
   const [shopifyDiscountedSubtotal, setShopifyDiscountedSubtotal] = useState<number | null>(null);
@@ -479,6 +486,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
     const added = pendingKlaviyoAdd.current;
     if (!added || addToCartTimestamp === 0) return;
     pendingKlaviyoAdd.current = null;
+    void trackHeroEvent("add_to_cart");
     trackPixelAddToCart({
       contentId: variantIdFor(added.id) ?? added.id,
       name: added.name,
@@ -529,10 +537,10 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
   // tables can be stale, and per-unit rounding differs from order allocations.
   const hasNativeBundle = items.some((item) => item.qty > 0 && isFixedBundleItem(item));
   const fixedRule = fixedDiscountRule(discountCode);
-  const quoteKey = JSON.stringify([cartFingerprint(items, prioShipping), discountCode]);
+  const quoteKey = JSON.stringify([cartFingerprint(items, prioShipping), discountCode, attributionKey]);
   const currentBundleQuote = hasNativeBundle && bundleQuote?.key === quoteKey ? bundleQuote.quote : null;
   // Shopify-Summe enthält auch die automatischen Set-Rabatte.
-  const currentKey = JSON.stringify([cartFingerprint(items, prioShipping), discountCode]);
+  const currentKey = JSON.stringify([cartFingerprint(items, prioShipping), discountCode, attributionKey]);
   currentKeyRef.current = currentKey;
   cartFingerprintRef.current = cartFingerprint(items, prioShipping);
   const hasCurrentShopifyResult = !hasNativeBundle && resolvedKey === currentKey && shopifyDiscountedSubtotal !== null;
@@ -749,6 +757,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
 
     if (currentKeyRef.current !== currentKey) { tab?.close(); return; }
     markCheckoutPending();
+    void trackHeroEvent("checkout");
     if (tab) tab.location.href = checkoutUrl;
     else window.open(checkoutUrl, "_blank", "noopener,noreferrer");
 

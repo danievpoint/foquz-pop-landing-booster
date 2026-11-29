@@ -24,7 +24,7 @@ const COOKIES: Record<OptionalCategory, RegExp[]> = {
   reviews: [/^loox/i],
 };
 const LOCAL_KEYS: Record<OptionalCategory, RegExp[]> = {
-  analytics: [/^foquz_shopify_y$/],
+  analytics: [/^foquz_shopify_y$/, /^foquz_hero_xmas_v1$/],
   marketing: [/^__kla/, /^klaviyo/i, /^_kl/, /^tt_/, /^_ttp$/, /^tiktok/i],
   reviews: [/^loox/i],
 };

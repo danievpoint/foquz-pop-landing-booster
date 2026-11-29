@@ -1,3 +1,4 @@
+import { heroOrderAttributes } from "./heroExperiment";
 import { fixedDiscountRule } from "./discountRules";
 import { ONLINE_BUNDLES, ONLINE_STORE_ORIGIN, refreshOnlineBundles } from "@/lib/bundleOnline";
 import { toast } from "sonner";
@@ -244,7 +245,7 @@ export async function createShopifyCheckout(
   // Persist Collabs attribution on the cart so it reaches the Shopify order.
   const dtId = getDtId();
   const creator = getCreator();
-  const attributes: Array<{ key: string; value: string }> = [];
+  const attributes: Array<{ key: string; value: string }> = heroOrderAttributes();
   if (dtId) attributes.push({ key: "dt_id", value: dtId });
   if (creator) attributes.push({ key: "creator", value: creator });
   if (attributes.length > 0) input.attributes = attributes;
@@ -612,5 +613,6 @@ export function buildOnlineStoreCartPermalink(lines: CheckoutLine[], discountCod
   const creator = getCreator();
   if (dtId) { url.searchParams.set("attributes[dt_id]", dtId); url.searchParams.set("dt_id", dtId); }
   if (creator) url.searchParams.set("attributes[creator]", creator);
+  for (const { key, value } of heroOrderAttributes()) url.searchParams.set(`attributes[${key}]`, value);
   return url.toString();
 }

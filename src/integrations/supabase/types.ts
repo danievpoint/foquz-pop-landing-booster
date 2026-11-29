@@ -238,7 +238,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      record_hero_event: {
+        Args: { p_participant: string; p_variant: string; p_event: string; p_device: string };
+        Returns: undefined;
+      }
     }
     Enums: {
       [_ in never]: never

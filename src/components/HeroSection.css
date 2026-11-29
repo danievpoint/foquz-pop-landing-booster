@@ -37,3 +37,6 @@
   .foquz-hero-shipping-desktop { font-size: max(9px, .85cqw); margin-top: .9cqw; }
 }
 @media (prefers-reduced-motion: reduce) { .foquz-hero-scene { transition: none; } }
+
+/* Keep white copy readable over the stars and Santa hat in both test variants. */
+.foquz-hero-subtitle { text-shadow: 0 1px 2px #000, 0 0 5px #000; }

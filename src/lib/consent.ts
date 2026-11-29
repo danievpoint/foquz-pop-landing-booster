@@ -32,6 +32,13 @@ export interface ConsentService {
 // Nur tatsächlich auf dieser Website eingebundene Dienste.
 export const CONSENT_SERVICES: ConsentService[] = [
   {
+    name: "FOQUZ Hero-Bildvergleich",
+    provider: "FOQUZ GmbH / Lovable Cloud",
+    category: "analytics",
+    purpose: "Vergleich zweier Startseitenbilder: Aufrufe, Klicks, Warenkorb und Checkout; Zuordnung der Variante zu Bestellungen über eine zufällige Kennung",
+    duration: "Kennung im Browser 30 Tage, bei Widerruf gelöscht",
+  },
+  {
     name: "Shopify (Warenkorb & Checkout)",
     provider: "Shopify International Ltd., Irland",
     category: "necessary",
@@ -89,9 +96,9 @@ export const CONSENT_SERVICES: ConsentService[] = [
   },
 ];
 
-export const CONSENT_STORAGE_KEY = "foquz-consent-v3";
-const OLD_KEYS = ["foquz-consent-v2", "cookie-consent"];
-export const CONSENT_VERSION = 3;
+export const CONSENT_STORAGE_KEY = "foquz-consent-v4";
+const OLD_KEYS = ["foquz-consent-v3", "foquz-consent-v2", "cookie-consent"];
+export const CONSENT_VERSION = 4;
 export const CONSENT_MAX_AGE_MS = 365 * 24 * 60 * 60 * 1000; // 12 Monate
 export const CONSENT_CHANGE_EVENT = "foquz-consent-change";
 

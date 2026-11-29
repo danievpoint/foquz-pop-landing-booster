@@ -4,9 +4,9 @@ import { scrollToSection } from "@/lib/scrollToSection";
 import "./HeroSection.css";
 import { useActiveBundles } from "@/lib/setMix";
 
-import { DESIGN_START, HERO_END, heroImages } from "@/lib/blackFriday";
-import { useCampaignWindow } from "@/hooks/use-campaign-active";
-const { desktop: heroBgDesktop, mobile: heroBgMobile } = heroImages();
+import { christmasHeroImages, heroVariant, trackHeroEvent } from "@/lib/heroExperiment";
+import { CONSENT_CHANGE_EVENT } from "@/lib/consent";
+const { desktop: heroBgDesktop, mobile: heroBgMobile } = christmasHeroImages();
 
 // Only fetch the hero image that matches the current screen (not both).
 const heroImagePromise: Promise<void> =
@@ -48,11 +48,34 @@ export const useHeroReady = () => {
 };
 
 const HeroSection = () => {
-  const campaignActive = useCampaignWindow(DESIGN_START, HERO_END);
-  const { desktop: heroBgDesktop, mobile: heroBgMobile } = heroImages(campaignActive ? HERO_END - 1 : HERO_END);
+  const variant = heroVariant();
+  const { desktop: heroBgDesktop, mobile: heroBgMobile } = christmasHeroImages(variant);
   const featuredBundle = useActiveBundles()[1];
   const ready = useHeroReady();
   const heroRef = useRef<HTMLElement>(null);
+  const artRef = useRef<HTMLImageElement>(null);
+  const [imageLoaded, setImageLoaded] = useState(false);
+
+  useEffect(() => {
+    if (artRef.current?.complete && artRef.current.naturalWidth > 0) setImageLoaded(true);
+  }, []);
+  useEffect(() => {
+    if (!ready || !imageLoaded || !heroRef.current) return;
+    let visible = false;
+    const record = () => { if (visible) void trackHeroEvent("exposure"); };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting && entry.intersectionRatio >= 0.25;
+      record();
+    }, { threshold: [0, 0.25] });
+    observer.observe(heroRef.current);
+    window.addEventListener(CONSENT_CHANGE_EVENT, record);
+    window.addEventListener("focus", record);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener(CONSENT_CHANGE_EVENT, record);
+      window.removeEventListener("focus", record);
+    };
+  }, [ready, imageLoaded]);
 
   useEffect(() => {
     const navbar = document.getElementById("site-navbar");
@@ -68,28 +91,28 @@ const HeroSection = () => {
   }, []);
 
   return (
-    <section ref={heroRef} className="foquz-hero bg-background" aria-label="FOQUZ Riechdosen">
+    <section data-hero-variant={variant} ref={heroRef} className="foquz-hero bg-background" aria-label="FOQUZ Riechdosen">
       <div className="foquz-hero-scene" style={{ opacity: ready ? 1 : 0 }}>
         {/* One composed scene keeps the products, background and clouds in proportion. */}
         <picture>
           <source media="(min-width: 768px)" srcSet={heroBgDesktop} />
-          <img className="foquz-hero-art" src={heroBgMobile} width="390" height="800"
+          <img ref={artRef} onLoad={() => setImageLoaded(true)} className="foquz-hero-art" src={heroBgMobile} width="390" height="800"
             alt="FOQUZ Riechdosen: Watermelon Flex, Blueberry Flow, Thai Style, Lemon Breezy und Peach Party"
             loading="eager" fetchPriority="high" decoding="async" />
         </picture>
         <div className="foquz-hero-copy">
           <p className="foquz-hero-shipping-mobile"><strong>Versandkostenfrei</strong> ab 29€ nach DE &amp; AT</p>
           <h1 className="foquz-hero-title text-primary-foreground text-pop">
-            <span>{campaignActive ? "DOSE AUF." : "KURZ RIECHEN."}</span>
-            <span className="text-secondary">{campaignActive ? "DEALS RAUS." : "AB AUF WOLKE 7."}</span>
+            <span>KURZ RIECHEN.</span>
+            <span className="text-secondary">AB AUF WOLKE 7.</span>
           </h1>
           <p className="foquz-hero-subtitle text-primary-foreground">
             Deine Riechdose für den Frischemoment mit<br />echten Kräutern &amp; Menthol.
           </p>
           <div className="foquz-hero-actions">
-            <Link to={`/produkt/${featuredBundle.handle}`}
+            <Link onClick={() => void trackHeroEvent("hero_click")} to={`/produkt/${featuredBundle.handle}`}
               className="comic-btn bg-secondary text-secondary-foreground">{featuredBundle.name} ANSEHEN</Link>
-            <a href="#sorten" onClick={(e) => { e.preventDefault(); scrollToSection("#sorten"); }}
+            <a href="#sorten" onClick={(e) => { e.preventDefault(); void trackHeroEvent("hero_click"); scrollToSection("#sorten"); }}
               className="comic-btn bg-card text-foreground">EINZELN KAUFEN</a>
           </div>
           <p className="foquz-hero-shipping-desktop"><strong>Versandkostenfrei</strong> ab 29€ nach DE &amp; AT</p>
