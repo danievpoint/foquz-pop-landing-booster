@@ -1,55 +1,25 @@
-import { useEffect, useRef, useState } from "react";
-import { useConsent } from "@/lib/consent";
-import { loadLooxIfAllowed } from "@/lib/consentRuntime";
+import { useEffect, useState } from "react";
+import { fetchProductRating, type ProductRating } from "@/lib/productRating";
 
-interface LooxRatingProps {
-  productId: string;
-  className?: string;
-}
-
-/**
- * Offizielles Loox Sterne-Aggregat-Badge.
- * Erst nach Einwilligung in externe Bewertungsinhalte; der Platzhalter mit
- * Laden-Knopf steht im Bewertungsbereich (LooxReviews).
- */
-const LooxRating = ({ productId, className = "" }: LooxRatingProps) => {
-  const { reviews } = useConsent();
-  const ref = useRef<HTMLDivElement>(null);
-  const [hasContent, setHasContent] = useState(false);
-
+/** Product-specific published Loox totals, supplied as native Shopify metadata. */
+const LooxRating = ({ productId, className = "" }: { productId: string; className?: string }) => {
+  const [result, setResult] = useState<{ id: string; value: ProductRating } | null>(null);
   useEffect(() => {
-    if (!reviews) return;
-    const el = ref.current;
-    if (!el) return;
-    setHasContent(false);
-
-    const check = () => {
-      const hasStars = !!el.querySelector('svg, img, .loox-icon, [class*="star"]');
-      setHasContent(hasStars);
-    };
-    const observer = new MutationObserver(check);
-    observer.observe(el, { childList: true, subtree: true, attributes: true });
-
-    const t = setTimeout(() => {
-      loadLooxIfAllowed();
-      check();
-    }, 150);
-    const t2 = setTimeout(check, 2500);
-
-    return () => {
-      observer.disconnect();
-      clearTimeout(t);
-      clearTimeout(t2);
-    };
-  }, [productId, reviews]);
-
-  if (!reviews) return null;
-
-  return (
-    <div className={hasContent ? className : "hidden"}>
-      <div key={productId} ref={ref} className="loox-rating" data-id={productId} data-fetch="true" />
-    </div>
-  );
+    let cancelled = false;
+    void fetchProductRating(productId).then(value => {
+      if (!cancelled) setResult(value ? { id: productId, value } : null);
+    });
+    return () => { cancelled = true; };
+  }, [productId]);
+  const value = result?.id === productId ? result.value : null;
+  // Missing data must never turn into invented stars or another product's score.
+  if (!value) return null;
+  const label = `${value.rating.toLocaleString("de-DE", { maximumFractionDigits: 2 })} / 5 · ${value.count} ${value.count === 1 ? "Bewertung" : "Bewertungen"}`;
+  return <div className={`flex flex-wrap items-center gap-2 text-sm font-bold mb-3 ${className}`} aria-label={label}>
+    <span className="relative inline-block text-xl tracking-wider leading-none text-black/25" aria-hidden="true">
+      ★★★★★<span className="absolute inset-y-0 left-0 overflow-hidden whitespace-nowrap text-amber-500" style={{ width: `${value.rating / 5 * 100}%` }}>★★★★★</span>
+    </span>
+    <span>{label}</span>
+  </div>;
 };
-
 export default LooxRating;

@@ -1,13 +1,12 @@
 import { HERO_CHANGE, heroOrderAttributes, trackHeroEvent } from "@/lib/heroExperiment";
-import { SALE_START, SALE_END, BLACK_FRIDAY_CODE } from "@/lib/blackFriday";
-import { useCampaignActive } from "@/hooks/use-campaign-active";
+import { navigateToCheckout } from "@/lib/checkoutNavigation";
 import { fetchOnlineCartQuote, type OnlineCartQuote } from "@/lib/onlineCartQuote";
 import { fixedDiscountRule } from "@/lib/discountRules";
 import { createContext, useContext, useState, ReactNode, useCallback, useEffect, useRef } from "react";
 import confetti from "canvas-confetti";
 import { toast } from "sonner";
 import { buildOnlineStoreCartPermalink, ONLINE_STORE_BUNDLE_VARIANTS, createShopifyCheckout, isShopifyCartCompleted, VARIANT_GID_BY_ID, type DiscountLine } from "@/lib/shopify";
-import { getPendingDiscountCode, setPendingDiscountCode } from "@/lib/attribution";
+import { setPendingDiscountCode } from "@/lib/attribution";
 import { trackAddedToCart, variantIdFor, type KlaviyoCartLine } from "@/lib/klaviyo";
 import { AddToCartTracker } from "@/lib/addToCartTracker";
 import { CONSENT_CHANGE_EVENT, hasConsent } from "@/lib/consent";
@@ -157,7 +156,7 @@ export const isFreeCanItem = (id: string) => id.startsWith(FREE_CAN_PREFIX);
 export const freeCanFlavorOf = (id: string) => id.slice(FREE_CAN_PREFIX.length);
 
 
-const MANUAL_CODE_KEY = "foquz_manual_discount_code";
+const MANUAL_CODE_KEY = "foquz_confirmed_discount_code_v2";
 // Muss identisch zu Shopify-Versandprofil (Zone DE) sein. Änderungen in
 // Shopify müssen hier nachgezogen werden – Storefront API liefert die
 // Versandschwelle nicht aus.
@@ -214,7 +213,6 @@ const fireCelebrationConfetti = () => {
 
 
 const DISCOUNT_KEY = "foquz_newsletter_discount";
-const NEWSLETTER_DISCOUNT_CODE = "CLOUD10";
 
 export const CartProvider = ({ children }: { children: ReactNode }) => {
   const [restored] = useState(readStoredCart);
@@ -223,9 +221,12 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
     setRawItems((previous) => reconcileCart(typeof update === "function" ? update(previous) : update, GIFT_ITEMS, GIFTS_ENABLED));
   }, []);
   const [isOpen, setIsOpen] = useState(false);
-  const [hasNewsletterDiscount, setHasNewsletterDiscount] = useState(() => {
-    return localStorage.getItem(DISCOUNT_KEY) === "true";
-  });
+  const hasNewsletterDiscount = false;
+  useEffect(() => {
+    // Retire old automatic/newsletter and unconfirmed URL-derived code state.
+    localStorage.removeItem(DISCOUNT_KEY);
+    localStorage.removeItem("foquz_manual_discount_code");
+  }, []);
   const [popupOpen, setPopupOpen] = useState(false);
   const [lastAddedProductId, setLastAddedProductId] = useState<string | null>(null);
   const [addToCartTimestamp, setAddToCartTimestamp] = useState(0);
@@ -271,17 +272,15 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
   const openCart = useCallback(() => setIsOpen(true), []);
   const closeCart = useCallback(() => setIsOpen(false), []);
 
-  const activateNewsletterDiscount = useCallback(() => {
-    localStorage.setItem(DISCOUNT_KEY, "true");
-    setHasNewsletterDiscount(true);
-  }, []);
+  // Compatibility with signup components: signup never grants or applies a code.
+  const activateNewsletterDiscount = useCallback(() => {}, []);
 
   // Wird weiter unten bei jedem Render aktualisiert.
   const freeCanEligibleRef = useRef(false);
 
   const [manualDiscountCode, setManualDiscountCode] = useState<string | null>(() => {
-    // A code coming from /discount/:code wins over a previously stored one.
-    return getPendingDiscountCode() ?? localStorage.getItem(MANUAL_CODE_KEY);
+    // Only a code actively confirmed in the cart during this browser session survives reload.
+    try { return sessionStorage.getItem(MANUAL_CODE_KEY); } catch { return null; }
   });
 
   const applyManualDiscountCode = useCallback((code: string) => {
@@ -299,7 +298,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
       toast.error("Mit der 3-für-2-Aktion sind keine weiteren Rabattcodes kombinierbar.");
       return;
     }
-    localStorage.setItem(MANUAL_CODE_KEY, normalized);
+    sessionStorage.setItem(MANUAL_CODE_KEY, normalized);
     setPendingDiscountCode(normalized);
     setManualDiscountCode(normalized);
 
@@ -309,7 +308,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   const clearManualDiscountCode = useCallback(() => {
-    localStorage.removeItem(MANUAL_CODE_KEY);
+    sessionStorage.removeItem(MANUAL_CODE_KEY);
     setPendingDiscountCode(null);
     setManualDiscountCode(null);
   }, []);
@@ -498,40 +497,9 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
   const count = items.reduce((sum, i) => sum + i.qty, 0);
   const total = items.reduce((sum, i) => sum + i.price * i.qty, 0);
 
-  // Auto-applied codes based on cart state:
-  //  - CLOUD10  (10%) on the entire cart when the newsletter discount is unlocked
-  // Only ONE code applies. If the user entered a manual code, that wins.
-  // Otherwise the highest-percentage auto code wins (no stacking).
-  const beforeBlackFriday = useCampaignActive(SALE_START);
-  const beforeBlackFridayEnd = useCampaignActive(SALE_END);
-  const blackFridayActive = !beforeBlackFriday && beforeBlackFridayEnd;
-  const autoCandidates: { code: string; pct: number }[] = [];
-  if (blackFridayActive) autoCandidates.push({ code: BLACK_FRIDAY_CODE, pct: 50 });
-  if (hasNewsletterDiscount) autoCandidates.push({ code: NEWSLETTER_DISCOUNT_CODE, pct: 10 });
-  const bestAuto = autoCandidates.sort((a, b) => b.pct - a.pct)[0];
-
-  let discountCode: string | null = null;
-  let activeDiscountPercent = 0;
-
-  if (manualDiscountCode) {
-    discountCode = manualDiscountCode;
-
-  } else if (bestAuto) {
-    discountCode = bestAuto.code;
-
-  }
-
-  // Sobald 2 bezahlte Einzeldosen im Warenkorb liegen, gilt AUSSCHLIESSLICH
-  // die 3-für-2-Aktion. Andere Codes (manuell oder automatisch) werden dann
-  // nicht angewendet. Bei nur 1 Dose oder beim Power Bundle bleiben alle
-  // anderen aktiven Codes gültig.
-  if (freeCanEligible) {
-    // Code erst an Shopify schicken, wenn die Gratis-Dose wirklich im
-    // Warenkorb liegt – sonst würde er eine bezahlte Dose rabattieren.
-    discountCode = freeCanItem ? THREE_FOR_TWO_CODE : null;
-    activeDiscountPercent = 0;
-  }
-
+  // Discount codes are sent only after the customer actively applies one.
+  const discountCode: string | null = manualDiscountCode;
+  const activeDiscountPercent = 0;
 
   // Never guess discounts while Shopify is pending or unavailable. Local code
   // tables can be stale, and per-unit rounding differs from order allocations.
@@ -555,11 +523,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
   // Never derive a percentage from the combined cart savings.
   const discountLines: DiscountLine[] = currentBundleQuote ? currentBundleQuote.discounts : hasCurrentShopifyResult ? shopifyDiscounts
     : [];
-  // Shopify may prefer the identical automatic offer over the supplied code.
-  // Only suppress the automatic-code warning when Shopify confirms that offer.
-  const confirmedBlackFridayAutomatic = !manualDiscountCode && discountCode === BLACK_FRIDAY_CODE &&
-    discountLines.some(line => line.kind === "automatic" && line.label.startsWith("BLACK FRIDAY: 50 %") && line.amount > 0);
-  const discountUnavailable = Boolean(discountCode && !confirmedBlackFridayAutomatic && (currentBundleQuote ? !currentBundleQuote.applicable : hasCurrentShopifyResult && !shopifyDiscountApplicable));
+  const discountUnavailable = Boolean(discountCode && (currentBundleQuote ? !currentBundleQuote.applicable : hasCurrentShopifyResult && !shopifyDiscountApplicable));
 
   const getCheckoutLines = useCallback(() => {
     const prioLine =
@@ -720,6 +684,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
     try { localStorage.setItem(CHECKOUT_PENDING_KEY, JSON.stringify({ version: 1, cartId: shopifyCartIdRef.current, fingerprint: cartFingerprint(items, prioShipping) })); } catch { /* Storage disabled. */ }
   }, [effectiveCheckoutUrl, currentKey, items, prioShipping]);
 
+  const checkoutLaunchInFlight = useRef(false);
   const checkout = useCallback(async () => {
     if (hasSoldOutSingle) return;
     if (items.length === 0 || (isCheckingOut && !bundlePermalink)) return;
@@ -737,29 +702,30 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
       return;
     }
 
-    // Tab sofort öffnen (sonst blockt der Browser nach dem await).
-    // Ohne "noopener": sonst liefert window.open null und der Tab bleibt about:blank.
-    const tab = window.open("", "_blank");
-    if (tab) tab.opener = null;
-    // Einwilligung an Shopify übergeben + Bestand frisch prüfen (keine Kasse mit nicht lieferbaren Sorten).
-    const [, fresh, freshBundles] = await Promise.all([syncShopifyConsentWithTimeout(1500), refreshFlavorStock(), refreshOnlineBundles()]);
-    if (items.some((i) => i.qty > 0 && onlineBundleByCartId(i.id) && freshBundles?.[i.id] !== "ready")) {
-      tab?.close();
-      toast.error("Ein Bundle ist gerade nicht lieferbar. Bitte prüfe deinen Warenkorb und die aktuellen Bundles.");
-      return;
-    }
-    const flavorsInCart = items.filter((i) => i.qty > 0 && i.price > 0).map((i) => i.flavor ?? (SINGLE_CAN_IDS.includes(i.id) ? i.id : null)).filter((f): f is string => Boolean(f));
-    if (flavorsInCart.length > 0 && (!fresh || flavorsInCart.some((f) => fresh[f]?.available !== true))) {
-      tab?.close();
-      toast.error(fresh ? "Eine Sorte in deinem Warenkorb ist gerade ausverkauft. Bitte passe deinen Warenkorb an." : "Der aktuelle Bestand konnte nicht geprüft werden. Bitte versuche es gleich noch einmal.");
-      return;
-    }
+    if (checkoutLaunchInFlight.current) return;
+    checkoutLaunchInFlight.current = true;
+    try {
+      // Einwilligung an Shopify übergeben + Bestand frisch prüfen (keine Kasse mit nicht lieferbaren Sorten).
+      const [, fresh, freshBundles] = await Promise.all([syncShopifyConsentWithTimeout(1500), refreshFlavorStock(), refreshOnlineBundles()]);
+      if (items.some((i) => i.qty > 0 && onlineBundleByCartId(i.id) && freshBundles?.[i.id] !== "ready")) {
+        toast.error("Ein Bundle ist gerade nicht lieferbar. Bitte prüfe deinen Warenkorb und die aktuellen Bundles.");
+        return;
+      }
+      const flavorsInCart = items.filter((i) => i.qty > 0 && i.price > 0).map((i) => i.flavor ?? (SINGLE_CAN_IDS.includes(i.id) ? i.id : null)).filter((f): f is string => Boolean(f));
+      if (flavorsInCart.length > 0 && (!fresh || flavorsInCart.some((f) => fresh[f]?.available !== true))) {
+        toast.error(fresh ? "Eine Sorte in deinem Warenkorb ist gerade ausverkauft. Bitte passe deinen Warenkorb an." : "Der aktuelle Bestand konnte nicht geprüft werden. Bitte versuche es gleich noch einmal.");
+        return;
+      }
 
-    if (currentKeyRef.current !== currentKey) { tab?.close(); return; }
-    markCheckoutPending();
-    void trackHeroEvent("checkout");
-    if (tab) tab.location.href = checkoutUrl;
-    else window.open(checkoutUrl, "_blank", "noopener,noreferrer");
+      if (currentKeyRef.current !== currentKey) return;
+      // Give first-party measurement a short chance to finish before this tab leaves.
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      await Promise.race([trackHeroEvent("checkout"), new Promise<void>(resolve => { timer = setTimeout(resolve, 400); })]);
+      if (timer) clearTimeout(timer);
+      if (currentKeyRef.current !== currentKey) return;
+      markCheckoutPending();
+      navigateToCheckout(checkoutUrl);
+    } finally { checkoutLaunchInFlight.current = false; }
 
   }, [items, hasSoldOutSingle, isCheckingOut, effectiveCheckoutUrl, bundlePermalink, getCheckoutLines, currentKey, markCheckoutPending]);
 
@@ -788,8 +754,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
           setIsOpen(false);
           setCheckoutUrl(null);
           localStorage.removeItem(DISCOUNT_KEY);
-          setHasNewsletterDiscount(false);
-          localStorage.removeItem(MANUAL_CODE_KEY);
+          sessionStorage.removeItem(MANUAL_CODE_KEY);
           setPendingDiscountCode(null);
           setManualDiscountCode(null);
         }

@@ -9,7 +9,7 @@ export const useMoreBundles = () => useActiveBundles().filter((b) => b.size > 3)
   price: `${BUNDLE_PRICES[b.size].toFixed(2).replace(".", ",")} €`,
   tag: b.size < 8 ? "BELIEBTESTE WAHL" : `${b.size} DOSEN`,
   tagClass: b.size < 8 ? "bg-yellow-400 text-black" : "bg-violet-600 text-white",
-  cta: "BUNDLE ANSEHEN",
+  handle: b.handle,
   image: b.image,
   href: `/produkt/${b.handle}`,
 }));

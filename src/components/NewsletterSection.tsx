@@ -72,7 +72,7 @@ const NewsletterSection = () => {
             ENTER THE CLOUD
           </h2>
           <p className="text-sm md:text-base text-primary-foreground/80 mb-5 max-w-lg mx-auto leading-relaxed nl-body">
-            Werde Teil der Community. <span className="font-black text-primary-foreground">FOQUZ Cloud Members</span> bekommen als erste Drops, exklusive Deals und Cloud-Only Content — bevor irgendjemand anderes. <span className="font-black text-primary-foreground">Sichere dir jetzt 10% Rabatt</span> auf deine erste Order.
+            Werde Teil der Community. <span className="font-black text-primary-foreground">FOQUZ Cloud Members</span> bekommen als erste Drops, exklusive Deals und Cloud-Only Content — bevor irgendjemand anderes.
           </p>
           <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto mb-4 nl-form">
             <Input
@@ -140,12 +140,12 @@ const NewsletterSection = () => {
                 </div>
 
                 <h3 className="font-barlow text-2xl font-black uppercase tracking-tight mb-2">
-                  {alreadySubscribed ? "Du bist bereits dabei! 💪" : "10% RABATT AKTIVIERT! 🎉"}
+                  {alreadySubscribed ? "Du bist bereits dabei! 💪" : "WILLKOMMEN IN DER CLOUD! 🎉"}
                 </h3>
                 <p className="font-barlow text-muted-foreground text-sm mb-6 leading-relaxed">
                   {alreadySubscribed
                     ? "Diese E-Mail ist schon für unseren Newsletter angemeldet."
-                    : <>Dein Newsletter-Rabatt von <strong className="text-foreground">10%</strong> ist direkt aktiv und wird automatisch bei deiner Bestellung angewendet. Schau einfach in den Warenkorb!<br /><br /><span className="text-xs">Wir haben dir eine E-Mail geschickt: Bitte bestätige darin deine Anmeldung, damit wir dir den Newsletter schicken dürfen.</span></>
+                    : <>Danke für deine Anmeldung!<br /><br /><span className="text-xs">Wir haben dir eine E-Mail geschickt: Bitte bestätige darin deine Anmeldung, damit wir dir den Newsletter schicken dürfen.</span></>
                   }
                 </p>
 

@@ -73,7 +73,7 @@ describe("Imported product pages keep Shopify identities", () => {
     page(handle);
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(name);
     fireEvent.click(screen.getByRole('button', { name: /^1 DOSE/ }));
-    fireEvent.click(screen.getByRole('button', { name: /IN DEN WARENKORB/ }));
+    fireEvent.click(screen.getByRole('button', { name: /IN DEN WARENKORB –/ }));
     expect(state.add).toHaveBeenLastCalledWith(1, expect.objectContaining({ id: name, price: 7.49 }));
     state.add.mockClear();
     fireEvent.click(screen.getByRole('button', { name: /3 DOSEN – FRUIT PUNCH/ }));
@@ -97,7 +97,7 @@ describe("Imported product pages keep Shopify identities", () => {
   it('blocks sold-out purchases and does not invent availability', () => {
     state.available = false; page();
     fireEvent.click(screen.getByRole('button', { name: /^1 DOSE/ }));
-    expect(screen.getByRole('button', { name: /IN DEN WARENKORB/ })).toBeDisabled();
+    expect(screen.getByRole('button', { name: /IN DEN WARENKORB –/ })).toBeDisabled();
     expect(screen.getByRole('button', { name: 'KURZ RIECHEN, AB AUF WOLKE 7' })).toBeDisabled();
     cleanup(); state.available = null; page(); fireEvent.click(screen.getByRole('button', { name: /^1 DOSE/ }));
     expect(screen.queryByText(/AUF LAGER/)).not.toBeInTheDocument();

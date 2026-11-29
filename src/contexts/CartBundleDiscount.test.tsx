@@ -120,10 +120,10 @@ describe("Native bundle discount codes", () => {
      saveStoredCart([bundle("classic-squad", 34.9), { ...single, qty: 2 }], false); mount();
      act(() => cart.activateNewsletterDiscount());
      await waitFor(() => expect(cart.isCheckingOut).toBe(false));
-     expect(cart.discountCode).toBe("CLOUD10");
+     expect(cart.discountCode).toBeNull();
      expect(cart.discountedTotal).toBeCloseTo(49.88);
      expect(cart.discountLines).toEqual([]);
-     expect(cart.discountCalculatedAtCheckout).toBe(true);
+     expect(cart.discountCalculatedAtCheckout).toBe(false);
      act(() => cart.updateQty("classic-squad", 2));
      expect(cart.discountedTotal).toBeCloseTo(84.78);
      expect(cart.discountLines).toEqual([]);
@@ -194,18 +194,18 @@ describe("Native bundle discount codes", () => {
    });
  });
 
-describe("Black Friday automatic cart code", () => {
-  it("starts and expires on an open cart and never invents savings", () => {
+describe("No automatic campaign cart codes", () => {
+  it("does not add a code at former campaign boundaries", () => {
     const now = vi.spyOn(Date, "now").mockReturnValue(Date.parse("2026-11-27T11:59:59+01:00"));
     try {
       saveStoredCart([bundle("classic-squad", 34.9)], false); mount();
       expect(cart.discountCode).toBeNull();
       now.mockReturnValue(Date.parse("2026-11-27T12:00:00+01:00"));
       act(() => window.dispatchEvent(new Event("focus")));
-      expect(cart.discountCode).toBe("BLACKFRIDAY");
+      expect(cart.discountCode).toBeNull();
       expect(cart.discountedTotal).toBe(34.9);
       expect(cart.discountLines).toEqual([]);
-      expect(new URL(cart.checkoutUrl!).searchParams.get("discount")).toBe("BLACKFRIDAY");
+      expect(new URL(cart.checkoutUrl!).searchParams.get("discount")).toBeNull();
       now.mockReturnValue(Date.parse("2026-11-29T00:00:00+01:00"));
       act(() => window.dispatchEvent(new Event("focus")));
       expect(cart.discountCode).toBeNull();
@@ -219,7 +219,7 @@ describe("Black Friday automatic cart code", () => {
       act(() => cart.applyManualDiscountCode("MYSTERYVIP"));
       expect(cart.discountCode).toBe("MYSTERYVIP");
       act(() => cart.clearManualDiscountCode());
-      expect(cart.discountCode).toBe("BLACKFRIDAY");
+      expect(cart.discountCode).toBeNull();
     } finally { cleanup(); now.mockRestore(); }
   });
 });
@@ -232,4 +232,16 @@ it("accepts Shopify's confirmed automatic Black Friday allocation when the equiv
   await waitFor(() => expect(cart.discountedTotal).toBe(17.45));
   expect(cart.discountUnavailable).toBe(false);
   expect(cart.discountLines[0].kind).toBe("automatic");
+});
+
+
+it("ignores retired persisted newsletter and unconfirmed codes", () => {
+  localStorage.setItem("foquz_newsletter_discount", "true");
+  localStorage.setItem("foquz_manual_discount_code", "CLOUD10");
+  saveStoredCart([bundle("fresh-flash", 27.9)], false); mount();
+  expect(cart.discountCode).toBeNull();
+  expect(new URL(cart.checkoutUrl!).searchParams.has("discount")).toBe(false);
+  expect(localStorage.getItem("foquz_newsletter_discount")).toBeNull();
+  act(() => cart.activateNewsletterDiscount());
+  expect(cart.discountCode).toBeNull();
 });

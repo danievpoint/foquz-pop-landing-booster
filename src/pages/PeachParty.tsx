@@ -1,3 +1,4 @@
+import BundleAddButton from "@/components/BundleAddButton";
 import { useProductPage } from "@/hooks/useProductPage";
 import { useMoreBundles } from "@/components/product-pages/moreBundles";
 import { useSetSelection } from "@/hooks/useInitialSetSize";
@@ -194,7 +195,7 @@ const PeachPartyInner = () => {
 
             {/* Bewertung */}
             <div className="flex items-center justify-start gap-2 mt-4">
-              <LooxRating productId="10276796498262" />
+              {shop.productId && <LooxRating productId={shop.productId} />}
             </div>
 
             <h2 className="font-barlow font-extrabold text-base mb-3">DEIN SET WÄHLEN</h2>
@@ -684,11 +685,7 @@ const PeachPartyInner = () => {
                   <p className="mb-2 text-[11px]">
                     <span className="font-extrabold">{p.price}</span>
                   </p>
-                  <Link to={p.href}>
-                    <button className="comic-btn w-full text-[10px] sm:text-[11px] py-2 px-2 font-extrabold" style={{ backgroundColor: "#ffd618", color: "#000" }}>
-                      {p.cta}
-                    </button>
-                  </Link>
+                  <BundleAddButton handle={p.handle} className="w-full text-[10px] sm:text-[11px] py-2 px-2" />
                 </div>
               </div>
             ))}

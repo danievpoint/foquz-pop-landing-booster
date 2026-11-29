@@ -1,3 +1,4 @@
+import BundleAddButton from "@/components/BundleAddButton";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { FIXED_BUNDLES, bundleContentsText, BUNDLE_PRICES, BUNDLE_COMPARE_AT } from "@/data/products";
@@ -102,14 +103,7 @@ const BundleSection = () => {
                   </div>
                 </div>
 
-                {/* CTA: führt auf die Bundle-Seite */}
-                <Link
-                  to={bundle.link}
-                  className="comic-btn w-full sm:w-fit text-sm py-3 px-4 font-black text-center"
-                  style={{ backgroundColor: "#ffd618", color: "#000" }}
-                >
-                  BUNDLE ANSEHEN
-                </Link>
+                <BundleAddButton handle={bundle.id} className="w-full sm:w-fit text-sm py-3 px-4" />
                 {bundle.link && <Link
                   to={bundle.link}
                   className="mt-3 inline-block text-xs md:text-sm font-black uppercase underline underline-offset-4 text-black/70 hover:text-black"

@@ -4,6 +4,8 @@ import LooxReviews from "./LooxReviews";
 import LooxRating from "./LooxRating";
 import { __resetConsentMemory, readConsent, writeConsent } from "@/lib/consent";
 
+vi.mock("@/lib/productRating", () => ({ fetchProductRating: vi.fn(async () => null) }));
+
 const reload = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/consentRuntime", () => ({ loadLooxIfAllowed: reload }));
 

@@ -3,11 +3,7 @@ import { useCart } from "@/contexts/CartContext";
 import { klaviyoIdentify } from "@/lib/klaviyo";
 import { toast } from "@/hooks/use-toast";
 
-/**
- * Verbindet das Klaviyo-Newsletter-Popup mit dem Warenkorb:
- * Sobald jemand das Klaviyo-Formular erfolgreich absendet, wird der
- * 10%-Newsletter-Rabatt sofort aktiviert (wie beim eigenen Popup).
- */
+/** Newsletter events may identify a consenting subscriber, but never apply a discount. */
 type KlaviyoFormsEvent = CustomEvent<{
   type?: string;
   metaData?: Record<string, unknown>;
@@ -39,8 +35,8 @@ const KlaviyoNewsletterBridge = () => {
 
       if (type !== "stepSubmit") return;
       toast({
-        title: "10% Rabatt aktiviert",
-        description: "Dein Newsletter-Rabatt wird automatisch im Warenkorb angewendet.",
+        title: "Danke für deine Anmeldung",
+        description: "Rabattcodes kannst du selbst im Warenkorb eingeben und anwenden.",
       });
     };
 

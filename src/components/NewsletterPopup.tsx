@@ -218,14 +218,14 @@ const NewsletterPopup = () => {
                 <>
                   <img src={mascotWatermelon} alt="FOQUZ Mascot" className="w-24 h-24 sm:w-28 sm:h-28 mx-auto mb-2 drop-shadow-lg" />
                   <h3 className="text-xl sm:text-2xl font-black uppercase leading-tight mb-2">
-                    250€ GEWINNEN + 10% RABATT
+                    250€ GEWINNEN
                   </h3>
                   <div className="inline-flex items-center gap-1.5 mx-auto mb-3 px-3 py-1.5 rounded-full bg-secondary text-secondary-foreground text-xs font-black comic-shadow">
                     <Clock className="w-3.5 h-3.5" />
                     LIMITIERTES ANGEBOT
                   </div>
                   <p className="text-muted-foreground text-sm mb-4 leading-relaxed">
-                    Melde dich für unseren Newsletter an und nimm bis Ende des Jahres am Gewinnspiel teil. Deine Chance: <strong className="text-foreground">250 €</strong> gewinnen. Zusätzlich bekommst du direkt <strong className="text-foreground">10% Rabatt</strong> auf deine erste Bestellung geschenkt.
+                    Melde dich für unseren Newsletter an und nimm bis Ende des Jahres am Gewinnspiel teil. Deine Chance: <strong className="text-foreground">250 €</strong> gewinnen.
                   </p>
                   <motion.div
                     key={shake}
@@ -271,7 +271,7 @@ const NewsletterPopup = () => {
                       disabled={loading}
                       className="comic-btn h-auto w-full bg-secondary text-secondary-foreground py-3 px-5 text-sm font-black"
                     >
-                      {loading ? "..." : "TEILNEHMEN & 10% SPAREN"}
+                      {loading ? "..." : "JETZT TEILNEHMEN"}
                     </Button>
                   </form>
                   </motion.div>
@@ -284,8 +284,8 @@ const NewsletterPopup = () => {
                   </h3>
                   <p className="text-muted-foreground text-sm mb-6 leading-relaxed">
                     {alreadySubscribed
-                      ? "Diese E-Mail ist schon für unseren Newsletter angemeldet. Dein 10% Rabattcode ist aktiv und wird im Warenkorb angewendet."
-                      : "Vielen Dank! Du bist jetzt für das Gewinnspiel eingetragen und dein 10% Rabattcode ist direkt aktiv. Bitte bestätige noch kurz deine Anmeldung über den Link in unserer E-Mail, damit wir dir den Newsletter schicken dürfen."
+                      ? "Diese E-Mail ist schon für unseren Newsletter angemeldet. Rabattcodes kannst du selbst im Warenkorb eingeben."
+                      : "Vielen Dank! Du bist jetzt für das Gewinnspiel eingetragen und erhältst künftig Neuigkeiten von uns. Bitte bestätige noch kurz deine Anmeldung über den Link in unserer E-Mail, damit wir dir den Newsletter schicken dürfen."
                     }
                   </p>
                   <Button

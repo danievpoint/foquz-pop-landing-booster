@@ -8,18 +8,12 @@ import {
   setPendingDiscountCode,
 } from "@/lib/attribution";
 
-/**
- * /discount/:code – mirrors Shopify's discount links for a custom storefront.
- *
- * The code is applied to an existing Shopify cart (via cartDiscountCodesUpdate)
- * or stored until the cart is created. Afterwards the visitor is forwarded to
- * the (internal-only) `redirect` target with dt_id and tracking params intact.
- */
+/** Discount links prefill the cart field. Applying a discount always needs a customer click. */
 const DiscountRedirect = () => {
   const { code } = useParams<{ code: string }>();
   const location = useLocation();
   const navigate = useNavigate();
-  const { applyManualDiscountCode } = useCart();
+  const { openCart } = useCart();
   const handled = useRef(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -35,19 +29,19 @@ const DiscountRedirect = () => {
       return;
     }
 
-    // Stored until a cart exists; applied immediately when one already does.
+    // Store a suggestion without changing the applied discount.
     setPendingDiscountCode(normalized);
-    applyManualDiscountCode(normalized);
+    openCart(); // Prefill only; the customer must press ANWENDEN.
 
     const params = new URLSearchParams(location.search);
     const target = sanitizeInternalRedirect(params.get("redirect")) ?? "/";
     navigate(mergeTrackingParams(target, location.search), { replace: true });
-  }, [code, location.search, applyManualDiscountCode, navigate]);
+  }, [code, location.search, openCart, navigate]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-6 text-center">
       <p className="text-muted-foreground">
-        {error ?? "Rabattcode wird angewendet…"}
+        {error ?? "Rabattcode wird zur Eingabe vorbereitet…"}
       </p>
     </div>
   );

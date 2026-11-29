@@ -802,7 +802,7 @@ const ProductDetail = () => {
               {product.desc}
             </p>
 
-            <LooxRating productId={LOOX_SHOP_AGGREGATE_ID} className="mt-3 md:mt-3" />
+            {looxProductId && <LooxRating productId={looxProductId} className="mt-3 md:mt-3" />}
 
             <div className="flex flex-wrap gap-2 md:gap-2 mt-4 md:mt-5">
               {trustPillsWithIcons.map(({ label, icon: Icon }) => (

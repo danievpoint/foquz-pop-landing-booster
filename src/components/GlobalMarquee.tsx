@@ -1,7 +1,4 @@
 import { useLayoutEffect, useRef } from "react";
-import { DESIGN_START, BANNER_END } from "@/lib/blackFriday";
-import { useCampaignWindow } from "@/hooks/use-campaign-active";
-import BlackFridayCountdown from "@/components/BlackFridayCountdown";
 import MarqueeBar from "@/components/MarqueeBar";
 
 /**
@@ -15,7 +12,6 @@ import MarqueeBar from "@/components/MarqueeBar";
  *  --marquee-height = aktuell noch sichtbarer Teil (für Anker-Offsets)
  */
 const GlobalMarquee = () => {
-  const campaignActive = useCampaignWindow(DESIGN_START, BANNER_END);
   const ref = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
@@ -58,7 +54,7 @@ const GlobalMarquee = () => {
           willChange: "transform",
         }}
       >
-        {campaignActive ? <BlackFridayCountdown /> : <MarqueeBar />}
+        <MarqueeBar />
       </div>
     </>
   );

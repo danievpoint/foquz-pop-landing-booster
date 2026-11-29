@@ -13,7 +13,7 @@ const B2BAnfragen = () => (
         <p>FOQUZ steht für Qualität, Innovation und ein Produkt, das sich vom Gewohnten abhebt.</p>
         <p>Wenn Sie FOQUZ als Händler vertreiben oder eine individuelle B2B-Kooperation mit uns eingehen möchten, freuen wir uns darauf, von Ihnen zu hören.</p>
         <p>Für Händleranfragen, Großbestellungen und Kooperationen erreichen Sie uns unter:</p>
-        <p className="font-extrabold">office@foquz.de</p>
+        <p className="font-extrabold"><a href="mailto:office@foquz.de" className="underline underline-offset-4 hover:opacity-75">office@foquz.de</a></p>
       </div>
     </div>
     <Footer />

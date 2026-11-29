@@ -1,4 +1,5 @@
-import { useState, useRef } from "react";
+import { getPendingDiscountCode } from "@/lib/attribution";
+import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   X,
@@ -70,7 +71,6 @@ const CartDrawer = () => {
     count,
     total,
     discountedTotal,
-    hasNewsletterDiscount,
     discountCode,
     discountLines,
     discountCalculatedAtCheckout,
@@ -97,6 +97,9 @@ const CartDrawer = () => {
   } = useCart();
 
   const [codeInput, setCodeInput] = useState("");
+  useEffect(() => {
+    if (isOpen && !manualDiscountCode) setCodeInput(getPendingDiscountCode() ?? "");
+  }, [isOpen, manualDiscountCode]);
   const [isValidatingCode, setIsValidatingCode] = useState(false);
   const [codeError, setCodeError] = useState<string | null>(null);
   const carouselRef = useRef<HTMLDivElement | null>(null);
@@ -257,12 +260,7 @@ const CartDrawer = () => {
                       </button>
                     </div>
                   )}
-                  {hasNewsletterDiscount && (
-                    <div className="flex items-center gap-2 bg-green-100 border-2 border-green-400 rounded-xl px-4 py-2.5 mt-6 text-left">
-                      <Tag size={18} className="text-green-600 shrink-0" />
-                      <span className="text-green-800 font-bold text-sm">10% Newsletter-Rabatt aktiv ✓</span>
-                    </div>
-                  )}
+
                 </div>
               ) : (
                 <div className="px-4 sm:px-6 pt-2 md:pt-6 pb-3 space-y-2.5 md:space-y-5">
@@ -788,8 +786,6 @@ const CartDrawer = () => {
                 ) : checkoutUrl ? (
                   <a
                     href={checkoutUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
                     onClick={(event) => { event.preventDefault(); void checkout(); }}
                     onAuxClick={markCheckoutPending}
                     onContextMenu={markCheckoutPending}
