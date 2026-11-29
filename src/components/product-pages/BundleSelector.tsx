@@ -23,9 +23,10 @@ interface BundleSelectorProps {
   /** Wird nicht mehr benötigt – Sortenwechsel navigiert auf die Sortenseite. */
   onFlavorSelect?: (name: string) => void;
   className?: string;
+  showContents?: boolean;
 }
 
-export function BundleSelector({ bundles, selected, onSelect, selectedFlavor, onFlavorSelect, className = "" }: BundleSelectorProps) {
+export function BundleSelector({ bundles, selected, onSelect, selectedFlavor, onFlavorSelect, className = "", showContents = true }: BundleSelectorProps) {
   return (
     <div className={`space-y-4 pt-2 ${className}`}>
       {bundles.map((b) => {
@@ -114,7 +115,7 @@ export function BundleSelector({ bundles, selected, onSelect, selectedFlavor, on
                   BELIEBTESTE WAHL
                 </span>
               )}
-              {isSelected && <div className="mt-3"><SetFlavorPicker size={b.dosen} handle={b.id} /></div>}
+              {showContents && isSelected && <div className="mt-3"><SetFlavorPicker size={b.dosen} handle={b.id} /></div>}
             </div>
           );
         }
@@ -162,7 +163,7 @@ export function BundleSelector({ bundles, selected, onSelect, selectedFlavor, on
             </span>
             </button>
             {isSelected && b.dosen === 1 && <div className="mt-4 pl-2"><ProductFlavorSelector selected={selectedFlavor} setSize={b.label} /></div>}
-            {isSelected && b.dosen > 1 && <div className="mt-3"><SetFlavorPicker size={b.dosen} handle={b.id} /></div>}
+            {showContents && isSelected && b.dosen > 1 && <div className="mt-3"><SetFlavorPicker size={b.dosen} handle={b.id} /></div>}
           </div>
         );
       })}

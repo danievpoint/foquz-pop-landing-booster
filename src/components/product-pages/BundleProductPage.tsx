@@ -4,6 +4,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { useProductPage } from "@/hooks/useProductPage";
 import { FreeShippingStatus, ProductPageMedia, ProductPageMeta, ProductPageSticky, ProductPromise } from "@/components/product-pages/ShopIntegration";
+import { SetFlavorPicker } from "@/components/product-pages/SetFlavorPicker";
 import { BundleSelector } from "@/components/product-pages/BundleSelector";
 import LooxRating from "@/components/LooxRating";
 import LooxReviews from "@/components/LooxReviews";
@@ -91,7 +92,7 @@ const BundleProductInner = ({ config }: { config: BundleProductConfig }) => {
               </div>
 
               <h2 className="font-barlow font-extrabold text-base mb-3">DEIN SET WÄHLEN</h2>
-              <BundleSelector bundles={bundles} selected={bundle} onSelect={setBundle} selectedFlavor={sorte} onFlavorSelect={setSorte} className="mb-6" />
+              <BundleSelector showContents={false} bundles={bundles} selected={bundle} onSelect={setBundle} selectedFlavor={sorte} onFlavorSelect={setSorte} className="mb-6" />
 
               {/* Checkpoints */}
               <ul className="space-y-2 mb-5">
@@ -135,6 +136,7 @@ const BundleProductInner = ({ config }: { config: BundleProductConfig }) => {
                 <PaymentLogos compact size="md" />
               </div>
               <ProductPromise />
+              {selectedBundle.dosen > 1 && <div className="mt-4"><SetFlavorPicker size={selectedBundle.dosen} handle={selectedBundle.id} /></div>}
 
             </div>
           </div>
