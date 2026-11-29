@@ -4,6 +4,7 @@ import { useMoreBundles } from "@/components/product-pages/moreBundles";
 import { useSetSelection } from "@/hooks/useInitialSetSize";
 import { useViewContentPixel } from "@/hooks/useViewContentPixel";
 import { FreeShippingStatus, ProductPageMeta, ProductPageMedia, ProductPageSticky, ProductPromise } from "@/components/product-pages/ShopIntegration";
+import { SetFlavorPicker } from "@/components/product-pages/SetFlavorPicker";
 import { BundleSelector } from "@/components/product-pages/BundleSelector";
 import LooxRating from "@/components/LooxRating";
 import LooxReviews from "@/components/LooxReviews";
@@ -199,7 +200,7 @@ const PeachPartyInner = () => {
             </div>
 
             <h2 className="font-barlow font-extrabold text-base mb-3">DEIN SET WÄHLEN</h2>
-            <BundleSelector bundles={bundles} selected={bundle} onSelect={setBundle} selectedFlavor={sorte} onFlavorSelect={setSorte} className="mb-8" />
+            <BundleSelector showContents={false} bundles={bundles} selected={bundle} onSelect={setBundle} selectedFlavor={sorte} onFlavorSelect={setSorte} className="mb-8" />
 
             <p className="text-xs font-bold leading-relaxed mb-4">
               {isAvailable(selectedBundle.productName) === false ? "Aktuell ausverkauft" : isAvailable(selectedBundle.productName) === true ? "Verfügbar ⚡ · AUF LAGER — in 2 bis 5 Werktagen bei dir" : "Lieferzeit: 2 bis 5 Werktage"} <span className="font-semibold text-muted-foreground">· inkl. MwSt.</span>
@@ -231,6 +232,7 @@ const PeachPartyInner = () => {
               <PaymentLogos compact size="md" />
             </div>
             <ProductPromise />
+            {selectedBundle.dosen > 1 && <div className="mt-4"><SetFlavorPicker size={selectedBundle.dosen} handle={selectedBundle.id} /></div>}
 
           </div>
           </div>
