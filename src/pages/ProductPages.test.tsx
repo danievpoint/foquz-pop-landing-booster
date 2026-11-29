@@ -87,8 +87,15 @@ describe("Imported product pages keep Shopify identities", () => {
   it('switches product content and cart identity with the flavor selector', () => {
     page();
     fireEvent.click(screen.getByRole('button', { name: /^1 DOSE/ }));
+    expect(screen.queryByRole('button', { name: /THAI STYLE Kräuter/ })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Sorte wählen: PEACH PARTY' }));
     fireEvent.click(screen.getByRole('button', { name: /THAI STYLE Kräuter/ }));
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('THAI STYLE');
+    expect(screen.getByRole('button', { name: 'Sorte wählen: THAI STYLE' })).toHaveAttribute('aria-expanded', 'false');
+    fireEvent.click(screen.getByRole('button', { name: 'Sorte wählen: THAI STYLE' }));
+    fireEvent.keyDown(screen.getByRole('group', { name: 'Sorten zur Auswahl' }), { key: 'Escape' });
+    expect(screen.getByRole('button', { name: 'Sorte wählen: THAI STYLE' })).toHaveFocus();
+    fireEvent.click(screen.getByRole('button', { name: 'Sorte wählen: THAI STYLE' }));
     fireEvent.click(screen.getByRole('button', { name: /LEMON BREEZY Zitrone/ }));
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('LEMON BREEZY');
     fireEvent.click(screen.getByRole('button', { name: 'KURZ RIECHEN, AB AUF WOLKE 7' }));
