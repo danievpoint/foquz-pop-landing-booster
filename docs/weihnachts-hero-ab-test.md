@@ -12,6 +12,8 @@ Experiment: `xmas-hero-2026-v1`, eingerichtet am 29.11.2026.
 
 Im [Lovable-Projekt](https://lovable.dev/projects/b5557d7b-5c75-4f8c-a157-bc62ed2bc935) unter Cloud die private Tabelle `hero_experiment_events` auswerten. Die fertige Abfrage liegt in `scripts/hero-experiment-report.sql`; sie lässt sich auch hier im FOQUZ-Chat über den verbundenen Lovable-Zugang ausführen. Es gibt bewusst keine öffentlich lesbare Statistik und kein neues öffentliches Admin-Dashboard.
 
+Direkte Repository-Links: [Auswertungsabfrage](https://github.com/danievpoint/foquz-pop-landing-booster/blob/neuesorten/scripts/hero-experiment-report.sql). Im Lovable-Projekt „Cloud“ → „Database“ → `hero_experiment_events` öffnen; für die zusammengefassten Zahlen die Abfrage im SQL-Editor ausführen. Alternativ im FOQUZ-Chat „Zeig mir die aktuelle Weihnachts-A/B-Auswertung“ schreiben.
+
 Die Abfrage liefert je Variante und Geräteklasse:
 
 | Kennzahl | Definition |
@@ -35,3 +37,9 @@ Erst nach ausreichenden Daten bewerten, mindestens einen vollständigen Wochenzy
 ## Technische Prüfung
 
 Produktionsbuild, TypeScript und Tests prüfen Zuordnung, Einwilligung, Vorschau-Ausschluss, Deduplizierung und beide Checkout-Wege. Die produktive Messfunktion wurde anonym mit Testdaten auf Annahme und Deduplizierung geprüft; öffentliche Leserechte sind gesperrt. Die synthetischen Messdaten wurden anschließend entfernt. Shopify hat die Warenkorbattribute zurückgegeben. Es wurde keine Bestellung ausgelöst; der Eingang der Attribute an einer bezahlten Bestellung ist damit noch nicht praktisch nachgewiesen.
+
+## Layoutkorrektur am 29.11.2026
+
+Versandbanner nun auf beiden Geräteklassen oben zentriert; mobile Bildposition und Textbreite korrigiert, Unterzeile schwarz konturiert. Änderungen betreffen beide Varianten gleich. Bei Vergleichen über diese Veröffentlichung hinweg berücksichtigen, dass davor ein anderes mobiles Layout ausgeliefert wurde.
+
+Erste Auswertung vor dieser Korrektur: A 1 gemessener Besucher, B 3; A 0 / B 1 Warenkorb- und Checkout-Besucher. Nur 4 Besucher insgesamt: kein belastbarer Gewinner. Ein Checkout-Start belegt keinen Kauf.

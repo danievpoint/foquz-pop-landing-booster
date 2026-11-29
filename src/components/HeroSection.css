@@ -4,39 +4,39 @@
   overflow: hidden;
   padding-top: calc(var(--hero-nav-height, 71px) - 1px);
 }
-.foquz-hero-scene { position: relative; container-type: inline-size; aspect-ratio: 390 / 717; overflow: hidden; background: hsl(var(--background)); transition: opacity .5s; }
-.foquz-hero-art { display: block; position: absolute; inset: 0; width: 100%; height: auto; transform: translateY(-21.03cqw); }
-.foquz-hero-copy { position: absolute; top: 1%; left: 4.1%; right: 4.1%; }
+.foquz-hero-scene { position: relative; container-type: inline-size; aspect-ratio: 390 / 800; overflow: hidden; background: hsl(var(--background)); transition: opacity .5s; }
+.foquz-hero-art { display: block; position: absolute; inset: 0; width: 100%; height: auto; transform: none; }
+.foquz-hero-copy { position: absolute; top: 13cqw; left: 4.1%; right: 4.1%; }
 .foquz-hero-title { font-size: 9.5cqw; line-height: 1.05; margin-bottom: 3cqw; }
 .foquz-hero-title span { display: block; white-space: nowrap; }
-.foquz-hero-subtitle { font-size: 4cqw; line-height: 1.35; font-weight: 900; text-transform: uppercase; margin-bottom: 4cqw; }
+.foquz-hero-subtitle { max-width: 74cqw; font-size: 3.7cqw; line-height: 1.35; font-weight: 900; text-transform: uppercase; margin-bottom: 4cqw; }
 .foquz-hero-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 2cqw; }
 .foquz-hero-actions .comic-btn { font-size: 3.6cqw; padding: 2.6cqw 6cqw; font-weight: 900; line-height: 1.2; white-space: nowrap; }
-.foquz-hero-shipping-mobile { display: table; margin-left: auto; margin-right: auto; background: white; border-radius: 999px; padding: 1.5cqw 3cqw; margin-bottom: 4cqw; font-size: 2.8cqw; font-weight: 700; }
-.foquz-hero-shipping-mobile strong { color: hsl(var(--primary)); text-transform: uppercase; }
-.foquz-hero-shipping-desktop { display: none; }
 @media (min-width: 768px) { .foquz-hero { --hero-nav-height: 79px; } }
 @media (min-width: 1024px) { .foquz-hero { --hero-nav-height: 83px; } }
 @media (min-width: 768px) {
   .foquz-hero-scene { aspect-ratio: 1920 / 800; }
   .foquz-hero-art { transform: none; }
-  .foquz-hero-copy { top: 5%; left: 7.3%; right: auto; }
+  .foquz-hero-copy { top: 14%; left: 7.3%; right: auto; }
   .foquz-hero-title { font-size: 4.2cqw; line-height: .98; margin-bottom: 1.3cqw; }
   .foquz-hero-subtitle { font-size: 1.3cqw; margin-bottom: 1.4cqw; }
   .foquz-hero-actions { flex-direction: row; gap: 1cqw; }
   .foquz-hero-actions .comic-btn { font-size: .95cqw; padding: .8cqw 1.6cqw; }
-  .foquz-hero-shipping-mobile { display: none; }
-  .foquz-hero-shipping-desktop { display: block; color: white; font-size: .8cqw; font-weight: 700; margin-top: 1cqw; }
 }
 @media (min-width: 768px) and (max-width: 1199px) {
-  .foquz-hero-copy { top: 5%; }
+  .foquz-hero-copy { top: 14%; }
   .foquz-hero-title { font-size: 4cqw; margin-bottom: 1cqw; }
   .foquz-hero-subtitle { font-size: 1.35cqw; line-height: 1.25; margin-bottom: 1cqw; }
   .foquz-hero-actions { gap: 1cqw; }
   .foquz-hero-actions .comic-btn { font-size: max(10px, 1cqw); padding: .65cqw 1.3cqw; box-shadow: 3px 3px 0 #000; }
-  .foquz-hero-shipping-desktop { font-size: max(9px, .85cqw); margin-top: .9cqw; }
 }
 @media (prefers-reduced-motion: reduce) { .foquz-hero-scene { transition: none; } }
 
-/* Keep white copy readable over the stars and Santa hat in both test variants. */
-.foquz-hero-subtitle { text-shadow: 0 1px 2px #000, 0 0 5px #000; }
+/* Outline paints behind the white fill, retaining crisp, readable letterforms. */
+.foquz-hero-subtitle { -webkit-text-stroke: .075em #000; paint-order: stroke fill; text-shadow: 0 .06em .04em #000; }
+.foquz-hero-shipping { position: absolute; z-index: 1; top: 2cqw; left: 50%; transform: translateX(-50%); width: max-content; max-width: 94%; margin: 0; background: #fff; color: #000; border-radius: 999px; padding: 1.5cqw 3cqw; font-size: 2.8cqw; line-height: 1.25; font-weight: 700; text-align: center; }
+.foquz-hero-shipping strong { color: hsl(var(--primary)); text-transform: uppercase; }
+@media (min-width: 768px) {
+  .foquz-hero-shipping { top: .65cqw; padding: .35cqw 1.1cqw; font-size: clamp(10px, .8cqw, 16px); }
+  .foquz-hero-subtitle { max-width: none; }
+}

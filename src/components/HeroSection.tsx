@@ -100,14 +100,14 @@ const HeroSection = () => {
             alt="FOQUZ Riechdosen: Watermelon Flex, Blueberry Flow, Thai Style, Lemon Breezy und Peach Party"
             loading="eager" fetchPriority="high" decoding="async" />
         </picture>
+        <p className="foquz-hero-shipping"><strong>Versandkostenfrei</strong> ab 29€ nach DE &amp; AT</p>
         <div className="foquz-hero-copy">
-          <p className="foquz-hero-shipping-mobile"><strong>Versandkostenfrei</strong> ab 29€ nach DE &amp; AT</p>
           <h1 className="foquz-hero-title text-primary-foreground text-pop">
             <span>KURZ RIECHEN.</span>
             <span className="text-secondary">AB AUF WOLKE 7.</span>
           </h1>
           <p className="foquz-hero-subtitle text-primary-foreground">
-            Deine Riechdose für den Frischemoment mit<br />echten Kräutern &amp; Menthol.
+            Deine Riechdose für den Frischemoment mit{" "}<br className="hidden md:block" />echten Kräutern &amp; Menthol.
           </p>
           <div className="foquz-hero-actions">
             <Link onClick={() => void trackHeroEvent("hero_click")} to={`/produkt/${featuredBundle.handle}`}
@@ -115,7 +115,6 @@ const HeroSection = () => {
             <a href="#sorten" onClick={(e) => { e.preventDefault(); void trackHeroEvent("hero_click"); scrollToSection("#sorten"); }}
               className="comic-btn bg-card text-foreground">EINZELN KAUFEN</a>
           </div>
-          <p className="foquz-hero-shipping-desktop"><strong>Versandkostenfrei</strong> ab 29€ nach DE &amp; AT</p>
         </div>
       </div>
     </section>

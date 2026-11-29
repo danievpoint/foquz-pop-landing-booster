@@ -87,7 +87,7 @@ const BundleProductInner = ({ config }: { config: BundleProductConfig }) => {
 
               {/* Bewertung */}
               <div className="flex items-center justify-start gap-2 mt-4">
-                {shop.productId && <LooxRating productId={shop.productId} />}
+                <LooxRating bundleHandle={config.handle ?? "classic-starter"} />
               </div>
 
               <h2 className="font-barlow font-extrabold text-base mb-3">DEIN SET WÄHLEN</h2>

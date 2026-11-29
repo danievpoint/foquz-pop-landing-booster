@@ -1,3 +1,5 @@
+import { ALL_FIXED_BUNDLES, products, newFlavorProducts } from "@/data/products";
+import { SHOPIFY_PRODUCT_ID_BY_HANDLE } from "./shopify";
 import { storefrontApiRequest } from "./shopify";
 
 export interface ProductRating { rating: number; count: number }
@@ -38,4 +40,22 @@ export async function fetchProductRating(productId: string): Promise<ProductRati
   })();
   pending.set(productId, request);
   return request;
+}
+
+/** Each distinct flavour counts once, even in a box with two cans per flavour. */
+export function combineRatings(ratings: Array<ProductRating | null>): ProductRating | null {
+  if (!ratings.length || ratings.some(r => !r)) return null;
+  const values = ratings as ProductRating[];
+  const count = values.reduce((sum, r) => sum + r.count, 0);
+  return { rating: Math.round(values.reduce((sum, r) => sum + r.rating * r.count, 0) / count * 10) / 10, count };
+}
+export async function fetchBundleRating(handle: string): Promise<ProductRating | null> {
+  const bundle = ALL_FIXED_BUNDLES.find(b => b.handle === handle);
+  if (!bundle) return null;
+  const ids = Object.keys(bundle.mix).map(flavour => {
+    const product = [...products, ...newFlavorProducts].find(p => p.name === flavour);
+    return product ? SHOPIFY_PRODUCT_ID_BY_HANDLE[product.handle] : undefined;
+  });
+  if (ids.some(id => !id)) return null;
+  return combineRatings(await Promise.all([...new Set(ids)].map(id => fetchProductRating(id!))));
 }
