@@ -27,13 +27,13 @@ const Index = () => {
           <BundleSection />
         </Suspense>
         <Suspense fallback={<SectionFallback />}>
-          <LooxReviews />
-        </Suspense>
-        <Suspense fallback={<SectionFallback />}>
           <HowToSection />
         </Suspense>
         <Suspense fallback={<SectionFallback />}>
           <WhyFoquzSection />
+        </Suspense>
+        <Suspense fallback={<SectionFallback />}>
+          <LooxReviews />
         </Suspense>
         <Suspense fallback={<SectionFallback />}>
           <FaqSection />
