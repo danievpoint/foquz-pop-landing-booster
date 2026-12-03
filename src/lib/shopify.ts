@@ -3,6 +3,8 @@ import { fixedDiscountRule } from "./discountRules";
 import { ONLINE_BUNDLES, ONLINE_STORE_ORIGIN, refreshOnlineBundles } from "@/lib/bundleOnline";
 import { toast } from "sonner";
 import { getCreator, getDtId } from "./attribution";
+import { CAMPAIGN_ONLINE_STORE_GIDS, CAMPAIGN_VARIANT_GIDS } from "@/campaign/config";
+import { campaignOrderAttributes, campaignUtmParams } from "@/campaign/attribution";
 import watermelonVorteile from "@/assets/foquz_product_image_watermelon_vorteile.png.asset.json";
 import watermelonInhaltsstoffe from "@/assets/foquz_product_image_watermelon_inhaltsstoffe.webp.asset.json";
 import blueberryVorteile from "@/assets/foquz_product_image_blueberry_vorteile.png.asset.json";
@@ -117,6 +119,8 @@ export const VARIANT_GID_BY_ID: Record<string, string> = {
   // Gratis-Zugaben – werden ausschließlich automatisch zum Power Bundle gelegt
   "gift-nasenstripes": "gid://shopify/ProductVariant/55135961514326",
   "gift-sticker": "gid://shopify/ProductVariant/55135962988886",
+  // Kampagnen-Bundles Dez. 2026 (nur sobald die Produkte angelegt und in src/campaign/config.ts eingetragen sind)
+  ...CAMPAIGN_VARIANT_GIDS,
 };
 
 const ALLOCATION_FIELDS = `
@@ -245,7 +249,7 @@ export async function createShopifyCheckout(
   // Persist Collabs attribution on the cart so it reaches the Shopify order.
   const dtId = getDtId();
   const creator = getCreator();
-  const attributes: Array<{ key: string; value: string }> = heroOrderAttributes();
+  const attributes: Array<{ key: string; value: string }> = [...heroOrderAttributes(), ...campaignOrderAttributes()];
   if (dtId) attributes.push({ key: "dt_id", value: dtId });
   if (creator) attributes.push({ key: "creator", value: creator });
   if (attributes.length > 0) input.attributes = attributes;
@@ -583,7 +587,7 @@ export const BUNDLE_VARIANT_BY_NAME: Record<string, string> = Object.fromEntries
   ONLINE_BUNDLES.map((b) => [b.title, `gid://shopify/ProductVariant/${b.variantId}`]),
 );
 
-export const ONLINE_STORE_BUNDLE_VARIANTS = new Set(Object.values(BUNDLE_VARIANT_BY_NAME));
+export const ONLINE_STORE_BUNDLE_VARIANTS = new Set([...Object.values(BUNDLE_VARIANT_BY_NAME), ...CAMPAIGN_ONLINE_STORE_GIDS]);
 
 const numericId = (gid: string) => gid.split("/").pop() ?? gid;
 
@@ -614,5 +618,7 @@ export function buildOnlineStoreCartPermalink(lines: CheckoutLine[], discountCod
   if (dtId) { url.searchParams.set("attributes[dt_id]", dtId); url.searchParams.set("dt_id", dtId); }
   if (creator) url.searchParams.set("attributes[creator]", creator);
   for (const { key, value } of heroOrderAttributes()) url.searchParams.set(`attributes[${key}]`, value);
+  for (const { key, value } of campaignOrderAttributes()) url.searchParams.set(`attributes[${key}]`, value);
+  for (const [key, value] of campaignUtmParams()) url.searchParams.set(key, value);
   return url.toString();
 }

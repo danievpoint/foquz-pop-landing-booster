@@ -1,6 +1,7 @@
 import type { CartItem } from "@/contexts/CartContext";
 import { VARIANT_GID_BY_ID } from "@/lib/shopify";
 import { isSoldOutSingleItem } from "@/lib/singleSalePolicy";
+import { tierByCartId } from "@/campaign/config";
 
 export const CART_STORAGE_KEY = "foquz_cart_v1";
 export const CHECKOUT_PENDING_KEY = "foquz_checkout_snapshot_v1";
@@ -100,6 +101,7 @@ export function readStoredCart(): { items: CartItem[]; prioShipping: boolean } {
           candidate.price = legacy === 3 ? 21.9 : legacy === 5 ? 34.9 : 59.9;
         } else if (singleName) { candidate.id = singleName; candidate.price = 7.49; }
         else if (giftIds.includes(candidate.id)) { continue; }
+        else if (tierByCartId(candidate.id)) { candidate.price = tierByCartId(candidate.id)!.price; }
         else if (candidate.id.startsWith("free:") && FLAVORS.includes(candidate.id.slice(5))) { candidate.price = 0; candidate.qty = 1; }
         else continue;
       }

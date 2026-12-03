@@ -1,4 +1,5 @@
 import { HERO_CHANGE, heroOrderAttributes, trackHeroEvent } from "@/lib/heroExperiment";
+import { CAMPAIGN_ATTRIBUTION_CHANGE, campaignOrderAttributes } from "@/campaign/attribution";
 import { navigateToCheckout } from "@/lib/checkoutNavigation";
 import { fetchOnlineCartQuote, type OnlineCartQuote } from "@/lib/onlineCartQuote";
 import { fixedDiscountRule } from "@/lib/discountRules";
@@ -231,11 +232,15 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
   const [lastAddedProductId, setLastAddedProductId] = useState<string | null>(null);
   const [addToCartTimestamp, setAddToCartTimestamp] = useState(0);
   const [isCheckingOut, setIsCheckingOut] = useState(false);
-  const [attributionKey, setAttributionKey] = useState(() => JSON.stringify(heroOrderAttributes()));
+  const [attributionKey, setAttributionKey] = useState(() => JSON.stringify([heroOrderAttributes(), campaignOrderAttributes()]));
   useEffect(() => {
-    const update = () => setAttributionKey(JSON.stringify(heroOrderAttributes()));
+    const update = () => setAttributionKey(JSON.stringify([heroOrderAttributes(), campaignOrderAttributes()]));
     window.addEventListener(HERO_CHANGE, update);
-    return () => window.removeEventListener(HERO_CHANGE, update);
+    window.addEventListener(CAMPAIGN_ATTRIBUTION_CHANGE, update);
+    return () => {
+      window.removeEventListener(HERO_CHANGE, update);
+      window.removeEventListener(CAMPAIGN_ATTRIBUTION_CHANGE, update);
+    };
   }, []);
   const [checkoutRetry, setCheckoutRetry] = useState(0);
   const [checkoutUrl, setCheckoutUrl] = useState<string | null>(null);

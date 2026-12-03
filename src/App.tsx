@@ -7,6 +7,11 @@ const ThaiStyle = lazy(() => import("./pages/ThaiStyle"));
 const LemonBreezy = lazy(() => import("./pages/LemonBreezy"));
 const WatermelonFlex = lazy(() => import("./pages/WatermelonFlex"));
 const BlueberryFlow = lazy(() => import("./pages/BlueberryFlow"));
+// Kampagnenseiten Dez. 2026 (nicht verlinkt, noindex) – siehe src/campaign/config.ts
+const XmasOfferPage = lazy(() => import("./campaign/pages/CampaignRoutes").then((m) => ({ default: m.XmasOfferPage })));
+const GamingOfferPage = lazy(() => import("./campaign/pages/CampaignRoutes").then((m) => ({ default: m.GamingOfferPage })));
+const Listicle15UhrPage = lazy(() => import("./campaign/pages/CampaignRoutes").then((m) => ({ default: m.Listicle15UhrPage })));
+const ListicleThailandPage = lazy(() => import("./campaign/pages/CampaignRoutes").then((m) => ({ default: m.ListicleThailandPage })));
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import PullToRefresh from "@/components/PullToRefresh";
@@ -96,6 +101,10 @@ const App = () => {
                 <Route path="/anleitung" element={<Anleitung />} />
                 <Route path="/hilfe" element={<HelpCenter />} />
                 <Route path="/faq" element={<Faq />} />
+                <Route path="/xmas" element={<XmasOfferPage />} />
+                <Route path="/gaming" element={<GamingOfferPage />} />
+                <Route path="/magazin/15-uhr-tief" element={<Listicle15UhrPage />} />
+                <Route path="/magazin/thailand" element={<ListicleThailandPage />} />
                 <Route path="/produkt/peach-party" element={<PeachParty />} />
                 <Route path="/produkte/peach-party" element={<PeachParty />} />
                 <Route path="/produkt/thai-style" element={<ThaiStyle />} />
