@@ -27,7 +27,7 @@ Phasen testen: `?phase=xmas`, `?phase=clearance`, `?datum=2026-12-18`.
 - [ ] „Erst in 30 Tagen zahlen“ (`showPayLater`)
 - [ ] Erweiterte Garantie (`showExtendedGuarantee`)
 - [ ] Aktuelle Loox-Zahl und Schnitt (`reviews`, Stand bisher 4,4 / 96 / 14.10.2026)
-- [ ] Seiten A–D freigeben (`published.xmas`, `.gaming`, `.listicle15Uhr`, `.thailand`)
+- [x] Seiten A–D freigeben (`published.xmas`, `.gaming`, `.listicle15Uhr`, `.thailand`)
 - [ ] Weiterleitung tag-wach.de → `/magazin/15-uhr-tief` (erst nach Freigabe von Seite C) (dort nichts geändert)
 
 ## Bilder

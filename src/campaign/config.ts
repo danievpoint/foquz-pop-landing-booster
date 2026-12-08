@@ -104,10 +104,10 @@ export const CAMPAIGN = {
    * sonst Weiterleitung auf die Startseite. Erst nach Kais Freigabe auf `true` setzen.
    */
   published: {
-    xmas: false,
-    gaming: false,
-    listicle15Uhr: false,
-    thailand: false,
+    xmas: true,
+    gaming: true,
+    listicle15Uhr: true,
+    thailand: true,
   },
 
   tiers: [
