@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
 import { Navigate, useLocation } from "react-router-dom";
 import { CAMPAIGN } from "../config";
-import OfferPage from "./OfferPage";
+import CampaignProductPage from "./CampaignProductPage";
 import ListiclePage from "./ListiclePage";
-import { GAMING_CONTENT, XMAS_CONTENT } from "./offerContent";
+import { GAMING_PRODUCT, XMAS_PRODUCT } from "./productContent";
 import { LISTICLE_15UHR, LISTICLE_THAILAND } from "./listicleContent";
 
 /**
@@ -19,13 +19,13 @@ const DraftGate = ({ published, children }: { published: boolean; children: Reac
 /** Seite A: foquz.de/xmas */
 export const XmasOfferPage = () => (
   <DraftGate published={CAMPAIGN.published.xmas}>
-    <OfferPage content={XMAS_CONTENT} />
+    <CampaignProductPage content={XMAS_PRODUCT} />
   </DraftGate>
 );
 /** Seite B: foquz.de/gaming */
 export const GamingOfferPage = () => (
   <DraftGate published={CAMPAIGN.published.gaming}>
-    <OfferPage content={GAMING_CONTENT} />
+    <CampaignProductPage content={GAMING_PRODUCT} />
   </DraftGate>
 );
 /** Seite C: foquz.de/magazin/15-uhr-tief */

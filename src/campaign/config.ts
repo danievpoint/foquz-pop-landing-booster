@@ -118,7 +118,7 @@ export const CAMPAIGN = {
       name: { xmas: "Probier-Duo", clearance: "Probier-Duo" },
       blueberry: 1,
       watermelon: 1,
-      price: 9.9,
+      price: 10.9,
       compareAt: 14.98,
       freeShipping: false,
       variantId: "57096469643606", // Shopify-Produkt 11544672272726 (nicht gelistet)
@@ -132,7 +132,7 @@ export const CAMPAIGN = {
       name: { xmas: "Xmas-Box", clearance: "Vorrats-Box" },
       blueberry: 4,
       watermelon: 4,
-      price: 34.9,
+      price: 39.9,
       compareAt: 59.92,
       freeShipping: true,
       variantId: "57096473346390", // Shopify-Produkt 11544673911126 (nicht gelistet)
@@ -146,7 +146,7 @@ export const CAMPAIGN = {
       name: { xmas: "Wichtel-Vorrat", clearance: "Wichtel-Vorrat" },
       blueberry: 6,
       watermelon: 6,
-      price: 49.9,
+      price: 58.9,
       compareAt: 89.88,
       freeShipping: true,
       variantId: "57096476819798", // Shopify-Produkt 11544674238806 (nicht gelistet)

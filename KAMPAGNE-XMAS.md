@@ -1,17 +1,19 @@
 # Kampagne Dezember 2026: vier Landingpages
 
-Code liegt auf `kampagne-xmas`, `main` und `neuesorten` (Live-Zweig, mit Lovable synchronisiert). Auf foquz.de ist nichts veröffentlicht, bis jemand in Lovable „Publish“ drückt; auch dann bleiben die Seiten über `published` gesperrt.
+Code liegt auf `kampagne-xmas`, `main` und `neuesorten` (Live-Zweig, mit Lovable synchronisiert). Live geht ein Stand erst, wenn jemand in Lovable „Publish“ drückt.
 
 | Seite | Pfad | Vorlage |
 |---|---|---|
-| A Xmas-Box | `/xmas?vorschau=1` | `src/campaign/pages/OfferPage.tsx` + `offerContent.tsx` |
-| B Gaming | `/gaming?vorschau=1` | dieselbe Vorlage, andere Inhalte |
-| C Listicle 15-Uhr-Tief | `/magazin/15-uhr-tief?vorschau=1` | `src/campaign/pages/ListiclePage.tsx` + `listicleContent.tsx` |
-| D Listicle Thailand (Entwurf) | `/magazin/thailand?vorschau=1` | dieselbe Vorlage |
+| A Xmas-Box | `/xmas` | `src/campaign/pages/CampaignProductPage.tsx` + `productContent.tsx` (Aufbau wie `/produkt/watermelon-flex`) |
+| B Gaming | `/gaming` | dieselbe Vorlage + eigene Gaming-Sektion unter dem Kaufbereich |
+| C Listicle 15-Uhr-Tief | `/magazin/15-uhr-tief` | `src/campaign/pages/ListiclePage.tsx` + `listicleContent.tsx` |
+| D Listicle Thailand | `/magazin/thailand` | dieselbe Vorlage |
 
-**Alle vier Seiten sind Entwürfe** (`published` in `config.ts`): nur mit `?vorschau=1` sichtbar, sonst Weiterleitung auf die Startseite. Freischalten je Seite nach Kais Freigabe.
+Alle vier Seiten sind freigegeben (`published` in `config.ts`; `false` = nur mit `?vorschau=1`).
 
-Alle Seiten: `noindex, nofollow`, nirgends verlinkt, nicht in der Sitemap, Menü nur Logo + Warenkorb.
+Alle Seiten: `noindex, nofollow`, nirgends verlinkt, nicht in der Sitemap. A und B haben das normale Shop-Menü wie die Produktseiten, C und D nur Logo + Warenkorb.
+
+**Preise (Stand 08.12.):** Probier-Duo 10,90 € (statt 14,98 €), Xmas-Box 39,90 € (statt 59,92 €), Wichtel-Vorrat 58,90 € (statt 89,88 €). Die Shopify-Bundles (Status „nicht gelistet“, nur Kanal Onlineshop) müssen dieselben Preise haben.
 
 **Zentrale Konfiguration:** `src/campaign/config.ts` (Preise, Streichpreise, Produkt-IDs, Phase, Fristen, Bestand, Weihnachtsextra, abschaltbare Zeilen, Bewertungszahlen).
 Phasen testen: `?phase=xmas`, `?phase=clearance`, `?datum=2026-12-18`.
@@ -32,15 +34,13 @@ Phasen testen: `?phase=xmas`, `?phase=clearance`, `?datum=2026-12-18`.
 
 ## Bilder
 
-Statt Platzhaltern stehen jetzt vorhandene FOQUZ-Motive und illustrierte Grafiken (`src/campaign/components/BrandGraphic.tsx`: Markenfarbe, Rasterpunkte, Symbole, Produktdose). Echte Fotos ersetzen sie später; Name und Motiv-Briefing stehen weiter im Inhalt (`placeholder`).
-
-- `/xmas` Einstieg: Lifestylefoto Watermelon Flex (Shopify-Dateien)
-- `/gaming` Einstieg: Lifestylefoto Blueberry Flow (`public/images/product-pages/blueberry-lifestyle.webp`)
-- Anlässe `/xmas` und `/gaming` (je 5): Grafiken mit Symbol und Dose; Foto-Wunsch je 800 × 1000 (`xmas-anlass-*`, `gaming-anlass-*`)
-- `/magazin/thailand` Einstieg: Grafik „Alltag in Thailand“; Foto-Wunsch `thailand-hero` 1080 × 720
-- `/magazin/thailand` nach Punkt 4: Lifestylefoto Blueberry Flow statt Ya-Dom-Foto; Foto-Wunsch `thailand-ya-dom` (lizenziert)
-- In den Shopify-Dateien gibt es keine Szenen-Fotos (Büro, Gym, Gaming, Thailand), nur Produkt- und Bundle-Bilder.
-- optional: kurzes Video „Dose öffnen, riechen“ für den Einstieg von `/xmas`
+- `/xmas` und `/gaming`: Galerie mit den FOQUZ-Lifestylefotos (Watermelon, Blueberry) und den Dosen; die Anlass-Karten mit Grafiken sind entfernt.
+- Kein Sorten-Banner auf A/B: Die Banner der Produktseiten tragen „Fruchtig abheben“ bzw. „Fokus finden“, beides schließt das Briefing aus.
+- Stockfotos (Unsplash-Lizenz, kostenlos kommerziell nutzbar, eingebunden über images.unsplash.com, mit Quellenangabe):
+  - `/magazin/15-uhr-tief` Einstieg: Vitaly Gariev, unsplash.com/de/fotos/bl7h_R-PKpU
+  - `/magazin/thailand` Einstieg: Kelvin Zyteng, unsplash.com/de/fotos/73sfSt2tjY4
+  - `/gaming` Gaming-Sektion: ELLA DON, unsplash.com/de/fotos/Pk6Y3yVVNz4
+- `/magazin/thailand` nach Punkt 4 (Ya Dom): Lifestylefoto Blueberry Flow.
 
 ## Pixel und Zustimmung (Prüfauftrag)
 

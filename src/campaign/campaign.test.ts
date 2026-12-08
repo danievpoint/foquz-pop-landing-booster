@@ -17,7 +17,7 @@ describe("Kampagnen-Konfiguration", () => {
   });
 
   it("Preis je Dose wie im Briefing", () => {
-    expect(CAMPAIGN.tiers.map(tierPerCan)).toEqual([4.95, 4.36, 4.16]);
+    expect(CAMPAIGN.tiers.map(tierPerCan)).toEqual([5.45, 4.99, 4.91]);
   });
 
   it("Xmas-Box ist vorausgewählt", () => {

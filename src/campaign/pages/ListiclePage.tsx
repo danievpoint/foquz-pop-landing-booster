@@ -31,7 +31,7 @@ export type Block =
   | { type: "checklist"; title: string; points: Array<{ title: string; text: string }> }
   | { type: "methods"; title: string; criteria: string[]; rows: Array<{ label: string; values: Array<"y" | "n" | "~">; highlight?: boolean }>; note?: string }
   | { type: "h2"; text: string }
-  | { type: "image"; src?: string; alt: string; caption?: string; placeholder?: { name: string; width: number; height: number; motif: string }; graphic?: { icons: LucideIcon[]; tone: GraphicTone; can?: GraphicCan; heading?: string } }
+  | { type: "image"; src?: string; alt: string; caption?: string; credit?: { name: string; url: string }; placeholder?: { name: string; width: number; height: number; motif: string }; graphic?: { icons: LucideIcon[]; tone: GraphicTone; can?: GraphicCan; heading?: string } }
   | { type: "offer" };
 
 export interface ListicleContent {
@@ -50,15 +50,20 @@ export interface ListicleContent {
 const Mark = ({ v }: { v: "y" | "n" | "~" }) =>
   v === "y" ? <Check className="mx-auto h-5 w-5 text-green-700" aria-label="ja" /> : v === "n" ? <X className="mx-auto h-5 w-5 text-red-600" aria-label="nein" /> : <span aria-label="teilweise">~</span>;
 
+const isUnsplash = (src: string) => src.startsWith("https://images.unsplash.com/");
+/** Bild-URL in Breite w: Unsplash (3:2 zugeschnitten) oder Shopify-CDN. */
+const sized = (src: string, w: number) =>
+  isUnsplash(src) ? `${src}?auto=format&fit=crop&q=75&w=${w}&h=${Math.round((w * 2) / 3)}` : `${src}&width=${w}`;
+
 const ArticleImage = ({ b, priority = false }: { b: Extract<Block, { type: "image" }>; priority?: boolean }) => (
   <figure className="my-6">
     {b.src ? (
       <img
-        src={`${b.src}&width=750`}
-        srcSet={`${b.src}&width=480 480w, ${b.src}&width=750 750w, ${b.src}&width=1080 1080w`}
+        src={sized(b.src, 750)}
+        srcSet={`${sized(b.src, 480)} 480w, ${sized(b.src, 750)} 750w, ${sized(b.src, 1080)} 1080w`}
         sizes="(max-width: 680px) 100vw, 640px"
         width={750}
-        height={750}
+        height={isUnsplash(b.src) ? 500 : 750}
         alt={b.alt}
         loading={priority ? "eager" : "lazy"}
         fetchPriority={priority ? "high" : "auto"}
@@ -70,7 +75,20 @@ const ArticleImage = ({ b, priority = false }: { b: Extract<Block, { type: "imag
     ) : (
       b.placeholder && <ImagePlaceholder {...b.placeholder} />
     )}
-    {b.caption && <figcaption className="mt-2 text-sm text-foreground/65">{b.caption}</figcaption>}
+    {(b.caption || b.credit) && (
+      <figcaption className="mt-2 text-sm text-foreground/65">
+        {b.caption}
+        {b.credit && (
+          <span className="block text-xs">
+            Foto:{" "}
+            <a href={`${b.credit.url}?utm_source=foquz&utm_medium=referral`} target="_blank" rel="noopener noreferrer" className="underline">
+              {b.credit.name}
+            </a>{" "}
+            / <a href="https://unsplash.com/?utm_source=foquz&utm_medium=referral" target="_blank" rel="noopener noreferrer" className="underline">Unsplash</a>
+          </span>
+        )}
+      </figcaption>
+    )}
   </figure>
 );
 

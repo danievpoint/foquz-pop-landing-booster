@@ -1,4 +1,3 @@
-import { Clock, Footprints, Hand, Leaf, Palmtree, Smile, Utensils } from "lucide-react";
 import type { FaqItem } from "../components/Sections";
 import type { ListicleContent } from "./ListiclePage";
 
@@ -32,7 +31,13 @@ export const LISTICLE_15UHR: ListicleContent = {
   title: "Das 15-Uhr-Tief: 5 Wege durch den Nachmittag – und warum der vierte Kaffee nicht dazugehört",
   lead: "Fast jeder kennt das Loch nach dem Mittag. Die meisten greifen zur Tasse. Wir haben uns angeschaut, was sich im Büro, im Auto und unterwegs besser in den Alltag einbauen lässt.",
   readingTime: "ca. 4 Min.",
-  hero: { type: "image", src: `${CDN}/watermelon-lifestyle.png?v=1790243453`, alt: "Mann riecht an der geöffneten Dose Watermelon Flex", caption: "Klein genug für jede Hosentasche: die Riechdose für zwischendurch." },
+  hero: {
+    type: "image",
+    src: "https://images.unsplash.com/photo-1758598497429-6eb3895d5bfa",
+    alt: "Mann im Büro reibt sich am Nachmittag vor dem Laptop das Gesicht",
+    caption: "Kurz nach drei: Der Bildschirm wird zäh, die Gedanken auch.",
+    credit: { name: "Vitaly Gariev", url: "https://unsplash.com/@silverkblack" },
+  },
   blocks: [
     { type: "p", text: "15:07 Uhr. Das Meeting zieht sich, die Mails verschwimmen, und der Gedanke an die nächste Tasse Kaffee ist das Einzige, was noch klar ist. Das Nachmittagstief ist völlig normal. Das Problem ist nicht das Tief selbst, sondern wie wir es überbrücken." },
     { type: "p", text: "Denn die üblichen Lösungen haben einen Haken: Sie verschieben das Problem nur auf später. Fünf Wege im Alltags-Check, von kostenlos bis überraschend einfach." },
@@ -112,9 +117,10 @@ export const LISTICLE_THAILAND: ListicleContent = {
   readingTime: "ca. 4 Min.",
   hero: {
     type: "image",
-    alt: "Illustration: Alltag in Thailand mit Symbolen für Begrüßung, Schuhe, Essen, Kräuter, Uhrzeit und Gelassenheit",
-    placeholder: { name: "thailand-hero", width: 1080, height: 720, motif: "Belebte Straßenszene in Thailand (z. B. Markt oder Garküchen in Bangkok), Tageslicht, lizenziertes Foto" },
-    graphic: { icons: [Palmtree, Hand, Footprints, Utensils, Leaf, Clock, Smile], tone: "thai", heading: "Alltag in Thailand" },
+    src: "https://images.unsplash.com/photo-1758346971174-9657d853e6fe",
+    alt: "Belebter Marktstand in Thailand mit Obst, Gemüse und Menschen beim Einkaufen",
+    caption: "Alltag in Thailand: Der Markt ist Treffpunkt, Küche und Einkaufsladen zugleich.",
+    credit: { name: "Kelvin Zyteng", url: "https://unsplash.com/@zyteng" },
   },
   blocks: [
     { type: "item", n: 1, title: "Wai statt Händedruck", body: ["Zur Begrüßung legt man die Handflächen vor der Brust zusammen und neigt leicht den Kopf. Das heißt Wai. Je höher die Hände und je tiefer die Verbeugung, desto mehr Respekt zeigt man. Ein Händedruck ist unter Thailändern eher die Ausnahme."] },
