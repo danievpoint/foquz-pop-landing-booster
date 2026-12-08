@@ -4,6 +4,8 @@ import { Check, X } from "lucide-react";
 import Footer from "@/components/Footer";
 import CampaignHeader from "../components/CampaignHeader";
 import ImagePlaceholder from "../components/ImagePlaceholder";
+import BrandGraphic, { type GraphicCan, type GraphicTone } from "../components/BrandGraphic";
+import type { LucideIcon } from "lucide-react";
 import OfferBox from "../components/OfferBox";
 import StickyBuyBar from "../components/StickyBuyBar";
 import {
@@ -29,7 +31,7 @@ export type Block =
   | { type: "checklist"; title: string; points: Array<{ title: string; text: string }> }
   | { type: "methods"; title: string; criteria: string[]; rows: Array<{ label: string; values: Array<"y" | "n" | "~">; highlight?: boolean }>; note?: string }
   | { type: "h2"; text: string }
-  | { type: "image"; src?: string; alt: string; caption?: string; placeholder?: { name: string; width: number; height: number; motif: string } }
+  | { type: "image"; src?: string; alt: string; caption?: string; placeholder?: { name: string; width: number; height: number; motif: string }; graphic?: { icons: LucideIcon[]; tone: GraphicTone; can?: GraphicCan; heading?: string } }
   | { type: "offer" };
 
 export interface ListicleContent {
@@ -63,6 +65,8 @@ const ArticleImage = ({ b, priority = false }: { b: Extract<Block, { type: "imag
         decoding="async"
         className="w-full rounded-xl border-2 border-black"
       />
+    ) : b.graphic ? (
+      <BrandGraphic {...b.graphic} aspect={b.placeholder ? `${b.placeholder.width} / ${b.placeholder.height}` : "3 / 2"} label={b.alt} />
     ) : (
       b.placeholder && <ImagePlaceholder {...b.placeholder} />
     )}

@@ -1,3 +1,4 @@
+import { Clock, Footprints, Hand, Leaf, Palmtree, Smile, Utensils } from "lucide-react";
 import type { FaqItem } from "../components/Sections";
 import type { ListicleContent } from "./ListiclePage";
 
@@ -111,8 +112,9 @@ export const LISTICLE_THAILAND: ListicleContent = {
   readingTime: "ca. 4 Min.",
   hero: {
     type: "image",
-    alt: "Straßenszene in Thailand",
+    alt: "Illustration: Alltag in Thailand mit Symbolen für Begrüßung, Schuhe, Essen, Kräuter, Uhrzeit und Gelassenheit",
     placeholder: { name: "thailand-hero", width: 1080, height: 720, motif: "Belebte Straßenszene in Thailand (z. B. Markt oder Garküchen in Bangkok), Tageslicht, lizenziertes Foto" },
+    graphic: { icons: [Palmtree, Hand, Footprints, Utensils, Leaf, Clock, Smile], tone: "thai", heading: "Alltag in Thailand" },
   },
   blocks: [
     { type: "item", n: 1, title: "Wai statt Händedruck", body: ["Zur Begrüßung legt man die Handflächen vor der Brust zusammen und neigt leicht den Kopf. Das heißt Wai. Je höher die Hände und je tiefer die Verbeugung, desto mehr Respekt zeigt man. Ein Händedruck ist unter Thailändern eher die Ausnahme."] },
@@ -129,8 +131,9 @@ export const LISTICLE_THAILAND: ListicleContent = {
     },
     {
       type: "image",
-      alt: "Thailändische Riechdose",
-      placeholder: { name: "thailand-ya-dom", width: 1080, height: 720, motif: "Typische thailändische Riechdöschen auf einem Markttisch, ohne erkennbare Fremdmarke im Vordergrund, lizenziertes Foto" },
+      src: "https://cdn.shopify.com/s/files/1/1012/7609/0710/files/blueberry-lifestyle.png?v=1",
+      alt: "Mann hält die geöffnete Dose Blueberry Flow unter die Nase",
+      caption: "Die Idee der Riechdose, neu gedacht: FOQUZ Blueberry Flow.",
     },
     { type: "h2", text: "Von Thailand nach Deutschland: FOQUZ" },
     { type: "p", text: "FOQUZ ist eine deutsche Marke, die die Idee der Riechdose aufgreift, mit Kräutern, Menthol und Fruchtsorten wie Blueberry Flow und Watermelon Flex. Ohne Nikotin, ohne Koffein. Dose auf, kurz riechen, wieder zu." },

@@ -1,6 +1,6 @@
 # Kampagne Dezember 2026: vier Landingpages
 
-Zweig: `kampagne-xmas` (abgezweigt von `neuesorten` = Live-Stand). Nichts davon ist veröffentlicht.
+Code liegt auf `kampagne-xmas`, `main` und `neuesorten` (Live-Zweig, mit Lovable synchronisiert). Auf foquz.de ist nichts veröffentlicht, bis jemand in Lovable „Publish“ drückt; auch dann bleiben die Seiten über `published` gesperrt.
 
 | Seite | Pfad | Vorlage |
 |---|---|---|
@@ -30,13 +30,17 @@ Phasen testen: `?phase=xmas`, `?phase=clearance`, `?datum=2026-12-18`.
 - [ ] Seiten A–D freigeben (`published.xmas`, `.gaming`, `.listicle15Uhr`, `.thailand`)
 - [ ] Weiterleitung tag-wach.de → `/magazin/15-uhr-tief` (erst nach Freigabe von Seite C) (dort nichts geändert)
 
-## Fehlende Bilder (Platzhalter mit Name, Maß, Motiv auf der Seite)
+## Bilder
 
-- `gaming-hero` 1080 × 1080
-- `xmas-anlass-schreibtisch`, `-gaming`, `-gym`, `-autofahrt`, `-unterwegs` je 800 × 1000
-- `gaming-anlass-ladepause`, `-warteschlange`, `-verloren`, `-spaet`, `-stream` je 800 × 1000
-- `thailand-hero` 1080 × 720, `thailand-ya-dom` 1080 × 720 (lizenzierte Fotos)
-- optional: kurzes Video „Dose öffnen, riechen“ für den Einstieg von `/xmas` (jetzt: vorhandenes Lifestylefoto Watermelon Flex)
+Statt Platzhaltern stehen jetzt vorhandene FOQUZ-Motive und illustrierte Grafiken (`src/campaign/components/BrandGraphic.tsx`: Markenfarbe, Rasterpunkte, Symbole, Produktdose). Echte Fotos ersetzen sie später; Name und Motiv-Briefing stehen weiter im Inhalt (`placeholder`).
+
+- `/xmas` Einstieg: Lifestylefoto Watermelon Flex (Shopify-Dateien)
+- `/gaming` Einstieg: Lifestylefoto Blueberry Flow (`public/images/product-pages/blueberry-lifestyle.webp`)
+- Anlässe `/xmas` und `/gaming` (je 5): Grafiken mit Symbol und Dose; Foto-Wunsch je 800 × 1000 (`xmas-anlass-*`, `gaming-anlass-*`)
+- `/magazin/thailand` Einstieg: Grafik „Alltag in Thailand“; Foto-Wunsch `thailand-hero` 1080 × 720
+- `/magazin/thailand` nach Punkt 4: Lifestylefoto Blueberry Flow statt Ya-Dom-Foto; Foto-Wunsch `thailand-ya-dom` (lizenziert)
+- In den Shopify-Dateien gibt es keine Szenen-Fotos (Büro, Gym, Gaming, Thailand), nur Produkt- und Bundle-Bilder.
+- optional: kurzes Video „Dose öffnen, riechen“ für den Einstieg von `/xmas`
 
 ## Pixel und Zustimmung (Prüfauftrag)
 

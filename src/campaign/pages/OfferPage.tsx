@@ -4,6 +4,8 @@ import { ArrowDown, Gift } from "lucide-react";
 import Footer from "@/components/Footer";
 import CampaignHeader from "../components/CampaignHeader";
 import ImagePlaceholder from "../components/ImagePlaceholder";
+import BrandGraphic, { type GraphicCan, type GraphicTone } from "../components/BrandGraphic";
+import type { LucideIcon } from "lucide-react";
 import OfferBox from "../components/OfferBox";
 import StickyBuyBar from "../components/StickyBuyBar";
 import {
@@ -23,7 +25,10 @@ import type { CampaignPage } from "../attribution";
 
 export interface Occasion {
   title: string;
+  /** Foto-Briefing für später (Name + Motiv). */
   placeholder: { name: string; motif: string };
+  /** Illustrierte Grafik, solange es kein Foto gibt. */
+  graphic?: { icons: LucideIcon[]; tone: GraphicTone; can?: GraphicCan };
 }
 
 export interface OfferPageContent {
@@ -85,7 +90,11 @@ const OfferPageBody = ({ c }: { c: OfferPageContent }) => {
           <div className="mx-auto mt-6 grid max-w-3xl grid-cols-2 gap-3 sm:grid-cols-3">
             {c.occasions.map((o) => (
               <figure key={o.title}>
-                <ImagePlaceholder name={o.placeholder.name} width={800} height={1000} motif={o.placeholder.motif} />
+                {o.graphic ? (
+                  <BrandGraphic {...o.graphic} aspect="4 / 5" label={`Illustration: ${o.title}`} />
+                ) : (
+                  <ImagePlaceholder name={o.placeholder.name} width={800} height={1000} motif={o.placeholder.motif} />
+                )}
                 <figcaption className="mt-1 text-center text-sm font-black uppercase leading-tight">{o.title}</figcaption>
               </figure>
             ))}

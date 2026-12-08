@@ -1,4 +1,4 @@
-import ImagePlaceholder from "../components/ImagePlaceholder";
+import { Car, Dumbbell, Gamepad2, Hourglass, Laptop, Mic, Moon, RotateCcw, SquareParking, TrainFront, Users, Backpack, Coffee, Headphones, Sparkles, Zap } from "lucide-react";
 import type { OfferPageContent } from "./OfferPage";
 
 /** Echtes FOQUZ-Lifestylefoto (Watermelon Flex), liegt im Shopify-CDN von FOQUZ. */
@@ -12,6 +12,19 @@ const HeroPhoto = () => (
     width={750}
     height={750}
     alt="Mann hält die geöffnete Dose Watermelon Flex unter die Nase"
+    fetchPriority="high"
+    decoding="async"
+    className="comic-card w-full bg-white"
+  />
+);
+
+/** Echtes FOQUZ-Lifestylefoto (Blueberry Flow), liegt im Projekt unter public/. */
+const HeroPhotoBlueberry = () => (
+  <img
+    src="/images/product-pages/blueberry-lifestyle.webp"
+    width={1200}
+    height={1200}
+    alt="Mann hält die geöffnete Dose Blueberry Flow unter die Nase"
     fetchPriority="high"
     decoding="async"
     className="comic-card w-full bg-white"
@@ -34,11 +47,11 @@ export const XMAS_CONTENT: OfferPageContent = {
   hero: <HeroPhoto />,
   occasionsTitle: "Wann du sie aufmachst",
   occasions: [
-    { title: "Schreibtisch am Nachmittag", placeholder: { name: "xmas-anlass-schreibtisch", motif: `${men}; Büro-Schreibtisch am Nachmittag, Laptop` } },
-    { title: "Gaming-Abend", placeholder: { name: "xmas-anlass-gaming", motif: `${men}; abends am Gaming-Setup, Headset um den Hals` } },
-    { title: "Gym", placeholder: { name: "xmas-anlass-gym", motif: `${men}; Pause im Fitnessstudio zwischen zwei Sätzen` } },
-    { title: "Pause auf langer Fahrt", placeholder: { name: "xmas-anlass-autofahrt", motif: `${men}; steht am Rastplatz neben dem geparkten Auto (nicht am Steuer)` } },
-    { title: "Unterwegs", placeholder: { name: "xmas-anlass-unterwegs", motif: `${men}; im Zug oder an der Haltestelle, Jacke, Rucksack` } },
+    { title: "Schreibtisch am Nachmittag", placeholder: { name: "xmas-anlass-schreibtisch", motif: `${men}; Büro-Schreibtisch am Nachmittag, Laptop` }, graphic: { icons: [Laptop, Coffee, Zap], tone: "blueberry", can: "watermelon" } },
+    { title: "Gaming-Abend", placeholder: { name: "xmas-anlass-gaming", motif: `${men}; abends am Gaming-Setup, Headset um den Hals` }, graphic: { icons: [Gamepad2, Headphones, Sparkles], tone: "watermelon", can: "blueberry" } },
+    { title: "Gym", placeholder: { name: "xmas-anlass-gym", motif: `${men}; Pause im Fitnessstudio zwischen zwei Sätzen` }, graphic: { icons: [Dumbbell, Zap], tone: "blueberry", can: "watermelon" } },
+    { title: "Pause auf langer Fahrt", placeholder: { name: "xmas-anlass-autofahrt", motif: `${men}; steht am Rastplatz neben dem geparkten Auto (nicht am Steuer)` }, graphic: { icons: [SquareParking, Car], tone: "watermelon", can: "blueberry" } },
+    { title: "Unterwegs", placeholder: { name: "xmas-anlass-unterwegs", motif: `${men}; im Zug oder an der Haltestelle, Jacke, Rucksack` }, graphic: { icons: [TrainFront, Backpack], tone: "blueberry", can: "watermelon" } },
   ],
   comparison: {
     title: "Riechdose oder Energy Drink?",
@@ -68,22 +81,14 @@ export const GAMING_CONTENT: OfferPageContent = {
   subline: "Ohne Koffein, ohne Zucker, nichts zum Trinken.",
   intro:
     "FOQUZ ist eine kleine Riechdose mit Kräutern, Menthol und Fruchtduft. Deckel ab, kurz an die Nase, wieder zu. Liegt neben der Maus und passt in jede Hosentasche.",
-  hero: (
-    <ImagePlaceholder
-      name="gaming-hero"
-      width={1080}
-      height={1080}
-      motif="Schreibtisch am Abend mit Tastatur, Maus und einer FOQUZ-Dose (Blueberry Flow oder Watermelon Flex), Monitorlicht; erwachsenes Setup, kein Kinderzimmer"
-      className="comic-card"
-    />
-  ),
+  hero: <HeroPhotoBlueberry />,
   occasionsTitle: "Wann du sie aufmachst",
   occasions: [
-    { title: "Ladepause", placeholder: { name: "gaming-anlass-ladepause", motif: `${men}; Ladebildschirm im Hintergrund` } },
-    { title: "Warteschlange", placeholder: { name: "gaming-anlass-warteschlange", motif: `${men}; wartet auf das nächste Match, Controller in der anderen Hand` } },
-    { title: "Nach einer verlorenen Runde", placeholder: { name: "gaming-anlass-verloren", motif: `${men}; lehnt sich nach der Runde zurück, Headset auf` } },
-    { title: "Spät am Abend", placeholder: { name: "gaming-anlass-spaet", motif: `${men}; spät abends, gedimmtes Licht, letzte Runde` } },
-    { title: "Stream", placeholder: { name: "gaming-anlass-stream", motif: `${men}; Streaming-Setup mit Mikrofon und Kamera` } },
+    { title: "Ladepause", placeholder: { name: "gaming-anlass-ladepause", motif: `${men}; Ladebildschirm im Hintergrund` }, graphic: { icons: [Hourglass, Gamepad2], tone: "blueberry", can: "watermelon" } },
+    { title: "Warteschlange", placeholder: { name: "gaming-anlass-warteschlange", motif: `${men}; wartet auf das nächste Match, Controller in der anderen Hand` }, graphic: { icons: [Users, Hourglass], tone: "watermelon", can: "blueberry" } },
+    { title: "Nach einer verlorenen Runde", placeholder: { name: "gaming-anlass-verloren", motif: `${men}; lehnt sich nach der Runde zurück, Headset auf` }, graphic: { icons: [RotateCcw, Gamepad2], tone: "blueberry", can: "watermelon" } },
+    { title: "Spät am Abend", placeholder: { name: "gaming-anlass-spaet", motif: `${men}; spät abends, gedimmtes Licht, letzte Runde` }, graphic: { icons: [Moon, Sparkles], tone: "watermelon", can: "blueberry" } },
+    { title: "Stream", placeholder: { name: "gaming-anlass-stream", motif: `${men}; Streaming-Setup mit Mikrofon und Kamera` }, graphic: { icons: [Mic, Headphones], tone: "blueberry", can: "watermelon" } },
   ],
   comparison: {
     title: "Riechdose, Energy Drink oder Pulver?",
