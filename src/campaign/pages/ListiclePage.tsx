@@ -23,15 +23,17 @@ import type { CampaignPage } from "../attribution";
 
 /* ---------- Bausteine des Artikels ---------- */
 
+export type ArticleImageBlock = { type: "image"; src?: string; alt: string; caption?: string; credit?: { name: string; url: string }; placeholder?: { name: string; width: number; height: number; motif: string }; graphic?: { icons: LucideIcon[]; tone: GraphicTone; can?: GraphicCan; heading?: string } };
+
 export type Block =
   | { type: "p"; text: ReactNode }
-  | { type: "item"; n: number; title: string; body: ReactNode[] }
+  | { type: "item"; n: number; title: string; body: ReactNode[]; image?: ArticleImageBlock }
   | { type: "explain"; title: string; points: Array<{ term: string; text: string }> }
   | { type: "quote"; text: string }
   | { type: "checklist"; title: string; points: Array<{ title: string; text: string }> }
   | { type: "methods"; title: string; criteria: string[]; rows: Array<{ label: string; values: Array<"y" | "n" | "~">; highlight?: boolean }>; note?: string }
   | { type: "h2"; text: string }
-  | { type: "image"; src?: string; alt: string; caption?: string; credit?: { name: string; url: string }; placeholder?: { name: string; width: number; height: number; motif: string }; graphic?: { icons: LucideIcon[]; tone: GraphicTone; can?: GraphicCan; heading?: string } }
+  | ArticleImageBlock
   | { type: "offer" };
 
 export interface ListicleContent {
@@ -51,16 +53,17 @@ const Mark = ({ v }: { v: "y" | "n" | "~" }) =>
   v === "y" ? <Check className="mx-auto h-5 w-5 text-green-700" aria-label="ja" /> : v === "n" ? <X className="mx-auto h-5 w-5 text-red-600" aria-label="nein" /> : <span aria-label="teilweise">~</span>;
 
 const isUnsplash = (src: string) => src.startsWith("https://images.unsplash.com/");
-/** Bild-URL in Breite w: Unsplash (3:2 zugeschnitten) oder Shopify-CDN. */
+const isLocal = (src: string) => src.startsWith("/");
+/** Bild-URL in Breite w: Unsplash (3:2 zugeschnitten), Shopify-CDN oder eigene Datei (unverändert). */
 const sized = (src: string, w: number) =>
-  isUnsplash(src) ? `${src}?auto=format&fit=crop&q=75&w=${w}&h=${Math.round((w * 2) / 3)}` : `${src}&width=${w}`;
+  isUnsplash(src) ? `${src}?auto=format&fit=crop&q=75&w=${w}&h=${Math.round((w * 2) / 3)}` : isLocal(src) ? src : `${src}&width=${w}`;
 
 const ArticleImage = ({ b, priority = false }: { b: Extract<Block, { type: "image" }>; priority?: boolean }) => (
   <figure className="my-6">
     {b.src ? (
       <img
         src={sized(b.src, 750)}
-        srcSet={`${sized(b.src, 480)} 480w, ${sized(b.src, 750)} 750w, ${sized(b.src, 1080)} 1080w`}
+        srcSet={isLocal(b.src) ? undefined : `${sized(b.src, 480)} 480w, ${sized(b.src, 750)} 750w, ${sized(b.src, 1080)} 1080w`}
         sizes="(max-width: 680px) 100vw, 640px"
         width={750}
         height={isUnsplash(b.src) ? 500 : 750}
@@ -105,6 +108,7 @@ const BlockView = ({ b, offerRef }: { b: Block; offerRef: RefObject<HTMLDivEleme
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-black bg-secondary text-lg">{b.n}</span>
             <span>{b.title}</span>
           </h2>
+          {b.image && <ArticleImage b={b.image} />}
           {b.body.map((t, i) => (
             <p key={i} className="my-4 leading-relaxed">{t}</p>
           ))}

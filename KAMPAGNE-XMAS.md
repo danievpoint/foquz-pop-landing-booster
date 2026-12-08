@@ -40,7 +40,10 @@ Phasen testen: `?phase=xmas`, `?phase=clearance`, `?datum=2026-12-18`.
   - `/magazin/15-uhr-tief` Einstieg: Vitaly Gariev, unsplash.com/de/fotos/bl7h_R-PKpU
   - `/magazin/thailand` Einstieg: Kelvin Zyteng, unsplash.com/de/fotos/73sfSt2tjY4
   - `/gaming` Gaming-Sektion: ELLA DON, unsplash.com/de/fotos/Pk6Y3yVVNz4
-- `/magazin/thailand` nach Punkt 4 (Ya Dom): Lifestylefoto Blueberry Flow.
+  - `/magazin/15-uhr-tief` je Punkt: 1 Vitaly Gariev (xolfPucwlPA), 2 Mike Von (pbNcsshSBYQ), 3 Jonathan J. Castellon (c7Z4vQoeIQk), 4 Mateusz Butkiewicz (jNk0_Bpd_xw)
+  - `/magazin/thailand` je Punkt: 1 Pablo Rebolledo (fUyu88IKt0o, Chiang Mai), 2 Miikka Luotio (BMaRqz8sIiQ, Bangkok), 3 Khanh Nguyen (EljPjzpM45k), 5 Laurentiu Morariu (fUAvvEYby9w, Chiang Mai), 6 Phinxo WK (oU35MzCvwwE, Bahnhof Chiang Mai), 7 Leo_Visions (hGAsihN2lok)
+  - Bei Fotos ohne gesicherten Ort in Thailand (Thailand 3 und 7) nennt die Bildunterschrift keinen Ort.
+- Jeder Punkt der Artikel hat ein Bild direkt unter der Überschrift (`image` am Punkt). Eigene Fotos: 15-Uhr Punkt 5 Lifestylefoto Watermelon Flex, Thailand Punkt 4 (Ya Dom) Lifestylefoto Blueberry Flow.
 
 ## Pixel und Zustimmung (Prüfauftrag)
 
