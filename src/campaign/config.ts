@@ -121,7 +121,7 @@ export const CAMPAIGN = {
       price: 9.9,
       compareAt: 14.98,
       freeShipping: false,
-      variantId: null, // OFFEN: [Produkt Probier-Duo]
+      variantId: "57096469643606", // Shopify-Produkt 11544672272726 (nicht gelistet)
       onlineStoreOnly: true,
       image: "/images/product-pages/product-new-watermelon.webp",
     },
@@ -135,7 +135,7 @@ export const CAMPAIGN = {
       price: 34.9,
       compareAt: 59.92,
       freeShipping: true,
-      variantId: null, // OFFEN: [Produkt Xmas-Box]
+      variantId: "57096473346390", // Shopify-Produkt 11544673911126 (nicht gelistet)
       onlineStoreOnly: true,
       image: "/images/product-pages/product-new-watermelon.webp",
     },
@@ -149,7 +149,7 @@ export const CAMPAIGN = {
       price: 49.9,
       compareAt: 89.88,
       freeShipping: true,
-      variantId: null, // OFFEN: [Produkt Wichtel-Vorrat]
+      variantId: "57096476819798", // Shopify-Produkt 11544674238806 (nicht gelistet)
       onlineStoreOnly: true,
       image: "/images/product-pages/product-new-watermelon.webp",
     },

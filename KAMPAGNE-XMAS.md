@@ -19,7 +19,7 @@ Phasen testen: `?phase=xmas`, `?phase=clearance`, `?datum=2026-12-18`.
 ## Offene Angaben (in `config.ts` als `null`/`false`)
 
 - [ ] Freigabe der Preise und Streichpreise durch FOQUZ
-- [ ] Bundle-Produkte in Shopify anlegen und die Varianten-IDs eintragen (`variantId`); bis dahin zeigen die Buttons „Bald bestellbar“
+- [x] Bundle-Produkte in Shopify anlegen und die Varianten-IDs eintragen (`variantId`); bis dahin zeigen die Buttons „Bald bestellbar“
   - Shopify-Preis muss exakt dem Config-Preis entsprechen (der Warenkorb zeigt den Config-Preis)
   - Über die Shopify-Bundles-App angelegt → `onlineStoreOnly: true` (wie die bestehenden Bundles); als einfaches Produkt im Lovable-Kanal → `false`
 - [ ] Weihnachtsextra Phase 1 (`xmasExtra`)
