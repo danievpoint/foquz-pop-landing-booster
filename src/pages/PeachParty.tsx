@@ -14,6 +14,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Check, X, ChevronDown } from "lucide-react";
 import PaymentLogos from "@/components/PaymentLogos";
+import KlarnaBadge from "@/components/KlarnaBadge";
 
 const peachKickBanner = { url: "/images/product-pages/peach-kick-banner-16zu9.webp" };
 const doseFoquz = { url: "/images/product-pages/dose-vergleich.webp" };
@@ -205,6 +206,7 @@ const PeachPartyInner = () => {
             <p className="text-xs font-bold leading-relaxed mb-4">
               {isAvailable(selectedBundle.productName) === false ? "Aktuell ausverkauft" : isAvailable(selectedBundle.productName) === true ? "Verfügbar ⚡ · AUF LAGER — in 2 bis 5 Werktagen bei dir" : "Lieferzeit: 2 bis 5 Werktage"} <span className="font-semibold text-muted-foreground">· inkl. MwSt.</span>
             </p>
+            <KlarnaBadge className="mb-3" />
             <button
               onClick={() => addSelection(selectedBundle)}
               ref={shop.ctaRef}
