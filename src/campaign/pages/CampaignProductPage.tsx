@@ -149,34 +149,34 @@ const TierOption = ({ t, selected, onSelect, name }: { t: CampaignTier; selected
         onClick={onSelect}
         aria-pressed={selected}
         className={[
-          "relative w-full min-h-[64px] flex items-center gap-2 rounded-2xl text-left text-black transition-all duration-200",
-          highlight ? "border-4 border-black bg-[#FFD11A] p-3" : "border-2 border-black bg-white p-2",
+          "relative w-full min-h-[64px] flex items-center gap-2 rounded-2xl text-left transition-all duration-200",
+          highlight ? "border-4 border-black bg-violet-600 text-white p-3" : "border-2 border-black bg-white text-black p-2",
           selected ? "shadow-[6px_6px_0_0_#000] -translate-y-0.5" : "shadow-[3px_3px_0_0_rgba(0,0,0,0.25)] hover:shadow-[4px_4px_0_0_rgba(0,0,0,0.4)]",
         ].join(" ")}
       >
         <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 border-black bg-white">
-          {selected && <span className="h-3 w-3 rounded-full bg-black" />}
+          {selected && <span className={`h-3 w-3 rounded-full ${highlight ? "border border-black bg-[#FFD11A]" : "bg-black"}`} />}
         </span>
         <span className="flex-1 min-w-0">
           <span className="flex flex-wrap items-center gap-1.5">
             <span className="block font-barlow text-sm font-extrabold uppercase leading-tight sm:text-base">{name}</span>
             {highlight && <Sparkles className="h-3.5 w-3.5 animate-pulse" aria-hidden="true" />}
             {save > 0.009 && (
-              <span className={`rounded-full border border-black px-1.5 py-0.5 text-[9px] font-black leading-none ${highlight ? "bg-black text-[#FFD11A]" : "bg-[#FFD11A]"}`}>
+              <span className={`rounded-full border border-black px-1.5 py-0.5 text-[9px] font-black leading-none bg-[#FFD11A] text-black`}>
                 Du sparst {euro(save)}
               </span>
             )}
           </span>
-          <span className="block text-[10px] font-semibold leading-tight text-black/75 sm:text-xs">
+          <span className={`block text-[10px] font-semibold leading-tight sm:text-xs ${highlight ? "text-white/85" : "text-black/75"}`}>
             {t.blueberry}× Blueberry Flow + {t.watermelon}× Watermelon Flex · {t.freeShipping ? "versandkostenfrei" : "zzgl. Versand"}
           </span>
         </span>
         <span className="text-right shrink-0">
-          <span className="block text-[10px] font-semibold leading-tight text-black/60">
+          <span className={`block text-[10px] font-semibold leading-tight ${highlight ? "text-white/75" : "text-black/60"}`}>
             statt <span className="line-through decoration-2">{euro(t.compareAt)}</span>
           </span>
           <span className="block font-barlow text-base font-extrabold sm:text-lg">{euro(t.price)}</span>
-          <span className="block text-[11px] font-semibold text-black/70">{euro(tierPerCan(t))} / Dose</span>
+          <span className={`block text-[11px] font-semibold ${highlight ? "text-white/85" : "text-black/70"}`}>{euro(tierPerCan(t))} / Dose</span>
         </span>
       </button>
       {highlight && (
@@ -290,7 +290,7 @@ const CampaignProductBody = ({ c }: { c: CampaignProductContent }) => {
                 onClick={() => buy()}
                 disabled={!orderable}
                 className="comic-btn w-full min-h-12 text-center py-3 font-extrabold text-sm sm:text-base disabled:cursor-not-allowed disabled:opacity-60"
-                style={{ backgroundColor: "#ffd618", color: "#000" }}
+                style={{ backgroundColor: "#000", color: "#fff" }}
               >
                 {orderable ? `IN DEN WARENKORB – ${euro(current.price)}` : "BALD BESTELLBAR"}
               </button>

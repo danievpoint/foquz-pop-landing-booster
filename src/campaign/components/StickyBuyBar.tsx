@@ -53,7 +53,7 @@ const StickyBuyBar = ({ watch, label }: { watch: RefObject<HTMLElement>[]; label
           tabIndex={visible ? 0 : -1}
           onClick={() => buy()}
           disabled={!tierIsOrderable(tier)}
-          className="comic-btn shrink-0 bg-primary px-5 py-2.5 text-sm text-white disabled:opacity-60"
+          className="comic-btn shrink-0 bg-black px-5 py-2.5 text-sm text-white disabled:opacity-60"
         >
           {tierIsOrderable(tier) ? "In den Warenkorb" : "Bald bestellbar"}
         </button>

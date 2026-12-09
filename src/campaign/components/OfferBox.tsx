@@ -57,11 +57,13 @@ const OfferBox = forwardRef<HTMLDivElement, Props>(({ eyebrow, id }, ref) => {
           <legend className="sr-only">Angebot wählen</legend>
           {CAMPAIGN.tiers.map((t) => {
             const active = t.key === selected;
+            const tip = t.key === CAMPAIGN.defaultTier;
             return (
               <label
                 key={t.key}
                 className={`relative flex cursor-pointer items-center gap-3 rounded-xl border-2 border-black p-3 transition-colors ${
-                  active ? "bg-secondary/25 shadow-[3px_3px_0_0_#000]" : "bg-white"
+                  tip ? "bg-violet-600 text-white" : active ? "bg-secondary/25" : "bg-white"
+                } ${active ? "shadow-[3px_3px_0_0_#000]" : ""
                 }`}
               >
                 <input
@@ -70,16 +72,16 @@ const OfferBox = forwardRef<HTMLDivElement, Props>(({ eyebrow, id }, ref) => {
                   value={t.key}
                   checked={active}
                   onChange={() => setSelected(t.key)}
-                  className="h-5 w-5 shrink-0 accent-black"
+                  className={`h-5 w-5 shrink-0 ${tip ? "accent-[#FFD11A]" : "accent-black"}`}
                 />
-                {t.key === CAMPAIGN.defaultTier && (
-                  <span className="absolute -top-2.5 right-3 rounded-full border-2 border-black bg-primary px-2 py-0.5 text-[10px] font-black uppercase text-white">
+                {tip && (
+                  <span className="absolute -top-2.5 right-3 rounded-full border-2 border-black bg-[#FFD11A] px-2 py-0.5 text-[10px] font-black uppercase text-black">
                     Unser Tipp
                   </span>
                 )}
                 <span className="min-w-0 flex-1">
                   <span className="block font-black uppercase leading-tight">{tierName(t)}</span>
-                  <span className="block text-xs font-semibold text-foreground/75">
+                  <span className={`block text-xs font-semibold ${tip ? "text-white/85" : "text-foreground/75"}`}>
                     {t.blueberry}× Blueberry + {t.watermelon}× Watermelon · {tierCans(t)} Dosen
                   </span>
                   <span className="block text-xs font-bold">
@@ -88,7 +90,7 @@ const OfferBox = forwardRef<HTMLDivElement, Props>(({ eyebrow, id }, ref) => {
                 </span>
                 <span className="text-right">
                   <span className="block text-lg font-black leading-none">{euro(t.price)}</span>
-                  <span className="block text-[11px] font-semibold text-foreground/60">
+                  <span className={`block text-[11px] font-semibold ${tip ? "text-white/75" : "text-foreground/60"}`}>
                     einzeln <s>{euro(t.compareAt)}</s>
                   </span>
                 </span>
@@ -106,7 +108,7 @@ const OfferBox = forwardRef<HTMLDivElement, Props>(({ eyebrow, id }, ref) => {
             type="button"
             onClick={() => buy()}
             disabled={!orderable}
-            className="comic-btn flex-1 bg-primary px-4 py-3 text-base text-white disabled:cursor-not-allowed disabled:opacity-60"
+            className="comic-btn flex-1 bg-black px-4 py-3 text-base text-white disabled:cursor-not-allowed disabled:opacity-60"
           >
             {orderable ? "In den Warenkorb" : "Bald bestellbar"}
           </button>
