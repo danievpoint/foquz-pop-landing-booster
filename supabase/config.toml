@@ -9,3 +9,6 @@ verify_jwt = false
 
 [functions.newsletter-confirm]
 verify_jwt = false
+
+[functions.loox-stats]
+verify_jwt = false

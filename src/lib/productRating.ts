@@ -59,3 +59,29 @@ export async function fetchBundleRating(handle: string): Promise<ProductRating |
   if (ids.some(id => !id)) return null;
   return combineRatings(await Promise.all([...new Set(ids)].map(id => fetchProductRating(id!))));
 }
+
+/**
+ * Shopweite Loox-Zahlen (alle Bewertungen), serverseitig über die Funktion loox-stats geholt.
+ * Der Besucher spricht dabei nur mit unserer Funktion, nicht mit Loox.
+ */
+let shopCache: { at: number; value: ProductRating | null } | null = null;
+let shopPending: Promise<ProductRating | null> | null = null;
+export async function fetchShopRating(): Promise<ProductRating | null> {
+  if (shopCache && Date.now() - shopCache.at < 5 * 60_000) return shopCache.value;
+  if (shopPending) return shopPending;
+  const base = import.meta.env.VITE_SUPABASE_URL;
+  if (!base || typeof fetch !== "function") return null;
+  shopPending = (async () => {
+    try {
+      const res = await fetch(`${base}/functions/v1/loox-stats`);
+      if (!res.ok) return null;
+      const raw = await res.json();
+      const rating = Number(raw?.rating), count = Number(raw?.count);
+      const value = Number.isFinite(rating) && rating >= 1 && rating <= 5 && Number.isSafeInteger(count) && count > 0 ? { rating, count } : null;
+      shopCache = { at: Date.now(), value };
+      return value;
+    } catch { return null; }
+    finally { shopPending = null; }
+  })();
+  return shopPending;
+}
