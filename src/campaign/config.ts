@@ -90,16 +90,6 @@ export const CAMPAIGN = {
   guaranteeUrl: "/garantie",
 
   /**
-   * Loox-Bewertungen. Stand aus dem Advertorial.
-   * OFFEN: aktuelle Zahl und Schnitt von Kai.
-   */
-  reviews: {
-    rating: 4.4,
-    count: 96,
-    asOf: "14.10.2026",
-  },
-
-  /**
    * Veröffentlichung je Seite. `false` = Entwurf: Seite nur mit `?vorschau=1` sichtbar,
    * sonst Weiterleitung auf die Startseite. Erst nach Kais Freigabe auf `true` setzen.
    */

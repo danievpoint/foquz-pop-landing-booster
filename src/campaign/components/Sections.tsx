@@ -1,10 +1,12 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { Check, ChevronDown, Star, X } from "lucide-react";
+import { Check, ChevronDown, X } from "lucide-react";
 import howto1 from "@/assets/howto-icon-01.svg";
 import howto2 from "@/assets/howto-icon-02.svg";
 import howto3 from "@/assets/howto-icon-03.svg";
 import { CAMPAIGN } from "../config";
+import LooxRating from "@/components/LooxRating";
+import LooxReviews from "@/components/LooxReviews";
 import { useOffer } from "../offer";
 
 export const SectionTitle = ({ children, className = "" }: { children: ReactNode; className?: string }) => (
@@ -143,43 +145,19 @@ export const ComparisonSection = ({
 
 /* ---------------- Bewertungen ---------------- */
 
-/** Echte Kundenstimmen aus Loox (übernommen aus dem Advertorial). */
-const REVIEWS = [
-  { stars: 4, text: "Benutze sie meistens in einer kurzen Pause am Schreibtisch.", name: "Theresa L." },
-  { stars: 5, text: "Dachte erst, brauch ich sowas? Benutz es jetzt jeden Tag haha.", name: "Mia S." },
-  { stars: 4, text: "Eine Dose für die Tasche, eine fürs Büro, eine bleibt daheim. Passt.", name: "David B." },
-  { stars: 5, text: "Einfach nicht mehr wegzudenken vom Schreibtisch.", name: "Kai S." },
-];
-
-const Stars = ({ n }: { n: number }) => (
-  <span className="inline-flex" aria-label={`${n} von 5 Sternen`}>
-    {Array.from({ length: 5 }, (_, i) => (
-      <Star key={i} className={`h-4 w-4 ${i < n ? "fill-secondary text-black" : "text-black/25"}`} aria-hidden="true" />
-    ))}
-  </span>
+/**
+ * Bewertungen wie auf den Produktseiten: Live-Zahlen aller Loox-Bewertungen
+ * und darunter das Loox-Widget (lädt erst nach Einwilligung).
+ */
+export const ReviewsSection = ({ title = "Das sagen Kunden" }: { title?: string }) => (
+  <section className="px-4 pt-10">
+    <SectionTitle>{title}</SectionTitle>
+    <div className="mt-3 flex justify-center">
+      <LooxRating productId="10276794335574" className="justify-center mb-0" />
+    </div>
+    <LooxReviews embedded />
+  </section>
 );
-
-export const ReviewsSection = ({ title = "Das sagen Kunden" }: { title?: string }) => {
-  const { rating, count, asOf } = CAMPAIGN.reviews;
-  return (
-    <section className="px-4 py-10">
-      <SectionTitle>{title}</SectionTitle>
-      <p className="mt-2 text-center text-sm font-bold">
-        <Stars n={Math.round(rating)} /> {rating.toFixed(1).replace(".", ",")} von 5 · {count} Bewertungen
-      </p>
-      <p className="text-center text-xs text-foreground/60">verifizierte Käufe über Loox, alle Sorten, Stand {asOf}</p>
-      <div className="mx-auto mt-6 grid max-w-3xl gap-3 sm:grid-cols-2">
-        {REVIEWS.map((r) => (
-          <figure key={r.name} className="comic-card bg-white p-4">
-            <Stars n={r.stars} />
-            <blockquote className="mt-2 font-semibold leading-snug">„{r.text}“</blockquote>
-            <figcaption className="mt-2 text-xs text-foreground/70">{r.name} · ✓ verifizierter Kauf</figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-  );
-};
 
 /* ---------------- Grenzen ---------------- */
 
