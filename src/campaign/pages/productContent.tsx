@@ -1,5 +1,12 @@
 import { Check, Gift } from "lucide-react";
 import type { CampaignProductContent } from "./CampaignProductPage";
+import watermelonVorteile from "@/assets/foquz_product_image_watermelon_vorteile.png.asset.json";
+import watermelonInhaltsstoffe from "@/assets/foquz_product_image_watermelon_inhaltsstoffe.webp.asset.json";
+import blueberryVorteile from "@/assets/foquz_product_image_blueberry_vorteile.png.asset.json";
+import blueberryInhaltsstoffe from "@/assets/foquz_product_image_blueberry_inhaltsstoffe.webp.asset.json";
+
+/** Anwendungsbild der Produktseiten (bei beiden Sorten identisch). */
+const ANWENDUNG = "https://cdn.shopify.com/s/files/1/1012/7609/0710/files/foquz_product_image_thai_anwendung.jpg?v=1788078644&width=1200";
 
 /** Stockfoto (Unsplash-Lizenz, kostenlos kommerziell nutzbar), Foto: ELLA DON. */
 const GAMING_PHOTO = "https://images.unsplash.com/photo-1636487658582-96efd1693bcb";
@@ -77,6 +84,13 @@ const GiftSection = ({ text, bullets }: { text: string; bullets: string[] }) => 
 export const XMAS_PRODUCT: CampaignProductContent = {
   page: "xmas",
   heroImage: { url: "/images/campaign/xmas-hero.webp", alt: "Xmas-Box mit 8 Dosen: 4× Blueberry Flow und 4× Watermelon Flex", xmasOnly: true },
+  gallery: [
+    { url: watermelonVorteile.url, alt: "Watermelon Flex – Das ist FOQUZ" },
+    { url: ANWENDUNG, alt: "FOQUZ Anwendung" },
+    { url: watermelonInhaltsstoffe.url, alt: "Watermelon Flex – Inhaltsstoffe" },
+    { url: blueberryVorteile.url, alt: "Blueberry Flow – Das ist FOQUZ" },
+    { url: blueberryInhaltsstoffe.url, alt: "Blueberry Flow – Inhaltsstoffe" },
+  ],
   metaTitle: "FOQUZ Xmas-Box – Blueberry Flow + Watermelon Flex",
   metaDescription: "Blueberry Flow und Watermelon Flex je zur Hälfte – als Probier-Duo, Xmas-Box oder Wichtel-Vorrat. Ohne Nikotin. Ohne Koffein.",
   subline: (

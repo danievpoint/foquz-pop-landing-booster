@@ -101,6 +101,8 @@ export interface CampaignProductContent {
   leadFlavor?: "watermelon" | "blueberry";
   /** Eigenes erstes Galeriebild der Seite; `xmasOnly` blendet es nach der Weihnachtsphase aus. */
   heroImage?: { url: string; alt: string; xmasOnly?: boolean };
+  /** Eigene Galerie statt der Standardbilder (Lifestyle + Dosen). */
+  gallery?: { url: string; alt: string }[];
 }
 
 const ComicBox = ({ title, children, className = "" }: { title: ReactNode; children: ReactNode; className?: string }) => (
@@ -112,8 +114,8 @@ const ComicBox = ({ title, children, className = "" }: { title: ReactNode; child
 
 /* ---------------- Galerie ---------------- */
 
-const Gallery = ({ lead = "watermelon", hero }: { lead?: "watermelon" | "blueberry"; hero?: { url: string; alt: string } }) => {
-  const base = lead === "blueberry" ? [GALLERY[1], GALLERY[0], GALLERY[3], GALLERY[2]] : GALLERY;
+const Gallery = ({ lead = "watermelon", hero, custom }: { lead?: "watermelon" | "blueberry"; hero?: { url: string; alt: string }; custom?: { url: string; alt: string }[] }) => {
+  const base = custom ?? (lead === "blueberry" ? [GALLERY[1], GALLERY[0], GALLERY[3], GALLERY[2]] : GALLERY);
   const images = hero ? [hero, ...base] : base;
   const [active, setActive] = useState(0);
   const img = images[active];
@@ -122,7 +124,7 @@ const Gallery = ({ lead = "watermelon", hero }: { lead?: "watermelon" | "blueber
       <div className="overflow-hidden rounded-2xl border-2 border-black bg-white shadow-[6px_6px_0_0_#000]">
         <img src={img.url} alt={img.alt} width={1200} height={1200} fetchPriority={active === 0 ? "high" : "auto"} decoding="async" className="aspect-square w-full object-cover" />
       </div>
-      <div className={`grid ${images.length > 4 ? "grid-cols-5" : "grid-cols-4"} gap-2 sm:gap-3`}>
+      <div className={`grid ${images.length > 5 ? "grid-cols-6" : images.length > 4 ? "grid-cols-5" : "grid-cols-4"} gap-2 sm:gap-3`}>
         {images.map((g, i) => (
           <button
             key={g.url}
@@ -233,7 +235,7 @@ const CampaignProductBody = ({ c }: { c: CampaignProductContent }) => {
         {/* ===== Produkt: Galerie + Kaufbereich ===== */}
         <section className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-10 lg:gap-12 lg:items-start">
-            <Gallery lead={c.leadFlavor} hero={c.heroImage && (!c.heroImage.xmasOnly || phase.phase === "xmas") ? c.heroImage : undefined} />
+            <Gallery lead={c.leadFlavor} hero={c.heroImage && (!c.heroImage.xmasOnly || phase.phase === "xmas") ? c.heroImage : undefined} custom={c.gallery} />
 
             <div ref={buyPanel} id="angebot" className="flex flex-col scroll-mt-28">
               <div className="text-left">
