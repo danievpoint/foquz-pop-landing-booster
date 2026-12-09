@@ -8,6 +8,20 @@ import blueberryInhaltsstoffe from "@/assets/foquz_product_image_blueberry_inhal
 /** Anwendungsbild der Produktseiten (bei beiden Sorten identisch). */
 const ANWENDUNG = "https://cdn.shopify.com/s/files/1/1012/7609/0710/files/foquz_product_image_thai_anwendung.jpg?v=1788078644&width=1200";
 
+/** Letzte drei Galeriebilder der Produktseiten Watermelon Flex und Blueberry Flow (Anwendung nur einmal). */
+const WATERMELON_IMAGES = [
+  { url: watermelonVorteile.url, alt: "Watermelon Flex – Das ist FOQUZ" },
+  { url: ANWENDUNG, alt: "FOQUZ Anwendung" },
+  { url: watermelonInhaltsstoffe.url, alt: "Watermelon Flex – Inhaltsstoffe" },
+];
+const BLUEBERRY_IMAGES = [
+  { url: blueberryVorteile.url, alt: "Blueberry Flow – Das ist FOQUZ" },
+  { url: blueberryInhaltsstoffe.url, alt: "Blueberry Flow – Inhaltsstoffe" },
+];
+const PRODUCT_PAGE_IMAGES = [...WATERMELON_IMAGES, ...BLUEBERRY_IMAGES];
+/** Gaming führt mit Blueberry Flow, daher Blueberry zuerst. */
+const PRODUCT_PAGE_IMAGES_BLUEBERRY_FIRST = [BLUEBERRY_IMAGES[0], WATERMELON_IMAGES[1], BLUEBERRY_IMAGES[1], WATERMELON_IMAGES[0], WATERMELON_IMAGES[2]];
+
 /** Stockfoto (Unsplash-Lizenz, kostenlos kommerziell nutzbar), Foto: ELLA DON. */
 const GAMING_PHOTO = "https://images.unsplash.com/photo-1636487658582-96efd1693bcb";
 
@@ -84,13 +98,7 @@ const GiftSection = ({ text, bullets }: { text: string; bullets: string[] }) => 
 export const XMAS_PRODUCT: CampaignProductContent = {
   page: "xmas",
   heroImage: { url: "/images/campaign/xmas-hero.webp", alt: "Xmas-Box mit 8 Dosen: 4× Blueberry Flow und 4× Watermelon Flex", xmasOnly: true },
-  gallery: [
-    { url: watermelonVorteile.url, alt: "Watermelon Flex – Das ist FOQUZ" },
-    { url: ANWENDUNG, alt: "FOQUZ Anwendung" },
-    { url: watermelonInhaltsstoffe.url, alt: "Watermelon Flex – Inhaltsstoffe" },
-    { url: blueberryVorteile.url, alt: "Blueberry Flow – Das ist FOQUZ" },
-    { url: blueberryInhaltsstoffe.url, alt: "Blueberry Flow – Inhaltsstoffe" },
-  ],
+  gallery: PRODUCT_PAGE_IMAGES,
   metaTitle: "FOQUZ Xmas-Box – Blueberry Flow + Watermelon Flex",
   metaDescription: "Blueberry Flow und Watermelon Flex je zur Hälfte – als Probier-Duo, Xmas-Box oder Wichtel-Vorrat. Ohne Nikotin. Ohne Koffein.",
   subline: (
@@ -106,6 +114,7 @@ export const XMAS_PRODUCT: CampaignProductContent = {
 export const GAMING_PRODUCT: CampaignProductContent = {
   page: "gaming",
   heroImage: { url: "/images/campaign/gaming-hero.webp", alt: "Gamer am PC, davor die Dosen Blueberry Flow und Watermelon Flex" },
+  gallery: PRODUCT_PAGE_IMAGES_BLUEBERRY_FIRST,
   metaTitle: "FOQUZ für den Gaming-Abend – Blueberry Flow + Watermelon Flex",
   metaDescription: "Die Riechdose für zwischen zwei Runden: Blueberry Flow und Watermelon Flex je zur Hälfte. Ohne Nikotin. Ohne Koffein.",
   subline: (
