@@ -4,7 +4,7 @@ import { CalendarClock, Check, ChevronDown, Gift, Sparkles, X } from "lucide-rea
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PaymentLogos from "@/components/PaymentLogos";
-import KlarnaBadge from "@/components/KlarnaBadge";
+import PurchaseBadges from "@/components/PurchaseBadges";
 import LooxRating from "@/components/LooxRating";
 import LooxReviews from "@/components/LooxReviews";
 import { FreeShippingStatus, ProductPromise } from "@/components/product-pages/ShopIntegration";
@@ -284,7 +284,7 @@ const CampaignProductBody = ({ c }: { c: CampaignProductContent }) => {
               <p className="text-xs font-bold leading-relaxed mb-4">
                 Verfügbar ⚡ · in 2 bis 5 Werktagen bei dir <span className="font-semibold text-muted-foreground">· inkl. MwSt.</span>
               </p>
-              <KlarnaBadge className="mb-3" />
+              <PurchaseBadges className="mb-3" />
               <button
                 type="button"
                 onClick={() => buy()}

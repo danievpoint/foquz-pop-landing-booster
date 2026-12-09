@@ -14,7 +14,7 @@ import SeoHead from "@/components/SeoHead";
 import AutoVideo from "@/components/AutoVideo";
 import LooxRating from "@/components/LooxRating";
 import PaymentLogos from "@/components/PaymentLogos";
-import KlarnaBadge from "@/components/KlarnaBadge";
+import PurchaseBadges from "@/components/PurchaseBadges";
 import { useLockBodyScroll } from "@/hooks/use-lock-body-scroll";
 import { ChevronLeft, ChevronDown, X, ShoppingBag, Ban, Coffee, Leaf, Flag, Check, Plus, Truck, Timer, Wind } from "lucide-react";
 
@@ -964,7 +964,7 @@ const ProductDetail = () => {
 
             {/* CTA – Mobil direkt sichtbar (Referenz für Sticky-Bar) */}
             <div ref={ctaRef} className="mt-2 md:hidden">
-              <KlarnaBadge className="mb-3" />
+              <PurchaseBadges className="mb-3" />
               <button
                 type="button"
                 onClick={handleAddToCart}
@@ -998,7 +998,7 @@ const ProductDetail = () => {
 
             {/* CTA – Desktop */}
             <div className="hidden md:block mt-2 md:mt-3">
-              <KlarnaBadge className="mb-3" />
+              <PurchaseBadges className="mb-3" />
               <button
                 type="button"
                 onClick={handleAddToCart}

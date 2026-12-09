@@ -10,7 +10,7 @@ import LooxRating from "@/components/LooxRating";
 import LooxReviews from "@/components/LooxReviews";
 import { Check, ChevronDown } from "lucide-react";
 import PaymentLogos from "@/components/PaymentLogos";
-import KlarnaBadge from "@/components/KlarnaBadge";
+import PurchaseBadges from "@/components/PurchaseBadges";
 const howToStep1 = { url: "/images/product-pages/how-to-step-1.svg" };
 const howToStep2 = { url: "/images/product-pages/how-to-step-2.svg" };
 const howToStep3 = { url: "/images/product-pages/how-to-step-3.svg" };
@@ -110,7 +110,7 @@ const BundleProductInner = ({ config }: { config: BundleProductConfig }) => {
               <p className="text-xs font-bold leading-relaxed mb-4">
                 {isAvailable(product.name) === false ? "Aktuell ausverkauft" : isAvailable(product.name) === true ? "Verfügbar ⚡ · AUF LAGER — in 2 bis 5 Werktagen bei dir" : "Lieferzeit: 2 bis 5 Werktage"} <span className="font-semibold text-muted-foreground">· inkl. MwSt.</span>
               </p>
-              <KlarnaBadge className="mb-3" />
+              <PurchaseBadges className="mb-3" />
               <button
                 ref={shop.ctaRef}
                 disabled={selectedBundle.checkoutReady === false || isAvailable(selectedBundle.productName) === false}
