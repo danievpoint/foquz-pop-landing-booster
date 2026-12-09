@@ -39,6 +39,7 @@ Phasen testen: `?phase=xmas`, `?phase=clearance`, `?datum=2026-12-18`.
 - Stockfotos (Unsplash-Lizenz, kostenlos kommerziell nutzbar, eingebunden über images.unsplash.com, mit Quellenangabe):
   - `/magazin/15-uhr-tief` Einstieg: Vitaly Gariev, unsplash.com/de/fotos/bl7h_R-PKpU
   - `/magazin/thailand` Einstieg: Kelvin Zyteng, unsplash.com/de/fotos/73sfSt2tjY4
+  - `/gaming` Galeriebild `public/images/campaign/gaming-hero.webp` (Hintergrund): ELLA DON @elladon, unsplash.com/de/fotos/Pk6Y3yVVNz4
   - `/gaming` Gaming-Sektion: ELLA DON, unsplash.com/de/fotos/Pk6Y3yVVNz4
   - `/magazin/15-uhr-tief` je Punkt: 1 Vitaly Gariev (xolfPucwlPA), 2 Mike Von (pbNcsshSBYQ), 3 Jonathan J. Castellon (c7Z4vQoeIQk), 4 Mateusz Butkiewicz (jNk0_Bpd_xw)
   - `/magazin/thailand` je Punkt: 1 Pablo Rebolledo (fUyu88IKt0o, Chiang Mai), 2 Miikka Luotio (BMaRqz8sIiQ, Bangkok), 3 Khanh Nguyen (EljPjzpM45k), 5 Laurentiu Morariu (fUAvvEYby9w, Chiang Mai), 6 Phinxo WK (oU35MzCvwwE, Bahnhof Chiang Mai), 7 Leo_Visions (hGAsihN2lok)
@@ -71,3 +72,5 @@ Phasen testen: `?phase=xmas`, `?phase=clearance`, `?datum=2026-12-18`.
 - Bewertung „Kai S.“ stammt aus dem Advertorial; bitte in Loox gegenprüfen.
 - Gratis-Sticker/Nasen-Stripes hängen nicht automatisch an den Kampagnen-Bundles.
 - Bestehender Code nur ergänzt, nicht geändert: `src/lib/shopify.ts` (Varianten + Attribute), `src/contexts/CartContext.tsx` (Attribute im Warenkorb-Schlüssel), `src/lib/cartRules.ts` (Kampagnen-Bundles überleben Neuladen), `src/App.tsx` (Routen).
+
+- Galerie-Startbilder (selbst gebaut aus den freigestellten Dosenfotos): `/xmas` → `public/images/campaign/xmas-hero.webp` (nur in Phase „xmas“, danach automatisch ausgeblendet), `/gaming` → `public/images/campaign/gaming-hero.webp`.

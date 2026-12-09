@@ -99,6 +99,8 @@ export interface CampaignProductContent {
   xmasSection?: ReactNode;
   /** Welches Lifestylefoto zuerst in der Galerie steht. */
   leadFlavor?: "watermelon" | "blueberry";
+  /** Eigenes erstes Galeriebild der Seite; `xmasOnly` blendet es nach der Weihnachtsphase aus. */
+  heroImage?: { url: string; alt: string; xmasOnly?: boolean };
 }
 
 const ComicBox = ({ title, children, className = "" }: { title: ReactNode; children: ReactNode; className?: string }) => (
@@ -110,8 +112,9 @@ const ComicBox = ({ title, children, className = "" }: { title: ReactNode; child
 
 /* ---------------- Galerie ---------------- */
 
-const Gallery = ({ lead = "watermelon" }: { lead?: "watermelon" | "blueberry" }) => {
-  const images = lead === "blueberry" ? [GALLERY[1], GALLERY[0], GALLERY[3], GALLERY[2]] : GALLERY;
+const Gallery = ({ lead = "watermelon", hero }: { lead?: "watermelon" | "blueberry"; hero?: { url: string; alt: string } }) => {
+  const base = lead === "blueberry" ? [GALLERY[1], GALLERY[0], GALLERY[3], GALLERY[2]] : GALLERY;
+  const images = hero ? [hero, ...base] : base;
   const [active, setActive] = useState(0);
   const img = images[active];
   return (
@@ -119,7 +122,7 @@ const Gallery = ({ lead = "watermelon" }: { lead?: "watermelon" | "blueberry" })
       <div className="overflow-hidden rounded-2xl border-2 border-black bg-white shadow-[6px_6px_0_0_#000]">
         <img src={img.url} alt={img.alt} width={1200} height={1200} fetchPriority={active === 0 ? "high" : "auto"} decoding="async" className="aspect-square w-full object-cover" />
       </div>
-      <div className="grid grid-cols-4 gap-2 sm:gap-3">
+      <div className={`grid ${images.length > 4 ? "grid-cols-5" : "grid-cols-4"} gap-2 sm:gap-3`}>
         {images.map((g, i) => (
           <button
             key={g.url}
@@ -230,7 +233,7 @@ const CampaignProductBody = ({ c }: { c: CampaignProductContent }) => {
         {/* ===== Produkt: Galerie + Kaufbereich ===== */}
         <section className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-10 lg:gap-12 lg:items-start">
-            <Gallery lead={c.leadFlavor} />
+            <Gallery lead={c.leadFlavor} hero={c.heroImage && (!c.heroImage.xmasOnly || phase.phase === "xmas") ? c.heroImage : undefined} />
 
             <div ref={buyPanel} id="angebot" className="flex flex-col scroll-mt-28">
               <div className="text-left">
