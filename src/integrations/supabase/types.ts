@@ -25,6 +25,7 @@ export type Database = {
           status: string
           template_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error_message?: string | null
@@ -57,6 +58,7 @@ export type Database = {
           transactional_email_ttl_minutes: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           auth_email_ttl_minutes?: number
           batch_size?: number
@@ -85,6 +87,7 @@ export type Database = {
           token: string
           used_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -101,6 +104,34 @@ export type Database = {
         }
         Relationships: []
       }
+      hero_experiment_events: {
+        Row: {
+          created_at: string
+          device: string
+          event: string
+          experiment: string
+          participant: string
+          variant: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          device: string
+          event: string
+          experiment?: string
+          participant: string
+          variant: string
+        }
+        Update: {
+          created_at?: string
+          device?: string
+          event?: string
+          experiment?: string
+          participant?: string
+          variant?: string
+        }
+        Relationships: []
+      }
       newsletter_subscribers: {
         Row: {
           confirm_token: string | null
@@ -111,6 +142,7 @@ export type Database = {
           id: string
           subscribed_at: string
         }
+        ComputedFields: never
         Insert: {
           confirm_token?: string | null
           confirm_token_expires_at?: string | null
@@ -138,6 +170,7 @@ export type Database = {
           id: string
           promo_code: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -160,6 +193,7 @@ export type Database = {
           metadata: Json | null
           reason: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -195,6 +229,7 @@ export type Database = {
           user_agent: string | null
           withdrawal_body: string
         }
+        ComputedFields: never
         Insert: {
           confirmation_error?: string | null
           confirmation_sent_at?: string | null
@@ -239,8 +274,13 @@ export type Database = {
     }
     Functions: {
       record_hero_event: {
-        Args: { p_participant: string; p_variant: string; p_event: string; p_device: string };
-        Returns: undefined;
+        Args: {
+          p_device: string
+          p_event: string
+          p_participant: string
+          p_variant: string
+        }
+        Returns: undefined
       }
     }
     Enums: {
