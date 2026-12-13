@@ -65,3 +65,31 @@ describe("Warenkorb mit festen Bundles", () => {
     expect(url).toContain("/cart/55628142707030:2,52867405513046:1,55135962988886:1");
   });
 });
+
+
+describe("Neue 2/6/8-Bundles und alte Warenkoerbe", () => {
+  const bundles = [
+    ["double-punch", "DOUBLE PUNCH", 57254977831254, 990, 1498],
+    ["six-pack-splash", "SIX PACK SPLASH", 57254989365590, 2790, 4494],
+    ["melonberry-fruit-bash", "MELONBERRY FRUIT BASH", 57254993985878, 3490, 5992],
+  ] as const;
+  it.each(bundles)("validiert %s gegen seine eigene Shopify-Variante", (handle, title, id, price, compare) => {
+    expect(verifyOnlineBundle(handle, js(title, id, price, compare))).toBe("ready");
+    expect(verifyOnlineBundle(handle, js(title, id, price, compare, false))).toBe("soldout");
+    expect(verifyOnlineBundle(handle, js(title, 55628181274966, price, compare))).toBe("unverified");
+    expect(verifyOnlineBundle(handle, js(title, id, price + 100, compare))).toBe("unverified");
+    expect(VARIANT_GID_BY_ID[handle]).toBe(`gid://shopify/ProductVariant/${id}`);
+    const gifts = [{ id: "gift-sticker", name: "s", image: "", price: 0 }, { id: "gift-nasenstripes", name: "n", image: "", price: 0 }];
+    const cart = reconcileCart([{ id: handle, name: title, image: "", price: price / 100, qty: 1 }], gifts, true);
+    expect(cart.map(i => i.id)).toEqual([handle, "gift-sticker", "gift-nasenstripes"]);
+  });
+  it("stellt neuen und alten Achter mit getrennten Preisen wieder her", () => {
+    const items = ["double-punch", "six-pack-splash", "melonberry-fruit-bash", "family-first"].map(id => ({ id, name: id, qty: 1, image: "", price: 1 }));
+    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify({ version: 1, items }));
+    expect(readStoredCart().items.map(i => [i.id, i.price])).toEqual([["double-punch", 9.9], ["six-pack-splash", 27.9], ["melonberry-fruit-bash", 34.9], ["family-first", 49.9]]);
+    expect(hasCheckoutFreeShipping([items[0]])).toBe(false);
+    expect(hasCheckoutFreeShipping([items[1]])).toBe(false);
+    // New bundles follow the verified value threshold; discounts must not invent free shipping.
+    expect(hasCheckoutFreeShipping([items[2]])).toBe(false);
+  });
+});

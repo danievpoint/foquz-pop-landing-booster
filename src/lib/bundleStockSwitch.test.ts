@@ -40,12 +40,12 @@ describe("Automatic fixed bundle family", () => {
     vi.stubGlobal("fetch", vi.fn(async (url: string, options?: RequestInit) => {
       if (options?.method === "POST") return { ok: true, json: async () => ({ data: { nodes: JSON.parse(String(options.body)).variables.ids.map((id: string) => ({ id, availableForSale: id !== VARIANT_GID_BY_ID["THAI STYLE"] })) } }) };
       const b = ONLINE_BUNDLES.find(b => new URL(url).pathname === `/products/${b.handle}.js`)!;
-      return { ok: true, json: async () => ({ title: b.title, variants: [{ id: Number(b.variantId), price: Math.round(BUNDLE_PRICES[b.size] * 100), compare_at_price: b.size * 749, available: true }] }) };
+      return { ok: true, json: async () => ({ title: b.title, variants: [{ id: Number(b.variantId), price: Math.round(b.price * 100), compare_at_price: b.size * 749, available: true }] }) };
     }));
     vi.mocked(storefrontApiRequest).mockImplementation(async (_query, variables) => ({ data: { nodes: (variables.ids as string[]).map(id => ({ id, availableForSale: id !== VARIANT_GID_BY_ID["THAI STYLE"] })) } }));
     await refreshOnlineBundles();
     for (const b of CLASSIC_BUNDLES) expect(getOnlineBundleStatus(b.handle)).toBe("soldout");
-    for (const b of FIXED_BUNDLES) expect(getOnlineBundleStatus(b.handle)).toBe("ready");
+    for (const b of [...FIXED_BUNDLES, ...ACTIVE_BUNDLES]) expect(getOnlineBundleStatus(b.handle)).toBe("ready");
   });
   it("revokes previously confirmed availability on network failure", async () => {
     vi.stubGlobal("fetch", vi.fn(async () => { throw new Error("offline"); }));

@@ -23,7 +23,7 @@ beforeEach(() => {
   __setFlavorStockForTest({ "THAI STYLE": { available: false, qty: 0 } });
   state.add.mockClear(); state.available = true;
   // Onlineshop: 3er/4er verifiziert, 8er noch mit altem Titel.
-  __setOnlineBundlesForTest({ 3: "ready", 4: "ready", 8: "unverified" });
+  __setOnlineBundlesForTest({ "double-punch": "ready", "six-pack-splash": "ready", "melonberry-fruit-bash": "unverified" });
   vi.stubGlobal("IntersectionObserver", class { observe() {} disconnect() {} });
   vi.stubGlobal("ResizeObserver", class { observe() {} disconnect() {} unobserve() {} });
   (Element.prototype as unknown as { scrollTo: () => void }).scrollTo = () => {};
@@ -40,7 +40,7 @@ function page(handle = "peach-party") {
   </Routes></MemoryRouter>);
 }
 
-describe("New bundle preview", () => {
+describe("Watermelon and Blueberry bundles", () => {
   it("keeps 2/6/8 visible when Thai stock changes", () => {
     page();
     for (const available of [true, false]) {
@@ -57,12 +57,12 @@ describe("Imported product pages keep Shopify identities", () => {
     page(handle);
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(name);
     fireEvent.click(screen.getByRole('button', { name: /^1 DOSE/ }));
-    fireEvent.click(screen.getByRole('button', { name: /IN DEN WARENKORB –/ }));
+    fireEvent.click(screen.getByRole('button', { name: /IN DEN WARENKORB \u2013/ }));
     expect(state.add).toHaveBeenLastCalledWith(1, expect.objectContaining({ id: name, price: 7.49 }));
     state.add.mockClear();
     fireEvent.click(screen.getByRole('button', { name: /6 DOSEN – SIX PACK SPLASH/ }));
-    screen.getAllByRole('button', { name: /BALD BESTELLBAR/ }).forEach((button) => expect(button).toBeDisabled());
-    expect(state.add).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: /IN DEN WARENKORB \u2013/ }));
+    expect(state.add).toHaveBeenLastCalledWith(1, expect.objectContaining({ id: 'six-pack-splash', price: 27.9 }));
   });
   it('switches product content and cart identity with the flavor selector', () => {
     page();
@@ -84,7 +84,7 @@ describe("Imported product pages keep Shopify identities", () => {
   it('blocks sold-out purchases and does not invent availability', () => {
     state.available = false; page();
     fireEvent.click(screen.getByRole('button', { name: /^1 DOSE/ }));
-    expect(screen.getByRole('button', { name: /IN DEN WARENKORB –/ })).toBeDisabled();
+    expect(screen.getByRole('button', { name: /IN DEN WARENKORB \u2013/ })).toBeDisabled();
     expect(screen.getByRole('button', { name: 'KURZ RIECHEN, AB AUF WOLKE 7' })).toBeDisabled();
     cleanup(); state.available = null; page(); fireEvent.click(screen.getByRole('button', { name: /^1 DOSE/ }));
     expect(screen.queryByText(/AUF LAGER/)).not.toBeInTheDocument();
@@ -96,14 +96,14 @@ describe("Imported product pages keep Shopify identities", () => {
     fireEvent.click(screen.getByRole('button', { name: 'Nächster Vergleich' }));
     expect(document.querySelector('[style*="translateX(-100%)"]')).not.toBeNull();
   });
-  it('shows the new duo contents and prevents an old variant purchase', () => {
+  it('buys the new duo with its own identity and approved price', () => {
     page('fruit-punch');
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('DOUBLE PUNCH');
     expect(screen.getByText('1× WATERMELON FLEX')).toBeInTheDocument();
     expect(screen.getByText('1× BLUEBERRY FLOW')).toBeInTheDocument();
     expect(screen.queryByText('1× PEACH PARTY')).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: /BALD BESTELLBAR/ }));
-    expect(state.add).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: /IN DEN WARENKORB \u2013/ }));
+    expect(state.add).toHaveBeenLastCalledWith(1, expect.objectContaining({ id: 'double-punch', price: 9.9 }));
   });
   it('Family First stays BALD BESTELLBAR until the online shop shows the new bundle data', () => {
     page('family-first');

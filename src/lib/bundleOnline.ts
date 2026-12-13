@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react";
-import { ALL_FIXED_BUNDLES as FIXED_BUNDLES, BUNDLE_PRICES, BUNDLE_COMPARE_AT } from "@/data/products";
+import { ALL_FIXED_BUNDLES as FIXED_BUNDLES, bundlePrice, bundleCompareAt } from "@/data/products";
 
 /**
  * Beide festen Bundle-Familien sind native Shopify-Komponentenbundles, die nur im Onlineshop
@@ -11,12 +11,17 @@ export const ONLINE_STORE_ORIGIN = "https://checkout.foquz.de";
 
 export interface OnlineBundle {
   size: number;
+  price: number;
+  compareAt: string;
   cartId: string;
   variantId: string;
   handle: string;
   title: string;
 }
 const SHOP: Record<string, { variantId: string; handle: string }> = {
+  "double-punch": { variantId: "57254977831254", handle: "double-punch-2er-bundle" },
+  "six-pack-splash": { variantId: "57254989365590", handle: "six-pack-splash-6er-bundle" },
+  "melonberry-fruit-bash": { variantId: "57254993985878", handle: "melonberry-fruit-bash-8er-bundle" },
   "classic-vorrat": { variantId: "56418685976918", handle: "10er-vorrats-bundle-2" },
   "fruit-punch": { variantId: "55628113117526", handle: "3er-starter-bundle" },
   "fresh-flash": { variantId: "55628142707030", handle: "5er-squad-bundle-1" },
@@ -26,6 +31,8 @@ const SHOP: Record<string, { variantId: string; handle: string }> = {
 };
 export const ONLINE_BUNDLES: OnlineBundle[] = FIXED_BUNDLES.filter((b) => SHOP[b.handle]).map((b) => ({
   size: b.size,
+  price: bundlePrice(b),
+  compareAt: bundleCompareAt(b),
   cartId: b.handle,
   title: b.name,
   ...SHOP[b.handle],
@@ -46,7 +53,7 @@ export function verifyOnlineBundle(size: number | string, json: ProductJs | null
   if (!b || !json?.title || !json.title.toUpperCase().includes(b.title)) return "unverified";
   const v = json.variants?.find((x) => String(x.id) === b.variantId);
   if (!v || json.variants!.length !== 1) return "unverified";
-  if (v.price !== cents(BUNDLE_PRICES[b.size]) || v.compare_at_price !== cents(parseEuro(BUNDLE_COMPARE_AT[b.size])))
+  if (v.price !== cents(b.price) || v.compare_at_price !== cents(parseEuro(b.compareAt)))
     return "unverified";
   return v.available ? "ready" : "soldout";
 }
@@ -56,7 +63,7 @@ let version = 0;
 const listeners = new Set<() => void>();
 let inflight: Promise<Record<string, OnlineStatus> | null> | null = null;
 
-/** Frische Abfrage aller sechs Bundles. null = Onlineshop nicht erreichbar (nichts wird freigegeben). */
+/** Frische Abfrage aller registrierten Bundles. null = Onlineshop nicht erreichbar (nichts wird freigegeben). */
 export function refreshOnlineBundles(): Promise<Record<string, OnlineStatus> | null> {
   if (inflight) return inflight;
   inflight = (async () => {

@@ -187,9 +187,9 @@ export const CLASSIC_BUNDLES: FixedBundle[] = [
   { size: 10, handle: "classic-vorrat", name: "10ER VORRATS-BUNDLE", image: "/images/product-pages/foquz_produkt_bundle_10er_text.webp", mix: bundleMix([...FOUR, "THAI STYLE"], 2) },
 ];
 export const ACTIVE_BUNDLES: FixedBundle[] = [
-  { size: 2, handle: "double-punch", name: "DOUBLE PUNCH", image: "/images/bundles/double-punch.webp", price: 9.9, checkoutReady: false, mix: bundleMix(["WATERMELON FLEX", "BLUEBERRY FLOW"], 1) },
-  { size: 6, handle: "six-pack-splash", name: "SIX PACK SPLASH", image: "/images/bundles/six-pack-splash.webp", price: 27.9, checkoutReady: false, mix: bundleMix(["WATERMELON FLEX", "BLUEBERRY FLOW"], 3) },
-  { size: 8, handle: "melonberry-fruit-bash", name: "MELONBERRY FRUIT BASH", image: "/images/bundles/melonberry-fruit-bash.webp", price: 34.9, checkoutReady: false, mix: bundleMix(["WATERMELON FLEX", "BLUEBERRY FLOW"], 4) },
+  { size: 2, handle: "double-punch", name: "DOUBLE PUNCH", image: "/images/bundles/double-punch.webp", price: 9.9, checkoutReady: true, mix: bundleMix(["WATERMELON FLEX", "BLUEBERRY FLOW"], 1) },
+  { size: 6, handle: "six-pack-splash", name: "SIX PACK SPLASH", image: "/images/bundles/six-pack-splash.webp", price: 27.9, checkoutReady: true, mix: bundleMix(["WATERMELON FLEX", "BLUEBERRY FLOW"], 3) },
+  { size: 8, handle: "melonberry-fruit-bash", name: "MELONBERRY FRUIT BASH", image: "/images/bundles/melonberry-fruit-bash.webp", price: 34.9, checkoutReady: true, mix: bundleMix(["WATERMELON FLEX", "BLUEBERRY FLOW"], 4) },
 ];
 export const ALL_FIXED_BUNDLES = [...FIXED_BUNDLES, ...CLASSIC_BUNDLES, ...ACTIVE_BUNDLES];
 export const bundlePrice = (b: FixedBundle) => b.price ?? BUNDLE_PRICES[b.size];

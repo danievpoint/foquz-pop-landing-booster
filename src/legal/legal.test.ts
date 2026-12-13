@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import { LEGAL_PAGES, shopifyPage, pageBody } from "../../scripts/build-legal";
 import { handleWithdrawal, validate, esc, formatReceived, MAX_PER_HOUR, type Deps } from "../../supabase/functions/send-widerruf/logic";
 
-const read = (p: string) => readFileSync(p, "utf8");
+const read = (p: string) => readFileSync(p, "utf8").replace(/\r\n/g, "\n");
 const all = ["impressum", "agb", "widerruf", "datenschutz", "garantie"].map((n) => read(`src/legal/${n}.html`)).join("\n");
 
 describe("Rechtstexte", () => {

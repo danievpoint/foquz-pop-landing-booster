@@ -3,7 +3,7 @@ import { useViewContentPixel } from "@/hooks/useViewContentPixel";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { useProductPage } from "@/hooks/useProductPage";
-import { FreeShippingStatus, ProductPageMedia, ProductPageMeta, ProductPageSticky, ProductPromise } from "@/components/product-pages/ShopIntegration";
+import { ProductPageMedia, ProductPageMeta, ProductPageSticky, ProductPromise } from "@/components/product-pages/ShopIntegration";
 import { SetFlavorPicker } from "@/components/product-pages/SetFlavorPicker";
 import { BundleSelector } from "@/components/product-pages/BundleSelector";
 import LooxRating from "@/components/LooxRating";
@@ -120,7 +120,6 @@ const BundleProductInner = ({ config }: { config: BundleProductConfig }) => {
               >
                 {selectedBundle.checkoutReady === false ? "BALD BESTELLBAR" : `IN DEN WARENKORB – ${selectedBundle.price.toFixed(2).replace(".", ",")} €`}
               </button>
-              {product.checkoutReady !== false && <FreeShippingStatus selectedPrice={selectedBundle.price} threshold={30} />}
 
               {/* Trust */}
               <ul className="pt-4 space-y-2 text-xs font-semibold">

@@ -79,6 +79,9 @@ export async function fetchProductsAvailability(): Promise<ProductAvailability[]
 
 // Numerische Shopify-PRODUKT-IDs (nicht Varianten) – u.a. für Loox
 export const SHOPIFY_PRODUCT_ID_BY_HANDLE: Record<string, string> = {
+  "double-punch": "11569663017302",
+  "six-pack-splash": "11569664819542",
+  "melonberry-fruit-bash": "11569665474902",
   "squad-bundle": "11298415771990",
   "vorrats-bundle": "11298415837526",
   "peach-party": "10276794335574",
@@ -92,6 +95,9 @@ export const SHOPIFY_PRODUCT_ID_BY_HANDLE: Record<string, string> = {
 
 // Map local cart item IDs to Shopify ProductVariant GIDs
 export const VARIANT_GID_BY_ID: Record<string, string> = {
+  "double-punch": "gid://shopify/ProductVariant/57254977831254",
+  "six-pack-splash": "gid://shopify/ProductVariant/57254989365590",
+  "melonberry-fruit-bash": "gid://shopify/ProductVariant/57254993985878",
   "classic-vorrat": "gid://shopify/ProductVariant/56418685976918",
   // Product names (used in ProductGrid/ProductDetail)
   "PEACH PARTY": "gid://shopify/ProductVariant/52867405513046",

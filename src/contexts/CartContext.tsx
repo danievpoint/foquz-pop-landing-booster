@@ -16,7 +16,7 @@ import giftSticker from "@/assets/gift-sticker.png.asset.json";
 import giftNasenstripes from "@/assets/gift-nasenstripes.jpg.asset.json";
 import { isSoldOutSingleItem } from "@/lib/singleSalePolicy";
 import { FIXED_SET_MIX, useFlavorStock, ensureFlavorStock, getFlavorStock, startFlavorStockPolling, refreshFlavorStock, SET_FLAVORS, SET_SIZE_BY_BUNDLE_ID, RETIRED_SET_IDS } from "@/lib/setMix";
-import { BUNDLE_CHECKOUT_READY, BUNDLE_PRICES, SET_FILL_ENABLED } from "@/data/products";
+import { BUNDLE_CHECKOUT_READY, SET_FILL_ENABLED } from "@/data/products";
 import { onlineBundleByCartId, refreshOnlineBundles, useOnlineBundles } from "@/lib/bundleOnline";
 
 const SET_CAN_PRICE = 7.49;
@@ -355,7 +355,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
           if (online[p.id] === "unverified") { toast.error("Dieses Bundle ist bald bestellbar."); return; }
           if (online[p.id] !== "ready") { toast.error("Dieses Bundle ist gerade nicht lieferbar."); return; }
           const b = onlineBundleByCartId(p.id)!;
-          const line = { id: b.cartId, name: b.title.includes("BUNDLE") ? b.title : `${b.title} – ${b.size}ER BUNDLE`, price: BUNDLE_PRICES[setSize], image: p.image };
+          const line = { id: b.cartId, name: b.title.includes("BUNDLE") ? b.title : `${b.title} – ${b.size}ER BUNDLE`, price: b.price, image: p.image };
           setItems((prev) => {
             const existing = prev.find((i) => i.id === line.id);
             return existing ? prev.map((i) => (i.id === line.id ? { ...i, qty: Math.min(999, i.qty + qty) } : i)) : [...prev, { ...line, qty }];
