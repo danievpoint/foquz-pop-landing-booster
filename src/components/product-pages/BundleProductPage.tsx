@@ -120,7 +120,7 @@ const BundleProductInner = ({ config }: { config: BundleProductConfig }) => {
               >
                 {selectedBundle.checkoutReady === false ? "BALD BESTELLBAR" : `IN DEN WARENKORB – ${selectedBundle.price.toFixed(2).replace(".", ",")} €`}
               </button>
-              <FreeShippingStatus selectedPrice={selectedBundle.price} />
+              <FreeShippingStatus selectedPrice={selectedBundle.price} threshold={30} />
 
               {/* Trust */}
               <ul className="pt-4 space-y-2 text-xs font-semibold">
@@ -197,7 +197,7 @@ const BundleProductInner = ({ config }: { config: BundleProductConfig }) => {
             <p className="text-center text-sm md:text-base text-foreground/80 leading-relaxed mb-6 md:mb-8">
               {config.description}
             </p>
-            <div className={`grid gap-4 md:gap-6 ${config.contents.length > 3 ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-5" : "grid-cols-1 sm:grid-cols-3"}`}>
+            <div className={`grid gap-4 md:gap-6 ${config.contents.length === 4 ? "grid-cols-2 lg:grid-cols-4" : config.contents.length > 3 ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-5" : "grid-cols-1 sm:grid-cols-3"}`}>
               {config.contents.map((c) => (
                 <div key={c.name} className="bg-white rounded-2xl border-2 border-black shadow-[6px_6px_0_0_#000] p-4 flex flex-col items-center text-center">
                   <img src={c.img} alt={c.name} className="w-full aspect-square object-cover rounded-xl border-2 border-black mb-3" loading="lazy" />

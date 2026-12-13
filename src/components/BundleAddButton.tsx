@@ -1,4 +1,4 @@
-import { ALL_FIXED_BUNDLES, BUNDLE_PRICES } from "@/data/products";
+import { ALL_FIXED_BUNDLES, bundlePrice } from "@/data/products";
 import { useBundleStatus } from "@/lib/setMix";
 import { useCart } from "@/contexts/CartContext";
 
@@ -9,9 +9,9 @@ export default function BundleAddButton({ handle, className = "" }: { handle: st
   const { addToCart } = useCart();
   if (!bundle) return null;
   return <button type="button" disabled={status !== "available"}
-    onClick={() => addToCart(1, { id: bundle.handle, name: bundle.name, price: BUNDLE_PRICES[bundle.size], image: bundle.image })}
+    onClick={() => addToCart(1, { id: bundle.handle, name: bundle.name, price: bundlePrice(bundle), image: bundle.image })}
     className={`comic-btn font-black text-center disabled:opacity-50 disabled:cursor-not-allowed ${className}`}
     style={{ backgroundColor: "#ffd618", color: "#000" }}>
-    {status === "available" ? "IN DEN WARENKORB" : status === "unavailable" ? "AKTUELL AUSVERKAUFT" : "BESTAND WIRD GEPRÜFT …"}
+    {status === "available" ? "IN DEN WARENKORB" : status === "unavailable" ? "AKTUELL AUSVERKAUFT" : status === "unverified" ? "BALD BESTELLBAR" : "BESTAND WIRD GEPRÜFT …"}
   </button>;
 }

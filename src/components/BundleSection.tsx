@@ -1,7 +1,7 @@
 import BundleAddButton from "@/components/BundleAddButton";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { FIXED_BUNDLES, bundleContentsText, BUNDLE_PRICES, BUNDLE_COMPARE_AT } from "@/data/products";
+import { FIXED_BUNDLES, bundleContentsText, bundlePrice, bundleCompareAt, bundlePerDose, bundleShipping } from "@/data/products";
 import StockBadge from "@/components/StockBadge";
 import { useBundleStatus, ensureFlavorStock, useActiveBundles } from "@/lib/setMix";
 import { useEffect } from "react";
@@ -9,6 +9,7 @@ import bundleBg from "@/assets/bundle-bg.webp";
 
 const makeSquads = (items: typeof FIXED_BUNDLES) => items.map((b) => ({
   id: b.handle,
+  price: bundlePrice(b), compareAt: bundleCompareAt(b), perDose: bundlePerDose(b), shipping: bundleShipping(b),
   size: b.size,
   link: `/produkt/${b.handle}`,
   image: b.image,
@@ -97,12 +98,14 @@ const BundleSection = () => {
                 {/* Price */}
                 <div className="mt-auto flex flex-col gap-1 mb-3 md:mb-5">
                   <div className="flex items-center gap-3 md:gap-4 mb-0 flex-wrap">
-                    <span className="text-xl md:text-3xl font-black text-black">{BUNDLE_PRICES[bundle.size].toFixed(2).replace(".", ",")} €</span>
-                    <span className="text-sm md:text-base font-semibold text-black/50 line-through">{BUNDLE_COMPARE_AT[bundle.size]}</span>
+                    <span className="text-xl md:text-3xl font-black text-black">{bundle.price.toFixed(2).replace(".", ",")} €</span>
+                    <span className="text-sm md:text-base font-semibold text-black/50 line-through">{bundle.compareAt}</span>
+                    <span className="text-xs">Einzelkauf</span>
                     <BundleStock size={bundle.id} />
                   </div>
                 </div>
 
+                <p className="mb-3 text-xs font-semibold">{bundle.perDose} € / Dose · {bundle.shipping}</p>
                 <BundleAddButton handle={bundle.id} className="w-full sm:w-fit text-sm py-3 px-4" />
                 {bundle.link && <Link
                   to={bundle.link}

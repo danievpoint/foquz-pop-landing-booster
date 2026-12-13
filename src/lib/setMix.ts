@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react";
-import { flavorProducts, FIXED_BUNDLES, ALL_FIXED_BUNDLES, CLASSIC_BUNDLES } from "@/data/products";
+import { ACTIVE_BUNDLES, flavorProducts, FIXED_BUNDLES, ALL_FIXED_BUNDLES, CLASSIC_BUNDLES } from "@/data/products";
 import { storefrontApiRequest, VARIANT_GID_BY_ID } from "@/lib/shopify";
 import { getOnlineBundleStatus, refreshOnlineBundles, useOnlineBundles } from "@/lib/bundleOnline";
 
@@ -83,6 +83,7 @@ export function bundleStatusFor(size: number, s: Record<string, StockInfo | unde
 }
 /** Bestellbarkeit eines festen Bundles ausschließlich aus den Onlineshop-Daten der echten Bundle-Variante. */
 export const getBundleStatus = (size: number | string): BundleStatus => {
+  if (typeof size === "string" && ACTIVE_BUNDLES.some((b) => b.handle === size && b.checkoutReady === false)) return "unverified";
   const s = getOnlineBundleStatus(size);
   return s === "ready" ? "available" : s === "soldout" ? "unavailable" : s === "unverified" ? "unverified" : "unknown";
 };
@@ -129,7 +130,7 @@ export function useBundleStatus(size: number | string): BundleStatus {
 
 /** Only a confirmed sold-out Thai switches the family. A failed read keeps the previous family. */
 export function activeBundlesFor(s: Record<string, StockInfo | undefined> | null) {
-  return s?.["THAI STYLE"]?.available === false ? FIXED_BUNDLES : CLASSIC_BUNDLES;
+  return ACTIVE_BUNDLES;
 }
 export function useActiveBundles() { return activeBundlesFor(useFlavorStock()); }
 export function getActiveBundles() { return activeBundlesFor(stock); }

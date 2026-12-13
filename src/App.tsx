@@ -118,23 +118,26 @@ const App = () => {
                 <Route path="/produkt/classic-starter" element={<FruitPunch />} />
                 <Route path="/produkt/classic-squad" element={<FreshFlash />} />
                 <Route path="/produkt/classic-vorrat" element={<FamilyFirst />} />
-                <Route path="/produkt/fruit-punch" element={<FruitPunch />} />
-                <Route path="/produkt/fresh-flash" element={<FreshFlash />} />
-                <Route path="/produkt/family-first" element={<FamilyFirst />} />
-                <Route path="/produkt/zehner-bundle" element={<Navigate to="/produkt/family-first" replace />} />
-                <Route path="/produkt/vorrats-bundle" element={<Navigate to="/produkt/family-first" replace />} />
-                <Route path="/produkt/10er-crew-bundle" element={<Navigate to="/produkt/family-first" replace />} />
-                <Route path="/produkt/10er-vorrats-bundle" element={<Navigate to="/produkt/family-first" replace />} />
-                <Route path="/produkte/zehner-bundle" element={<Navigate to="/produkt/family-first" replace />} />
-                <Route path="/produkte/vorrats-bundle" element={<Navigate to="/produkt/family-first" replace />} />
-                <Route path="/produkte/10er-crew-bundle" element={<Navigate to="/produkt/family-first" replace />} />
-                <Route path="/produkte/10er-vorrats-bundle" element={<Navigate to="/produkt/family-first" replace />} />
-                <Route path="/produkt/squad-bundle" element={<Navigate to="/produkt/fresh-flash" replace />} />
-                <Route path="/produkte/squad-bundle" element={<Navigate to="/produkt/fresh-flash" replace />} />
-                <Route path="/produkt/5er-squad-bundle" element={<Navigate to="/produkt/fresh-flash" replace />} />
-                <Route path="/produkte/5er-squad-bundle" element={<Navigate to="/produkt/fresh-flash" replace />} />
-                <Route path="/produkt/starter-bundle" element={<Navigate to="/produkt/fruit-punch" replace />} />
-                <Route path="/produkte/starter-bundle" element={<Navigate to="/produkt/fruit-punch" replace />} />
+                <Route path="/produkt/double-punch" element={<FruitPunch />} />
+                <Route path="/produkt/fruit-punch" element={<Navigate to="/produkt/double-punch" replace />} />
+                <Route path="/produkt/six-pack-splash" element={<FreshFlash />} />
+                <Route path="/produkt/fresh-flash" element={<Navigate to="/produkt/six-pack-splash" replace />} />
+                <Route path="/produkt/melonberry-fruit-bash" element={<FamilyFirst />} />
+                <Route path="/produkt/family-first" element={<Navigate to="/produkt/melonberry-fruit-bash" replace />} />
+                <Route path="/produkt/zehner-bundle" element={<Navigate to="/produkt/melonberry-fruit-bash" replace />} />
+                <Route path="/produkt/vorrats-bundle" element={<Navigate to="/produkt/melonberry-fruit-bash" replace />} />
+                <Route path="/produkt/10er-crew-bundle" element={<Navigate to="/produkt/melonberry-fruit-bash" replace />} />
+                <Route path="/produkt/10er-vorrats-bundle" element={<Navigate to="/produkt/melonberry-fruit-bash" replace />} />
+                <Route path="/produkte/zehner-bundle" element={<Navigate to="/produkt/melonberry-fruit-bash" replace />} />
+                <Route path="/produkte/vorrats-bundle" element={<Navigate to="/produkt/melonberry-fruit-bash" replace />} />
+                <Route path="/produkte/10er-crew-bundle" element={<Navigate to="/produkt/melonberry-fruit-bash" replace />} />
+                <Route path="/produkte/10er-vorrats-bundle" element={<Navigate to="/produkt/melonberry-fruit-bash" replace />} />
+                <Route path="/produkt/squad-bundle" element={<Navigate to="/produkt/six-pack-splash" replace />} />
+                <Route path="/produkte/squad-bundle" element={<Navigate to="/produkt/six-pack-splash" replace />} />
+                <Route path="/produkt/5er-squad-bundle" element={<Navigate to="/produkt/six-pack-splash" replace />} />
+                <Route path="/produkte/5er-squad-bundle" element={<Navigate to="/produkt/six-pack-splash" replace />} />
+                <Route path="/produkt/starter-bundle" element={<Navigate to="/produkt/double-punch" replace />} />
+                <Route path="/produkte/starter-bundle" element={<Navigate to="/produkt/double-punch" replace />} />
                 <Route path="/produkt/:handle" element={<ProductDetail />} />
                 
                 <Route path="/newsletter-bestaetigt" element={<NewsletterConfirmed />} />

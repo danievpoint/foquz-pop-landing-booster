@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useOnlineBundles } from "@/lib/bundleOnline";
-import { products, allProducts, flavorProducts, ALL_FIXED_BUNDLES as FIXED_BUNDLES, BUNDLE_CHECKOUT_READY, BUNDLE_PRICES, BUNDLE_COMPARE_AT, BUNDLE_PER_DOSE, bundleContentsText } from "@/data/products";
+import { products, allProducts, flavorProducts, ALL_FIXED_BUNDLES as FIXED_BUNDLES, BUNDLE_CHECKOUT_READY, bundlePrice, bundleCompareAt, bundlePerDose, bundleContentsText } from "@/data/products";
 import { useCart } from "@/contexts/CartContext";
 import { useProductAvailability } from "@/hooks/useProductAvailability";
 import { SHOPIFY_PRODUCT_ID_BY_HANDLE } from "@/lib/shopify";
@@ -39,8 +39,8 @@ export function useProductPage(handle: string) {
   const footerRef = useRef<HTMLDivElement>(null);
   const [showSticky, setShowSticky] = useState(false);
   const bundleOption = (b: (typeof FIXED_BUNDLES)[number]) => ({
-    label: `${b.size} DOSEN – ${b.name}`, desc: bundleContentsText(b), price: BUNDLE_PRICES[b.size], checkoutReady: BUNDLE_CHECKOUT_READY && getBundleStatus(b.handle) === "available",
-    oldPrice: BUNDLE_COMPARE_AT[b.size] as string | undefined, perDose: BUNDLE_PER_DOSE[b.size] as string | null, dosen: b.size, tag: null, productName: b.name, id: b.handle,
+    label: `${b.size} DOSEN – ${b.name}`, desc: bundleContentsText(b), price: bundlePrice(b), checkoutReady: BUNDLE_CHECKOUT_READY && getBundleStatus(b.handle) === "available",
+    oldPrice: bundleCompareAt(b) as string | undefined, perDose: bundlePerDose(b) as string | null, dosen: b.size, tag: null, productName: b.name, id: b.handle,
     boxImage: { url: b.image, altText: `FOQUZ ${b.name} – ${b.size}er Box` },
   });
   const single = {

@@ -1,6 +1,6 @@
 import { describe, it, expect, afterEach, vi } from "vitest";
 import { activeBundlesFor } from "./setMix";
-import { CLASSIC_BUNDLES, FIXED_BUNDLES, ALL_FIXED_BUNDLES, BUNDLE_PRICES } from "@/data/products";
+import { ACTIVE_BUNDLES, CLASSIC_BUNDLES, FIXED_BUNDLES, ALL_FIXED_BUNDLES, BUNDLE_PRICES } from "@/data/products";
 import { CART_STORAGE_KEY, readStoredCart, reconcileCart } from "./cartRules";
 import { ONLINE_BUNDLES, verifyOnlineBundle, refreshOnlineBundles, getOnlineBundleStatus } from "./bundleOnline";
 import { storefrontApiRequest, VARIANT_GID_BY_ID } from "./shopify";
@@ -9,18 +9,18 @@ vi.mock("./shopify", async original => ({ ...await original<typeof import("./sho
 afterEach(() => { vi.unstubAllGlobals(); localStorage.clear(); });
 
 describe("Automatic fixed bundle family", () => {
-  it("restores classics with Thai in stock and switches both ways without changing a mix", () => {
-    expect(activeBundlesFor({ "THAI STYLE": { available: true, qty: 27 } })).toBe(CLASSIC_BUNDLES);
-    expect(activeBundlesFor({ "THAI STYLE": { available: false, qty: 0 } })).toBe(FIXED_BUNDLES);
-    expect(activeBundlesFor({ "THAI STYLE": { available: true, qty: 1 } })).toBe(CLASSIC_BUNDLES);
+  it("keeps the approved Watermelon and Blueberry family regardless of Thai stock", () => {
+    expect(activeBundlesFor({ "THAI STYLE": { available: true, qty: 27 } })).toBe(ACTIVE_BUNDLES);
+    expect(activeBundlesFor({ "THAI STYLE": { available: false, qty: 0 } })).toBe(ACTIVE_BUNDLES);
+    expect(activeBundlesFor({ "THAI STYLE": { available: true, qty: 1 } })).toBe(ACTIVE_BUNDLES);
     expect(CLASSIC_BUNDLES.map(b => Object.values(b.mix).reduce((a, q) => a + q, 0))).toEqual([3, 5, 10]);
     expect(CLASSIC_BUNDLES[0].mix).toEqual({ "PEACH PARTY": 1, "THAI STYLE": 1, "LEMON BREEZY": 1 });
     expect(CLASSIC_BUNDLES.map(b => BUNDLE_PRICES[b.size])).toEqual([21.9, 34.9, 59.9]);
-    expect(new Set(ALL_FIXED_BUNDLES.map(b => b.handle)).size).toBe(6);
+    expect(new Set(ALL_FIXED_BUNDLES.map(b => b.handle)).size).toBe(9);
   });
   it("does not interpret missing stock as a sold-out signal", () => {
-    expect(activeBundlesFor(null)).toBe(CLASSIC_BUNDLES);
-    expect(activeBundlesFor({})).toBe(CLASSIC_BUNDLES);
+    expect(activeBundlesFor(null)).toBe(ACTIVE_BUNDLES);
+    expect(activeBundlesFor({})).toBe(ACTIVE_BUNDLES);
   });
   it("keeps both three-can identities and quantities when restoring a mixed saved cart", () => {
     const items = ["classic-starter", "fruit-punch", "classic-squad", "fresh-flash", "classic-vorrat", "family-first"].map(id => ({ id, name: id, qty: 2, price: 1, image: "" }));

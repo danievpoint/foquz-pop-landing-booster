@@ -109,7 +109,7 @@ export function BundleSelector({ bundles, selected, onSelect, selectedFlavor, on
               </button>
 
               {/* Badge über der Karte */}
-              {(b.dosen === 4 || b.dosen === 5) && (
+              {(b.dosen === 4 || b.dosen === 5 || b.dosen === 6) && (
                 <span className="absolute -top-2.5 right-3 z-20 inline-flex items-center rounded-full border-2 border-black bg-[#FFD11A] px-2 py-0.5 text-[9px] font-black uppercase leading-none text-black shadow-[2px_2px_0_0_#000] sm:px-2.5 sm:text-[10px]">
                   <Sparkles className="mr-1 h-3 w-3" />
                   BELIEBTESTE WAHL

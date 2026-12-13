@@ -4,7 +4,7 @@ import SquadBundle from "./SquadBundle";
 import ZehnerBundle from "./ZehnerBundle";
 import BundleProductPage, { type BundleProductConfig } from "@/components/product-pages/BundleProductPage";
 import { productImages } from "@/lib/redesignProductImages";
-import { bundleContentsText, FIXED_BUNDLES } from "@/data/products";
+import { bundleContentsText, bundleShipping, ALL_FIXED_BUNDLES as FIXED_BUNDLES } from "@/data/products";
 
 const stickerAsset = "/images/product-pages/sticker-logo-nase.webp";
 const noseStripsAsset = "/images/product-pages/nose-strips.jpg";
@@ -21,6 +21,9 @@ const COMMON_FAQS = [
   { q: "Wie schnell wird meine Bestellung geliefert?", a: "Versand mit DHL nach Deutschland, Österreich und die Schweiz – in 2 bis 5 Werktagen bei dir." },
 ];
 const STYLE: Record<string, Pick<BundleProductConfig, "titleTopColor" | "titleBottomColor" | "cardColor">> = {
+  "double-punch": { titleTopColor: "#ffd618", titleBottomColor: "#ffffff", cardColor: "#e5566b" },
+  "six-pack-splash": { titleTopColor: "#ffd618", titleBottomColor: "#ffffff", cardColor: "#7b6cc0" },
+  "melonberry-fruit-bash": { titleTopColor: "#ffd618", titleBottomColor: "#ffffff", cardColor: "#e5566b" },
   "fruit-punch": { titleTopColor: "#ffd618", titleBottomColor: "#e5566b", cardColor: "#85c8b5" },
   "fresh-flash": { titleTopColor: "#ffffff", titleBottomColor: "#ffd618", cardColor: "#e5566b" },
   "family-first": { titleTopColor: "#ffffff", titleBottomColor: "#ffd618", cardColor: "#7b6cc0" },
@@ -32,6 +35,24 @@ const STYLE: Record<string, Pick<BundleProductConfig, "titleTopColor" | "titleBo
  * (nur einmal, im Intro), introText = Fließtext-Absätze, description = Mengenzeile über „Was ist drin".
  */
 const TEXT: Record<string, Partial<Pick<BundleProductConfig, "tagline" | "description" | "introHeadline" | "introText" | "checks">>> = {
+  "double-punch": {
+    tagline: "Zwei Sorten. Dein fruchtiges Probier-Duo: je eine Dose Watermelon Flex und Blueberry Flow.",
+    introHeadline: "MELONE TRIFFT BLAUBEERE.",
+    introText: "Entdecke saftige Wassermelone und fruchtige Blaubeere in einer Box. Double Punch bringt dir beide Duftwelten zum Kennenlernen – mit Stickern und Nasen-Stripes gratis.\n\nDose öffnen, vorsichtig unter die Nase halten, kurz riechen und wieder verschließen. Ohne Koffein. Ohne Nikotin. Kurz riechen. Ab auf Wolke 7.",
+    description: "2 Dosen · je 1× Watermelon Flex & Blueberry Flow · Sticker & Nasen-Stripes gratis · Zzgl. Versandkosten",
+  },
+  "six-pack-splash": {
+    tagline: "Dein fruchtiger Sechser: je drei Dosen Watermelon Flex und Blueberry Flow.",
+    introHeadline: "ZWEI SORTEN. SECHSMAL FRISCHE.",
+    introText: "Drei Dosen Wassermelone, drei Dosen Blaubeere: Six Pack Splash ist dein Mix für zuhause, unterwegs oder zum Teilen. Sticker und Nasen-Stripes sind gratis dabei.\n\nDose öffnen, vorsichtig unter die Nase halten, kurz riechen und wieder verschließen. Ohne Koffein. Ohne Nikotin. Zwei Duftwelten für deinen Refresh-Moment.",
+    description: "6 Dosen · je 3× Watermelon Flex & Blueberry Flow · Sticker & Nasen-Stripes gratis · Zzgl. Versandkosten",
+  },
+  "melonberry-fruit-bash": {
+    tagline: "Acht Dosen, zwei fruchtige Favoriten: je viermal Watermelon Flex und Blueberry Flow.",
+    introHeadline: "DEIN VORRAT AN FRUCHTIGEN MOMENTEN.",
+    introText: "Vier Dosen Wassermelone und vier Dosen Blaubeere in deiner FOQUZ Box. Melonberry Fruit Bash bietet den besten Dosenpreis der drei Bundles – für dich oder zum Teilen. Sticker und Nasen-Stripes gibt's gratis dazu.\n\nDose öffnen, vorsichtig unter die Nase halten, kurz riechen und wieder verschließen. Ohne Koffein. Ohne Nikotin. Kurz riechen. Ab auf Wolke 7.",
+    description: "8 Dosen · je 4× Watermelon Flex & Blueberry Flow · Sticker & Nasen-Stripes gratis · Versandkostenfrei innerhalb Deutschlands",
+  },
   "fruit-punch": {
     tagline: "Drei fruchtige FOQUZ Sorten, eine Box: Lemon Breezy, Watermelon Flex und Peach Party – je eine Dose pro Sorte.",
     introHeadline: "DER FRUCHTIGE DREIFACH-KICK.",
@@ -80,7 +101,7 @@ export function fixedBundleConfig(handle: string): BundleProductConfig {
       { name: "STICKER PACK", desc: "FOQUZ Sticker", img: stickerAsset },
       { name: "NOSE STRIPS", desc: "Schwarz & Weiß", img: noseStripsAsset },
     ],
-    checks: [`${b.size} Dosen · feste Zusammenstellung`, "Inklusive Sticker & Nasen-Stripes"],
+    checks: [`${b.size} Dosen · ${Object.keys(b.mix).length} Sorten`, "Inklusive Sticker & Nasen-Stripes", bundleShipping(b)],
     faqs: [
       { q: `Welche Sorten sind in ${titleCase(b.name)}?`, a: `${titleCase(b.name)} enthält ${contentsText.replace(/^\d+ Dosen: /, "")} – insgesamt ${b.size} Dosen (${flavors}).` },
       ...COMMON_FAQS,

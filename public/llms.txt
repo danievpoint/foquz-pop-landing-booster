@@ -19,7 +19,9 @@ FOQUZ ist eine moderne Interpretation der traditionellen asiatischen Kräuterdos
 - [PEACH PARTY](/produkt/peach-party): Fruchtige Frische mit Pfirsicharoma.
 - [THAI STYLE](/produkt/thai-style): Klassische asiatische Kräuter-Power.
 - [LEMON BREEZY](/produkt/lemon-breezy): Frische Zitrusnoten.
-- [Power Bundle](/produkt/starter-bundle): Alle drei Sorten im Set.
+- [Double Punch](/produkt/double-punch): 2 Dosen, je 1 Watermelon Flex und Blueberry Flow.
+- [Six Pack Splash](/produkt/six-pack-splash): 6 Dosen, je 3 Watermelon Flex und Blueberry Flow.
+- [Melonberry Fruit Bash](/produkt/melonberry-fruit-bash): 8 Dosen, je 4 Watermelon Flex und Blueberry Flow.
 
 ## Optional
 

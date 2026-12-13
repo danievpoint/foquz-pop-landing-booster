@@ -40,31 +40,15 @@ function page(handle = "peach-party") {
   </Routes></MemoryRouter>);
 }
 
-describe("Live Thai stock switches the complete bundle presentation", () => {
-  it("switches classic selector prices and contents to fallback and back", () => {
-    __setOnlineBundlesForTest({ "classic-starter": "ready", "classic-squad": "ready", "classic-vorrat": "ready", "fruit-punch": "ready", "fresh-flash": "ready", "family-first": "ready" });
-    __setFlavorStockForTest({ "THAI STYLE": { available: true, qty: 27 } });
+describe("New bundle preview", () => {
+  it("keeps 2/6/8 visible when Thai stock changes", () => {
     page();
-    expect(screen.getByRole("button", { name: /5 DOSEN – 5ER SQUAD BUNDLE/ })).toHaveTextContent("34,90 €");
-    expect(screen.getByRole("button", { name: /10 DOSEN – 10ER VORRATS-BUNDLE/ })).toHaveTextContent("59,90 €");
-    act(() => __setFlavorStockForTest({ "THAI STYLE": { available: false, qty: 0 } }));
-    expect(screen.queryByRole("button", { name: /5 DOSEN|10 DOSEN/ })).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /4 DOSEN – FRESH FLASH/ })).toHaveTextContent("27,90 €");
-    act(() => __setFlavorStockForTest({ "THAI STYLE": { available: true, qty: 8 } }));
-    expect(screen.getByRole("button", { name: /3 DOSEN – 3ER STARTER BUNDLE/ })).toHaveTextContent("Thai Style");
-    expect(screen.queryByRole("button", { name: /4 DOSEN|8 DOSEN/ })).not.toBeInTheDocument();
-  });
-  it("changes the detail image, original text and exact cart ID together", () => {
-    __setOnlineBundlesForTest({ "classic-starter": "ready", "fruit-punch": "ready" });
-    __setFlavorStockForTest({ "THAI STYLE": { available: true, qty: 27 } });
-    page("fruit-punch");
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("3ER STARTER BUNDLE");
-    fireEvent.click(screen.getByRole("button", { name: /IN DEN WARENKORB – 21,90/ }));
-    expect(state.add).toHaveBeenLastCalledWith(1, expect.objectContaining({ id: "classic-starter", image: "/images/product-pages/foquz_produkt_bundle_3er.webp" }));
-    act(() => __setFlavorStockForTest({ "THAI STYLE": { available: false, qty: 0 } }));
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("FRUIT PUNCH");
-    fireEvent.click(screen.getByRole("button", { name: /IN DEN WARENKORB – 21,90/ }));
-    expect(state.add).toHaveBeenLastCalledWith(1, expect.objectContaining({ id: "fruit-punch" }));
+    for (const available of [true, false]) {
+      act(() => __setFlavorStockForTest({ "THAI STYLE": { available, qty: available ? 8 : 0 } }));
+      expect(screen.getByRole("button", { name: /2 DOSEN – DOUBLE PUNCH/ })).toHaveTextContent("9,90 €");
+      expect(screen.getByRole("button", { name: /6 DOSEN – SIX PACK SPLASH/ })).toHaveTextContent("27,90 €");
+      expect(screen.getByRole("button", { name: /8 DOSEN – MELONBERRY FRUIT BASH/ })).toHaveTextContent("34,90 €");
+    }
   });
 });
 
@@ -76,12 +60,8 @@ describe("Imported product pages keep Shopify identities", () => {
     fireEvent.click(screen.getByRole('button', { name: /IN DEN WARENKORB –/ }));
     expect(state.add).toHaveBeenLastCalledWith(1, expect.objectContaining({ id: name, price: 7.49 }));
     state.add.mockClear();
-    fireEvent.click(screen.getByRole('button', { name: /3 DOSEN – FRUIT PUNCH/ }));
-    fireEvent.click(screen.getByRole('button', { name: /IN DEN WARENKORB – 21,90 €/ }));
-    expect(state.add).toHaveBeenLastCalledWith(1, expect.objectContaining({ id: 'fruit-punch', price: 21.9 }));
-    state.add.mockClear();
-    fireEvent.click(screen.getByRole('button', { name: /8 DOSEN – FAMILY FIRST/ }));
-    expect(screen.getByRole('button', { name: /BALD BESTELLBAR/ })).toBeDisabled();
+    fireEvent.click(screen.getByRole('button', { name: /6 DOSEN – SIX PACK SPLASH/ }));
+    screen.getAllByRole('button', { name: /BALD BESTELLBAR/ }).forEach((button) => expect(button).toBeDisabled());
     expect(state.add).not.toHaveBeenCalled();
   });
   it('switches product content and cart identity with the flavor selector', () => {
@@ -116,35 +96,18 @@ describe("Imported product pages keep Shopify identities", () => {
     fireEvent.click(screen.getByRole('button', { name: 'Nächster Vergleich' }));
     expect(document.querySelector('[style*="translateX(-100%)"]')).not.toBeNull();
   });
-  it('shows fixed 3/4/8 bundles with exact contents, final prices; unverified 8er not buyable', () => {
-    page();
-    expect(screen.getByRole('button', { name: /3 DOSEN – FRUIT PUNCH/ })).toHaveTextContent('je 1× Watermelon Flex, Peach Party, Lemon Breezy');
-    expect(screen.getByRole('button', { name: /4 DOSEN – FRESH FLASH/ })).toHaveTextContent('je 1× Peach Party, Lemon Breezy, Watermelon Flex, Blueberry Flow');
-    expect(screen.getByRole('button', { name: /8 DOSEN – FAMILY FIRST/ })).toHaveTextContent('je 2× Peach Party, Lemon Breezy, Watermelon Flex, Blueberry Flow');
-    expect(screen.queryByRole('button', { name: /5 DOSEN|10 DOSEN/ })).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: /8 DOSEN – FAMILY FIRST/ }));
-    // Finale Preise und Ersparnis gegenüber Einzeldosen à 7,49 €
-    expect(screen.getByRole('button', { name: /3 DOSEN – FRUIT PUNCH/ })).toHaveTextContent('21,90 €');
-    expect(screen.getByRole('button', { name: /4 DOSEN – FRESH FLASH/ })).toHaveTextContent('27,90 €');
-    expect(screen.getByRole('button', { name: /8 DOSEN – FAMILY FIRST/ })).toHaveTextContent('49,90 €');
-    expect(screen.getByRole('button', { name: /8 DOSEN – FAMILY FIRST/ })).toHaveTextContent('Du sparst 10,02 €');
-    expect(screen.queryByText(/27,92|47,92|59,90|34,90/)).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /mehr$/ })).not.toBeInTheDocument();
+  it('shows the new duo contents and prevents an old variant purchase', () => {
+    page('fruit-punch');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('DOUBLE PUNCH');
+    expect(screen.getByText('1× WATERMELON FLEX')).toBeInTheDocument();
+    expect(screen.getByText('1× BLUEBERRY FLOW')).toBeInTheDocument();
+    expect(screen.queryByText('1× PEACH PARTY')).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /BALD BESTELLBAR/ }));
     expect(state.add).not.toHaveBeenCalled();
   });
-  it('bundle page lists exactly the Fruit Punch contents and adds the real bundle', () => {
-    page('fruit-punch');
-    expect(screen.getByText('1× WATERMELON FLEX')).toBeInTheDocument();
-    expect(screen.getByText('1× PEACH PARTY')).toBeInTheDocument();
-    expect(screen.getByText('1× LEMON BREEZY')).toBeInTheDocument();
-    expect(screen.queryByText(/BLUEBERRY FLOW|THAI STYLE/)).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: /IN DEN WARENKORB – 21,90 €/ }));
-    expect(state.add).toHaveBeenLastCalledWith(1, expect.objectContaining({ id: 'fruit-punch', price: 21.9 }));
-  });
   it('Family First stays BALD BESTELLBAR until the online shop shows the new bundle data', () => {
     page('family-first');
-    expect(screen.getByRole('button', { name: /BALD BESTELLBAR/ })).toBeDisabled();
+    screen.getAllByRole('button', { name: /BALD BESTELLBAR/ }).forEach((button) => expect(button).toBeDisabled());
     expect(state.add).not.toHaveBeenCalled();
   });
 

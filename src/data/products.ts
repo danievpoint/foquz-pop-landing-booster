@@ -165,6 +165,8 @@ export interface FixedBundle {
   handle: string;
   name: string;
   image: string;
+  price?: number;
+  checkoutReady?: boolean;
   /** Exakter Inhalt je Sorte. */
   mix: Record<string, number>;
 }
@@ -184,7 +186,16 @@ export const CLASSIC_BUNDLES: FixedBundle[] = [
   { size: 5, handle: "classic-squad", name: "5ER SQUAD BUNDLE", image: "/images/product-pages/foquz_produkt_bundle_5er_text.webp", mix: bundleMix([...FOUR, "THAI STYLE"], 1) },
   { size: 10, handle: "classic-vorrat", name: "10ER VORRATS-BUNDLE", image: "/images/product-pages/foquz_produkt_bundle_10er_text.webp", mix: bundleMix([...FOUR, "THAI STYLE"], 2) },
 ];
-export const ALL_FIXED_BUNDLES = [...FIXED_BUNDLES, ...CLASSIC_BUNDLES];
+export const ACTIVE_BUNDLES: FixedBundle[] = [
+  { size: 2, handle: "double-punch", name: "DOUBLE PUNCH", image: "/images/bundles/double-punch.webp", price: 9.9, checkoutReady: false, mix: bundleMix(["WATERMELON FLEX", "BLUEBERRY FLOW"], 1) },
+  { size: 6, handle: "six-pack-splash", name: "SIX PACK SPLASH", image: "/images/bundles/six-pack-splash.webp", price: 27.9, checkoutReady: false, mix: bundleMix(["WATERMELON FLEX", "BLUEBERRY FLOW"], 3) },
+  { size: 8, handle: "melonberry-fruit-bash", name: "MELONBERRY FRUIT BASH", image: "/images/bundles/melonberry-fruit-bash.webp", price: 34.9, checkoutReady: false, mix: bundleMix(["WATERMELON FLEX", "BLUEBERRY FLOW"], 4) },
+];
+export const ALL_FIXED_BUNDLES = [...FIXED_BUNDLES, ...CLASSIC_BUNDLES, ...ACTIVE_BUNDLES];
+export const bundlePrice = (b: FixedBundle) => b.price ?? BUNDLE_PRICES[b.size];
+export const bundleCompareAt = (b: FixedBundle) => `€${(b.size * 7.49).toFixed(2).replace(".", ",")}`;
+export const bundlePerDose = (b: FixedBundle) => (bundlePrice(b) / b.size).toFixed(2).replace(".", ",");
+export const bundleShipping = (b: FixedBundle) => bundlePrice(b) >= 30 ? "Versandkostenfrei innerhalb Deutschlands" : "Zzgl. Versandkosten";
 
 const titleCase = (f: string) => f.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
 /** Sachliche Inhaltsangabe, z. B. "8 Dosen: je 2× Peach Party, Lemon Breezy, …". */
@@ -199,10 +210,10 @@ export const bundleContentsText = (b: FixedBundle) => {
 const toProduct = (b: FixedBundle): Product => ({
   name: b.name,
   handle: b.handle,
-  price: `€${BUNDLE_PRICES[b.size].toFixed(2).replace(".", ",")}`,
-  numericPrice: BUNDLE_PRICES[b.size],
-  originalPrice: BUNDLE_COMPARE_AT[b.size],
-  checkoutReady: BUNDLE_CHECKOUT_READY,
+  price: `€${bundlePrice(b).toFixed(2).replace(".", ",")}`,
+  numericPrice: bundlePrice(b),
+  originalPrice: bundleCompareAt(b),
+  checkoutReady: b.checkoutReady ?? BUNDLE_CHECKOUT_READY,
   desc: `${bundleContentsText(b)}. Inklusive Sticker & Nasen-Stripes.`,
   image: b.image,
   color: "#85c8b5",
@@ -211,7 +222,7 @@ const toProduct = (b: FixedBundle): Product => ({
 });
 
 export const [fruitPunchProduct, freshFlashProduct, familyFirstProduct] = FIXED_BUNDLES.map(toProduct);
-export const bundleProducts: Product[] = [fruitPunchProduct, freshFlashProduct, familyFirstProduct];
-export const bundleBySize = (size: number) => FIXED_BUNDLES.find((b) => b.size === size);
+export const bundleProducts: Product[] = ACTIVE_BUNDLES.map(toProduct);
+export const bundleBySize = (size: number) => ACTIVE_BUNDLES.find((b) => b.size === size);
 
-export const allProducts: Product[] = [...flavorProducts, ...bundleProducts, ...CLASSIC_BUNDLES.map(toProduct)];
+export const allProducts: Product[] = [...flavorProducts, ...bundleProducts, ...FIXED_BUNDLES.map(toProduct), ...CLASSIC_BUNDLES.map(toProduct)];

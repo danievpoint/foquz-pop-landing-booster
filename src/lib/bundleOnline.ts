@@ -24,7 +24,7 @@ const SHOP: Record<string, { variantId: string; handle: string }> = {
   "classic-squad": { variantId: "56418657173846", handle: "5er-squad-bundle-2" },
   "classic-starter": { variantId: "56418593505622", handle: "3er-starter-bundle-1" },
 };
-export const ONLINE_BUNDLES: OnlineBundle[] = FIXED_BUNDLES.map((b) => ({
+export const ONLINE_BUNDLES: OnlineBundle[] = FIXED_BUNDLES.filter((b) => SHOP[b.handle]).map((b) => ({
   size: b.size,
   cartId: b.handle,
   title: b.name,
@@ -119,7 +119,7 @@ export function refreshOnlineBundles(): Promise<Record<string, OnlineStatus> | n
   })();
   return inflight;
 }
-export const getOnlineBundleStatus = (size: number | string): OnlineStatus | null => state?.[typeof size === "string" ? size : ONLINE_BUNDLES.find((b) => b.size === size)?.cartId ?? ""] ?? null;
+export const getOnlineBundleStatus = (size: number | string): OnlineStatus | null => typeof size === "string" && FIXED_BUNDLES.some((b) => b.handle === size && b.checkoutReady === false) ? "unverified" : state?.[typeof size === "string" ? size : ONLINE_BUNDLES.find((b) => b.size === size)?.cartId ?? ""] ?? null;
 export function useOnlineBundles() {
   useSyncExternalStore(
     (l) => {

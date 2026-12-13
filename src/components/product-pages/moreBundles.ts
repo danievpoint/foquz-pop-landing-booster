@@ -1,4 +1,4 @@
-import { FIXED_BUNDLES, bundleContentsText, BUNDLE_PRICES } from "@/data/products";
+import { FIXED_BUNDLES, bundleContentsText, bundlePrice } from "@/data/products";
 
 import { useActiveBundles } from "@/lib/setMix";
 
@@ -6,7 +6,7 @@ import { useActiveBundles } from "@/lib/setMix";
 export const useMoreBundles = () => useActiveBundles().filter((b) => b.size > 3).map((b) => ({
   name: b.name.includes("BUNDLE") ? b.name : `${b.size}ER ${b.name}`,
   desc: bundleContentsText(b),
-  price: `${BUNDLE_PRICES[b.size].toFixed(2).replace(".", ",")} €`,
+  price: `${bundlePrice(b).toFixed(2).replace(".", ",")} €`,
   tag: b.size < 8 ? "BELIEBTESTE WAHL" : `${b.size} DOSEN`,
   tagClass: b.size < 8 ? "bg-yellow-400 text-black" : "bg-violet-600 text-white",
   handle: b.handle,
