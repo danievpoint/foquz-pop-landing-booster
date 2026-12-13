@@ -120,7 +120,7 @@ const BundleProductInner = ({ config }: { config: BundleProductConfig }) => {
               >
                 {selectedBundle.checkoutReady === false ? "BALD BESTELLBAR" : `IN DEN WARENKORB – ${selectedBundle.price.toFixed(2).replace(".", ",")} €`}
               </button>
-              <FreeShippingStatus selectedPrice={selectedBundle.price} threshold={30} />
+              {product.checkoutReady !== false && <FreeShippingStatus selectedPrice={selectedBundle.price} threshold={30} />}
 
               {/* Trust */}
               <ul className="pt-4 space-y-2 text-xs font-semibold">
