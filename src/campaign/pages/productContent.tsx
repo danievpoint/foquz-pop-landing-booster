@@ -100,7 +100,7 @@ export const XMAS_PRODUCT: CampaignProductContent = {
   heroImage: { url: "/images/campaign/xmas-hero.webp", alt: "Xmas-Box mit 8 Dosen: 4× Blueberry Flow und 4× Watermelon Flex", xmasOnly: true },
   gallery: PRODUCT_PAGE_IMAGES,
   metaTitle: "FOQUZ Xmas-Box – Blueberry Flow + Watermelon Flex",
-  metaDescription: "Blueberry Flow und Watermelon Flex je zur Hälfte – als Probier-Duo, Xmas-Box oder Wichtel-Vorrat. Ohne Nikotin. Ohne Koffein.",
+  metaDescription: "Blueberry Flow und Watermelon Flex je zur Hälfte – als Xmas-Box oder Wichtel-Vorrat. Ohne Nikotin. Ohne Koffein.",
   subline: (
     <>
       Zwei Sorten, je zur Hälfte.
