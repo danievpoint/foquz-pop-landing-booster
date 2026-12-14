@@ -281,7 +281,7 @@ const CampaignProductBody = ({ c }: { c: CampaignProductContent }) => {
               <h2 className="font-barlow font-extrabold text-base mt-6 mb-3">DEINE BOX WÄHLEN</h2>
               <p className="-mt-2 mb-3 text-xs font-semibold text-foreground/75">Jede Box: Blueberry Flow und Watermelon Flex je zur Hälfte.</p>
               <div className="space-y-4 pt-2 mb-8">
-                {CAMPAIGN.tiers.filter((t) => c.page !== "xmas" || t.key !== "duo").map((t) => (
+                {CAMPAIGN.tiers.filter((t) => !["xmas", "gaming"].includes(c.page) || t.key !== "duo").map((t) => (
                   <TierOption key={t.key} t={t} name={`${tierName(t)} · ${tierCans(t)} Dosen`} selected={t.key === selected} onSelect={() => setSelected(t.key)} />
                 ))}
               </div>
