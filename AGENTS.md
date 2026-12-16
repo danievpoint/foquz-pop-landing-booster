@@ -1,5 +1,7 @@
 # Agent rules
 
+- Campaign offer selectors render only `VISIBLE_CAMPAIGN_TIERS`; keep the retired duo tier configured for stored-cart compatibility, and keep each visible tier's Shopify variant as the source of cart/checkout value.
+
 - Standalone sale restrictions use `singleSalePolicy` (currently empty; availability comes live from Shopify) and guard both cart offers and checkout preparation; check cart IDs only, never expand or filter Shopify bundle components.
 - Cart mutations reconcile gifts through `cartRules`; set benefits require complete set groups, and cart set cards fill up to the target via `planFillToSet` (keep existing cans, add only missing available ones, no-op at/above target) so product-page adds stay additive.
 - Persist validated versioned cart items, not prices or checkout results; keyed Shopify preparation is the sole publisher of cart/code totals and links to prevent async races.

@@ -9,7 +9,7 @@ import LooxRating from "@/components/LooxRating";
 import LooxReviews from "@/components/LooxReviews";
 import { FreeShippingStatus, ProductPromise } from "@/components/product-pages/ShopIntegration";
 import { useProductPage } from "@/hooks/useProductPage";
-import { CAMPAIGN, euro, tierCans, tierIsOrderable, tierPerCan, type CampaignTier } from "../config";
+import { CAMPAIGN, VISIBLE_CAMPAIGN_TIERS, euro, tierCans, tierIsOrderable, tierOfferSubline, tierPerCan, type CampaignTier } from "../config";
 import { OfferProvider, useOffer } from "../offer";
 import { LegalStrip, useCampaignFaqs } from "../components/Sections";
 import StickyBuyBar from "../components/StickyBuyBar";
@@ -173,15 +173,22 @@ const TierOption = ({ t, selected, onSelect, name }: { t: CampaignTier; selected
             )}
           </span>
           <span className={`block text-[10px] font-semibold leading-tight sm:text-xs ${highlight ? "text-white/85" : "text-black/75"}`}>
-            {t.blueberry}× Blueberry Flow + {t.watermelon}× Watermelon Flex · {t.freeShipping ? "versandkostenfrei" : "zzgl. Versand"}
+            {t.blueberry}× Blueberry Flow + {t.watermelon}× Watermelon Flex{t.key !== "box" ? ` · ${t.freeShipping ? "versandkostenfrei" : "zzgl. Versand"}` : ""}
           </span>
+          {(t.key === "four" || t.key === "box") && (
+            <span className={`mt-0.5 block text-[10px] font-semibold leading-tight sm:text-xs ${highlight ? "text-white/85" : "text-black/75"}`}>
+              {tierOfferSubline(t)}
+            </span>
+          )}
         </span>
         <span className="text-right shrink-0">
           <span className={`block text-[10px] font-semibold leading-tight ${highlight ? "text-white/75" : "text-black/60"}`}>
             statt <span className="line-through decoration-2">{euro(t.compareAt)}</span>
           </span>
           <span className="block font-barlow text-base font-extrabold sm:text-lg">{euro(t.price)}</span>
-          <span className={`block text-[11px] font-semibold ${highlight ? "text-white/85" : "text-black/70"}`}>{euro(tierPerCan(t))} / Dose</span>
+          {t.key !== "four" && t.key !== "box" && (
+            <span className={`block text-[11px] font-semibold ${highlight ? "text-white/85" : "text-black/70"}`}>{euro(tierPerCan(t))} / Dose</span>
+          )}
         </span>
       </button>
       {highlight && (
@@ -280,8 +287,8 @@ const CampaignProductBody = ({ c }: { c: CampaignProductContent }) => {
 
               <h2 className="font-barlow font-extrabold text-base mt-6 mb-3">DEINE BOX WÄHLEN</h2>
               <p className="-mt-2 mb-3 text-xs font-semibold text-foreground/75">Jede Box: Blueberry Flow und Watermelon Flex je zur Hälfte.</p>
-              <div className="space-y-4 pt-2 mb-8">
-                {CAMPAIGN.tiers.filter((t) => !["xmas", "gaming"].includes(c.page) || t.key !== "duo").map((t) => (
+              <div role="group" aria-label="Box auswählen" className="space-y-3 sm:space-y-4 pt-2 mb-8">
+                {VISIBLE_CAMPAIGN_TIERS.map((t) => (
                   <TierOption key={t.key} t={t} name={`${tierName(t)} · ${tierCans(t)} Dosen`} selected={t.key === selected} onSelect={() => setSelected(t.key)} />
                 ))}
               </div>

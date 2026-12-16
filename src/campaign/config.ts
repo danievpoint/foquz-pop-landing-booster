@@ -12,7 +12,7 @@
  */
 
 export type CampaignPhase = "xmas" | "clearance";
-export type TierKey = "duo" | "box" | "vorrat";
+export type TierKey = "four" | "duo" | "box" | "vorrat";
 
 export interface CampaignTier {
   key: TierKey;
@@ -102,6 +102,20 @@ export const CAMPAIGN = {
 
   tiers: [
     {
+      key: "four",
+      slug: "4er",
+      cartId: "kampagne-4er-box",
+      name: { xmas: "4er-Box", clearance: "4er-Box" },
+      blueberry: 2,
+      watermelon: 2,
+      price: 20.9,
+      compareAt: 29.96,
+      freeShipping: false,
+      variantId: "57355055399254", // Shopify-Produkt 11594800333142
+      onlineStoreOnly: false,
+      image: "/images/product-pages/product-new-watermelon.webp",
+    },
+    {
       key: "duo",
       slug: "duo",
       cartId: "kampagne-probier-duo",
@@ -149,6 +163,8 @@ export const CAMPAIGN = {
   defaultTier: "box" as TierKey,
 };
 
+/** Das alte Probier-Duo bleibt nur für gespeicherte Warenkörbe konfiguriert. */
+export const VISIBLE_CAMPAIGN_TIERS = CAMPAIGN.tiers.filter((t) => t.key !== "duo");
 export const tierCans = (t: CampaignTier) => t.blueberry + t.watermelon;
 export const tierPerCan = (t: CampaignTier) => Math.round((t.price / tierCans(t)) * 100) / 100;
 export const tierByKey = (key: TierKey) => CAMPAIGN.tiers.find((t) => t.key === key)!;
@@ -166,3 +182,10 @@ export const CAMPAIGN_ONLINE_STORE_GIDS: string[] = CAMPAIGN.tiers
   .map((t) => `gid://shopify/ProductVariant/${t.variantId}`);
 
 export const euro = (v: number) => `${v.toFixed(2).replace(".", ",")} €`;
+
+/** Zusatzzeile der sichtbaren Kampagnenoptionen; keine lokal berechneten Rabatte. */
+export const tierOfferSubline = (t: CampaignTier) => {
+  if (t.key === "four") return `${euro(tierPerCan(t))} pro Dose`;
+  if (t.key === "box") return `${euro(tierPerCan(t))} pro Dose · 2 € günstiger als zwei 4er-Boxen · versandkostenfrei`;
+  return `${euro(tierPerCan(t))} / Dose · ${t.freeShipping ? "versandkostenfrei" : "zzgl. Versand"}`;
+};

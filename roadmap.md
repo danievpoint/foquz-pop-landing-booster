@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Gemeinsame Kampagnen-Boxauswahl: 4er-Box 20,90 € ergänzen, Xmas-Unterzeile/Badge, Preisbuttons, Shopify-Kasse, Meta-Tracking und Mobilansicht prüfen
 - [x] Loox: Zwei-Klick-Platzhalter, Classic-Bundle-Bewertungen und Startseiten-Sektion; 33 Tests grün, Desktop/Mobil mit echten Loox-Bewertungen unter erlaubter Shop-Adresse geprüft; nicht veröffentlicht.
 - [ ] Rabattanzeige ab 15 €: ausdrücklich pausiert; nicht bearbeiten.
 - [x] Vorschau feste Bundles 3/4/8 (Fruit Punch, Fresh Flash, Family First): Bilder, Inhalte, Weiterleitungen, Kauf gesperrt bis Pricing

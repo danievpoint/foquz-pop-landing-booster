@@ -1,7 +1,7 @@
 import { forwardRef } from "react";
 import { Link } from "react-router-dom";
 import { CalendarClock, Check, Gift, PackageCheck, ShieldCheck, Wallet } from "lucide-react";
-import { CAMPAIGN, euro, tierCans, tierIsOrderable, tierPerCan } from "../config";
+import { CAMPAIGN, VISIBLE_CAMPAIGN_TIERS, euro, tierCans, tierIsOrderable, tierOfferSubline } from "../config";
 import { useOffer } from "../offer";
 
 const WATERMELON_IMG = "/images/product-pages/product-new-watermelon.webp";
@@ -55,7 +55,7 @@ const OfferBox = forwardRef<HTMLDivElement, Props>(({ eyebrow, id }, ref) => {
 
         <fieldset className="space-y-3">
           <legend className="sr-only">Angebot wählen</legend>
-          {CAMPAIGN.tiers.map((t) => {
+          {VISIBLE_CAMPAIGN_TIERS.map((t) => {
             const active = t.key === selected;
             const tip = t.key === CAMPAIGN.defaultTier;
             return (
@@ -76,16 +76,16 @@ const OfferBox = forwardRef<HTMLDivElement, Props>(({ eyebrow, id }, ref) => {
                 />
                 {tip && (
                   <span className="absolute -top-2.5 right-3 rounded-full border-2 border-black bg-[#FFD11A] px-2 py-0.5 text-[10px] font-black uppercase text-black">
-                    Unser Tipp
+                    Beliebteste Wahl
                   </span>
                 )}
                 <span className="min-w-0 flex-1">
-                  <span className="block font-black uppercase leading-tight">{tierName(t)}</span>
+                  <span className="block font-black uppercase leading-tight">{tierName(t)}{t.key === "four" ? ` · ${tierCans(t)} Dosen` : ""}</span>
                   <span className={`block text-xs font-semibold ${tip ? "text-white/85" : "text-foreground/75"}`}>
-                    {t.blueberry}× Blueberry + {t.watermelon}× Watermelon · {tierCans(t)} Dosen
+                    {t.blueberry}× Blueberry + {t.watermelon}× Watermelon{t.key !== "four" ? ` · ${tierCans(t)} Dosen` : ""}
                   </span>
                   <span className="block text-xs font-bold">
-                    {euro(tierPerCan(t))} / Dose · {t.freeShipping ? "versandkostenfrei" : "zzgl. Versand"}
+                    {tierOfferSubline(t)}
                   </span>
                 </span>
                 <span className="text-right">
@@ -110,7 +110,7 @@ const OfferBox = forwardRef<HTMLDivElement, Props>(({ eyebrow, id }, ref) => {
             disabled={!orderable}
             className="comic-btn flex-1 bg-black px-4 py-3 text-base text-white disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {orderable ? "In den Warenkorb" : "Bald bestellbar"}
+            {orderable ? `In den Warenkorb – ${euro(current.price)}` : "Bald bestellbar"}
           </button>
         </div>
         {!orderable && (

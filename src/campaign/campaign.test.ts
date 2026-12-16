@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { CAMPAIGN, SINGLE_CAN_PRICE, tierCans, tierPerCan } from "./config";
+import { CAMPAIGN, CAMPAIGN_VARIANT_GIDS, SINGLE_CAN_PRICE, VISIBLE_CAMPAIGN_TIERS, tierByKey, tierCans, tierOfferSubline, tierPerCan } from "./config";
 import { resolvePhase } from "./phase";
 import { __resetCampaignAttribution, campaignOrderAttributes, campaignUtmParams, captureCampaignLanding, setCampaignTier } from "./attribution";
 import { buildOnlineStoreCartPermalink } from "@/lib/shopify";
@@ -17,11 +17,23 @@ describe("Kampagnen-Konfiguration", () => {
   });
 
   it("Preis je Dose wie im Briefing", () => {
-    expect(CAMPAIGN.tiers.map(tierPerCan)).toEqual([5.45, 4.99, 4.91]);
+    expect(CAMPAIGN.tiers.map(tierPerCan)).toEqual([5.23, 5.45, 4.99, 4.91]);
   });
 
-  it("Xmas-Box ist vorausgewählt", () => {
+  it("4er-Box hat Inhalt, Preis, Versand und Shopify-Variante wie freigegeben", () => {
+    const four = tierByKey("four");
+    expect(four).toMatchObject({ blueberry: 2, watermelon: 2, price: 20.9, compareAt: 29.96, freeShipping: false, variantId: "57355055399254", onlineStoreOnly: false });
+    expect(tierOfferSubline(four)).toBe("5,23 € pro Dose");
+    expect(CAMPAIGN_VARIANT_GIDS[four.cartId]).toBe("gid://shopify/ProductVariant/57355055399254");
+  });
+
+  it("gemeinsame Auswahl zeigt genau 4er, Xmas und Vorrat ohne Probier-Duo", () => {
+    expect(VISIBLE_CAMPAIGN_TIERS.map((t) => t.key)).toEqual(["four", "box", "vorrat"]);
+  });
+
+  it("Xmas-Box bleibt vorausgewählt und erhält die freigegebene Unterzeile", () => {
     expect(CAMPAIGN.defaultTier).toBe("box");
+    expect(tierOfferSubline(tierByKey("box"))).toBe("4,99 € pro Dose · 2 € günstiger als zwei 4er-Boxen · versandkostenfrei");
   });
 });
 
