@@ -56,10 +56,10 @@ export const CAMPAIGN = {
   /** Ab diesem Zeitpunkt gilt Phase 2 (Lagerräumung). */
   clearanceStart: "2026-12-27T00:00:00+01:00",
   /** Letzter Bestelltag für die Lieferung vor Heiligabend (Ende des Tages). */
-  christmasCutoff: "2026-12-17T23:59:59+01:00",
+  christmasCutoff: "2026-12-19T23:59:59+01:00",
 
   texts: {
-    deliveryBeforeChristmas: "Bestellen bis Donnerstag, 17.12., für die Lieferung vor Heiligabend.",
+    deliveryBeforeChristmas: "Bestellen bis Samstag, 19.12., für die Lieferung vor Heiligabend.",
     deliveryAfterChristmas: "Lieferung nach Weihnachten.",
     clearance: "Nur solange der Vorrat reicht.",
   },

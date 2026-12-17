@@ -40,14 +40,14 @@ describe("Kampagnen-Konfiguration", () => {
 describe("Phasen", () => {
   const at = (iso: string) => Date.parse(iso);
 
-  it("bis 17.12. Lieferung vor Heiligabend", () => {
-    const p = resolvePhase(at("2026-12-17T22:00:00+01:00"));
+  it("bis einschließlich 19.12. Lieferung vor Heiligabend", () => {
+    const p = resolvePhase(at("2026-12-19T23:59:59+01:00"));
     expect(p.phase).toBe("xmas");
     expect(p.deliveryNote).toBe(CAMPAIGN.texts.deliveryBeforeChristmas);
   });
 
-  it("ab 18.12. Lieferung nach Weihnachten", () => {
-    const p = resolvePhase(at("2026-12-18T00:30:00+01:00"));
+  it("ab 20.12. Lieferung nach Weihnachten", () => {
+    const p = resolvePhase(at("2026-12-20T00:00:00+01:00"));
     expect(p.phase).toBe("xmas");
     expect(p.deliveryNote).toBe(CAMPAIGN.texts.deliveryAfterChristmas);
   });
