@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback, useMemo, memo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useCart } from "@/contexts/CartContext";
 import StockBadge from "@/components/StockBadge";
@@ -445,11 +445,6 @@ const ProductGrid = () => {
             <p className="pg-subtitle text-muted-foreground font-medium text-center max-w-xl mx-auto leading-relaxed">
               Fünf Sorten, fünf frische Duftprofile.<br />Finde den Duft, der perfekt zu deinem Moment passt.
             </p>
-            <div className="mt-4 flex justify-center">
-              <Link to="/sortenberater" className="comic-btn inline-flex items-center gap-2 bg-secondary px-5 py-3 text-sm text-secondary-foreground">
-                <Sparkles size={17} aria-hidden="true" /> KI-Sortenberater
-              </Link>
-            </div>
             <div className="relative pg-grid">
             <div className="grid grid-cols-5 gap-[clamp(1rem,1.5cqw,1.5rem)]">
               {products.map((p, i) => {
@@ -509,11 +504,6 @@ const ProductGrid = () => {
             <p className="text-muted-foreground font-medium md:text-lg text-center max-w-xl mx-auto text-xs leading-relaxed">
               Fünf Sorten, fünf frische Duftprofile.<br />Finde den Duft, der perfekt zu deinem Moment passt.
             </p>
-            <div className="mt-3 flex justify-center">
-              <Link to="/sortenberater" className="comic-btn inline-flex items-center gap-2 bg-secondary px-4 py-2.5 text-xs text-secondary-foreground">
-                <Sparkles size={15} aria-hidden="true" /> KI-Sortenberater
-              </Link>
-            </div>
           </div>
 
           {/* Mobile: peeking carousel */}
