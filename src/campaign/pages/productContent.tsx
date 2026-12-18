@@ -4,6 +4,7 @@ import watermelonVorteile from "@/assets/foquz_product_image_watermelon_vorteile
 import watermelonInhaltsstoffe from "@/assets/foquz_product_image_watermelon_inhaltsstoffe.webp.asset.json";
 import blueberryVorteile from "@/assets/foquz_product_image_blueberry_vorteile.png.asset.json";
 import blueberryInhaltsstoffe from "@/assets/foquz_product_image_blueberry_inhaltsstoffe.webp.asset.json";
+import januarVorratsBox from "@/assets/januar-vorrats-box.webp.asset.json";
 
 /** Anwendungsbild der Produktseiten (bei beiden Sorten identisch). */
 const ANWENDUNG = "https://cdn.shopify.com/s/files/1/1012/7609/0710/files/foquz_product_image_thai_anwendung.jpg?v=1788078644&width=1200";
@@ -113,6 +114,7 @@ export const XMAS_PRODUCT: CampaignProductContent = {
 
 export const JANUAR_PRODUCT: CampaignProductContent = {
   page: "januar",
+  heroImage: { url: januarVorratsBox.url, alt: "Vorrats-Box mit 8 Dosen: 4× Blueberry Flow und 4× Watermelon Flex" },
   forcedPhase: "clearance",
   tierNames: { box: "Vorrats-Box", vorrat: "Vorrats-Box XL" },
   gallery: PRODUCT_PAGE_IMAGES,
