@@ -1,5 +1,6 @@
 # Agent rules
 
+- AI features use `@lovable.dev/ai-gateway` only inside Lovable Cloud functions; browser interfaces call their feature-specific function, never an AI provider directly or a generic gateway proxy.
 - Campaign offer selectors render only `VISIBLE_CAMPAIGN_TIERS`; keep the retired duo tier configured for stored-cart compatibility, and keep each visible tier's Shopify variant as the source of cart/checkout value.
 
 - Standalone sale restrictions use `singleSalePolicy` (currently empty; availability comes live from Shopify) and guard both cart offers and checkout preparation; check cart IDs only, never expand or filter Shopify bundle components.

@@ -35,6 +35,7 @@ const B2BAnfragen = lazy(() => import("./pages/B2BAnfragen"));
 const Anleitung = lazy(() => import("./pages/Anleitung"));
 const HelpCenter = lazy(() => import("./pages/HelpCenter"));
 const Faq = lazy(() => import("./pages/Faq"));
+const FlavorFinder = lazy(() => import("./pages/FlavorFinder"));
 const ProductDetail = lazy(() => import("./pages/ProductDetail"));
 
 import ScrollToHash from "./components/ScrollToHash";
@@ -102,6 +103,7 @@ const App = () => {
                 <Route path="/anleitung" element={<Anleitung />} />
                 <Route path="/hilfe" element={<HelpCenter />} />
                 <Route path="/faq" element={<Faq />} />
+                <Route path="/sortenberater" element={<FlavorFinder />} />
                 <Route path="/xmas" element={<XmasOfferPage />} />
                 <Route path="/januar" element={<JanuarOfferPage />} />
                 <Route path="/gaming" element={<GamingOfferPage />} />
