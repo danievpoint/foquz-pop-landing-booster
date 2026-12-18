@@ -95,6 +95,7 @@ export const CAMPAIGN = {
    */
   published: {
     xmas: true,
+    januar: true,
     gaming: true,
     listicle15Uhr: true,
     thailand: true,

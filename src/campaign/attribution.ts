@@ -14,7 +14,7 @@ import { CONSENT_CHANGE_EVENT, hasConsent } from "@/lib/consent";
  * Die Zustimmungslogik selbst wird nicht verändert.
  */
 
-export type CampaignPage = "xmas" | "gaming" | "listicle_15uhr" | "listicle_thailand";
+export type CampaignPage = "xmas" | "januar" | "gaming" | "listicle_15uhr" | "listicle_thailand";
 
 export const CAMPAIGN_ATTRIBUTION_CHANGE = "foquz-campaign-attribution-change";
 const STORAGE_KEY = "foquz_campaign_attribution_v1";

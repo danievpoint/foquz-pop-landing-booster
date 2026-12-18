@@ -111,6 +111,22 @@ export const XMAS_PRODUCT: CampaignProductContent = {
   xmasSection: <GiftSection text="In der Xmas-Box stecken 8 Dosen. Eine bleibt bei dir, der Rest geht als kleines Geschenk weiter." bullets={["Wichteln", "Kollegen", "Freunde"]} />,
 };
 
+export const JANUAR_PRODUCT: CampaignProductContent = {
+  page: "januar",
+  forcedPhase: "clearance",
+  tierNames: { box: "Vorrats-Box", vorrat: "Vorrats-Box XL" },
+  gallery: PRODUCT_PAGE_IMAGES,
+  metaTitle: "FOQUZ Vorrats-Boxen – Blueberry Flow + Watermelon Flex",
+  metaDescription: "Blueberry Flow und Watermelon Flex je zur Hälfte – als 4er-Box, Vorrats-Box oder Vorrats-Box XL. Ohne Nikotin. Ohne Koffein.",
+  subline: (
+    <>
+      Zwei Sorten, je zur Hälfte.
+      <br />
+      Fruchtige Blaubeere und saftige Melone, mit kühler Frische.
+    </>
+  ),
+};
+
 export const GAMING_PRODUCT: CampaignProductContent = {
   page: "gaming",
   heroImage: { url: "/images/campaign/gaming-hero.webp", alt: "Gamer am PC, davor die Dosen Blueberry Flow und Watermelon Flex" },

@@ -15,6 +15,13 @@ interface OfferContext {
   buy: (key?: TierKey) => void;
 }
 
+interface OfferProviderProps {
+  page: CampaignPage;
+  children: ReactNode;
+  forcedPhase?: PhaseState["phase"];
+  tierNames?: Partial<Record<TierKey, string>>;
+}
+
 const Ctx = createContext<OfferContext | null>(null);
 
 export const useOffer = () => {
@@ -24,9 +31,9 @@ export const useOffer = () => {
 };
 
 /** Gemeinsamer Zustand aller Offer-Boxen und des Kaufbalkens einer Seite. */
-export const OfferProvider = ({ page, children }: { page: CampaignPage; children: ReactNode }) => {
+export const OfferProvider = ({ page, children, forcedPhase, tierNames }: OfferProviderProps) => {
   const location = useLocation();
-  const phase = useCampaignPhase();
+  const phase = useCampaignPhase(forcedPhase);
   const [selected, setSelected] = useState<TierKey>(CAMPAIGN.defaultTier);
   const { addToCart } = useCart();
 
@@ -34,7 +41,7 @@ export const OfferProvider = ({ page, children }: { page: CampaignPage; children
     captureCampaignLanding(page, location.search);
   }, [page, location.search]);
 
-  const tierName = useCallback((t: CampaignTier) => t.name[phase.phase], [phase.phase]);
+  const tierName = useCallback((t: CampaignTier) => tierNames?.[t.key] ?? t.name[phase.phase], [tierNames, phase.phase]);
 
   const buy = useCallback(
     (key: TierKey = selected) => {
@@ -46,12 +53,12 @@ export const OfferProvider = ({ page, children }: { page: CampaignPage; children
       setCampaignTier(page, t.slug);
       addToCart(1, {
         id: t.cartId,
-        name: `${t.name[phase.phase]} (${t.blueberry}× Blueberry Flow + ${t.watermelon}× Watermelon Flex)`,
+        name: `${tierName(t)} (${t.blueberry}× Blueberry Flow + ${t.watermelon}× Watermelon Flex)`,
         price: t.price,
         image: t.image,
       });
     },
-    [selected, page, phase.phase, addToCart],
+    [selected, page, tierName, addToCart],
   );
 
   const value = useMemo(() => ({ page, phase, selected, setSelected, tierName, buy }), [page, phase, selected, tierName, buy]);

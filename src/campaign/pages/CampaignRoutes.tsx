@@ -3,7 +3,7 @@ import { Navigate, useLocation } from "react-router-dom";
 import { CAMPAIGN } from "../config";
 import CampaignProductPage from "./CampaignProductPage";
 import ListiclePage from "./ListiclePage";
-import { GAMING_PRODUCT, XMAS_PRODUCT } from "./productContent";
+import { GAMING_PRODUCT, JANUAR_PRODUCT, XMAS_PRODUCT } from "./productContent";
 import { LISTICLE_15UHR, LISTICLE_THAILAND } from "./listicleContent";
 
 /**
@@ -20,6 +20,12 @@ const DraftGate = ({ published, children }: { published: boolean; children: Reac
 export const XmasOfferPage = () => (
   <DraftGate published={CAMPAIGN.published.xmas}>
     <CampaignProductPage content={XMAS_PRODUCT} />
+  </DraftGate>
+);
+/** Januar-Angebote ohne Weihnachtsbezüge: foquz.de/januar */
+export const JanuarOfferPage = () => (
+  <DraftGate published={CAMPAIGN.published.januar}>
+    <CampaignProductPage content={JANUAR_PRODUCT} />
   </DraftGate>
 );
 /** Seite B: foquz.de/gaming */

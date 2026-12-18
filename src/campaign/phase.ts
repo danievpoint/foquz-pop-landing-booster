@@ -45,15 +45,15 @@ export function resolvePhase(now: number, forced?: CampaignPhase): PhaseState {
 }
 
 /** Phase der Kampagne; prüft alle 10 Minuten neu, damit eine offene Seite um Mitternacht umschaltet. */
-export function useCampaignPhase(): PhaseState {
+export function useCampaignPhase(forced?: CampaignPhase): PhaseState {
   const compute = () => {
     const o = previewOverrides();
-    return resolvePhase(o.now ?? Date.now(), o.phase);
+    return resolvePhase(o.now ?? Date.now(), forced ?? o.phase);
   };
   const [state, setState] = useState(compute);
   useEffect(() => {
     const id = window.setInterval(() => setState(compute()), 10 * 60 * 1000);
     return () => window.clearInterval(id);
-  }, []);
+  }, [forced]);
   return state;
 }

@@ -9,7 +9,7 @@ import LooxRating from "@/components/LooxRating";
 import LooxReviews from "@/components/LooxReviews";
 import { FreeShippingStatus, ProductPromise } from "@/components/product-pages/ShopIntegration";
 import { useProductPage } from "@/hooks/useProductPage";
-import { CAMPAIGN, VISIBLE_CAMPAIGN_TIERS, euro, tierCans, tierIsOrderable, tierOfferSubline, tierPerCan, type CampaignTier } from "../config";
+import { CAMPAIGN, VISIBLE_CAMPAIGN_TIERS, euro, tierCans, tierIsOrderable, tierOfferSubline, tierPerCan, type CampaignPhase, type CampaignTier, type TierKey } from "../config";
 import { OfferProvider, useOffer } from "../offer";
 import { LegalStrip, useCampaignFaqs } from "../components/Sections";
 import StickyBuyBar from "../components/StickyBuyBar";
@@ -89,6 +89,10 @@ const comparisons = [
 
 export interface CampaignProductContent {
   page: CampaignPage;
+  /** Seitenspezifische Phase, z. B. ganzjährig neutrale Lagerräumung auf /januar. */
+  forcedPhase?: CampaignPhase;
+  /** Neutrale Abweichungen von den globalen Phasen-Namen, ohne Warenkorb-IDs zu ändern. */
+  tierNames?: Partial<Record<TierKey, string>>;
   metaTitle: string;
   metaDescription: string;
   /** Zeile unter dem Titel im Kaufbereich. */
@@ -613,7 +617,7 @@ const CampaignProductBody = ({ c }: { c: CampaignProductContent }) => {
 };
 
 const CampaignProductPage = ({ content }: { content: CampaignProductContent }) => (
-  <OfferProvider page={content.page}>
+  <OfferProvider page={content.page} forcedPhase={content.forcedPhase} tierNames={content.tierNames}>
     <CampaignProductBody c={content} />
   </OfferProvider>
 );

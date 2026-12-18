@@ -59,6 +59,13 @@ describe("Phasen", () => {
     expect(p.stock).toBeNull();
     expect(p.xmasExtra).toBeNull();
   });
+
+  it("Januar-Seite erzwingt neutrale Lagerräumung unabhängig vom Datum", () => {
+    const p = resolvePhase(at("2026-12-18T08:00:00+01:00"), "clearance");
+    expect(p.phase).toBe("clearance");
+    expect(p.deliveryNote).toBe(CAMPAIGN.texts.clearance);
+    expect(p.xmasExtra).toBeNull();
+  });
 });
 
 describe("Herkunft bis zur Bestellung", () => {
@@ -79,6 +86,14 @@ describe("Herkunft bis zur Bestellung", () => {
     expect(attrs.foo).toBeUndefined();
     // Ohne Einwilligung nichts im Speicher des Geräts.
     expect(sessionStorage.getItem("foquz_campaign_attribution_v1")).toBeNull();
+  });
+
+  it("ordnet die Januar-Kampagne und gewählte Box der Bestellung zu", () => {
+    captureCampaignLanding("januar", "?utm_source=meta&utm_campaign=januar");
+    setCampaignTier("januar", "box");
+    const attrs = Object.fromEntries(campaignOrderAttributes().map((a) => [a.key, a.value]));
+    expect(attrs.foquz_lp).toBe("januar_box");
+    expect(attrs.utm_campaign).toBe("januar");
   });
 
   it("geht in den Cart-Permalink des Onlineshops", () => {
